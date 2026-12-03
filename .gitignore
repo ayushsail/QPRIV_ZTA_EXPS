@@ -1,0 +1,22 @@
+# Python / packaging
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Native build inputs and outputs (reproduced by scripts/build_liboqs.bat)
+vendor/liboqs/
+vendor/liboqs-build/
+vendor/liboqs-install/
+
+# Secrets and raw data must never be committed
+secrets/
+data/raw/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp

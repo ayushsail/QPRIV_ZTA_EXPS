@@ -1,0 +1,43 @@
+experiment:
+  id: E6
+  name: ML-DSA benchmark
+  iterations: 1000
+  warmup_iterations: 50
+  batch_size: 250
+  negative_trials: 100
+  random_seed: 20261204
+  timer: time.perf_counter_ns
+  gc_disable_during_timing: true
+
+descriptor:
+  protocol: QPriv-ZTA
+  protocol_version: "1.0"
+  descriptor_type: PQC-AUTH-DESCRIPTOR
+  server_identity: "zta-pdp://qpriv.example"
+  kem_algorithm: ML-KEM-768
+  validity_days: 7
+
+signature:
+  parameter_sets:
+    - ML-DSA-44
+    - ML-DSA-65
+    - ML-DSA-87
+  expected_sizes:
+    ML-DSA-44:
+      public_key: 1312
+      secret_key: 2560
+      signature: 2420
+    ML-DSA-65:
+      public_key: 1952
+      secret_key: 4032
+      signature: 3309
+    ML-DSA-87:
+      public_key: 2592
+      secret_key: 4896
+      signature: 4627
+
+paths:
+  results_raw: results/raw
+  results_processed: results/processed
+  figures: figures
+  report: E6_REPORT.md

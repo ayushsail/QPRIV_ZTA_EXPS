@@ -1,0 +1,3 @@
+# Native toolchain used to build liboqs 0.16.0 with MSVC 19.29 (VS 2019 Build Tools).
+cmake==4.5.1
+ninja==1.13.2

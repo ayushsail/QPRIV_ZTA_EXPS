@@ -1,0 +1,102 @@
+# QPriv-ZTA Experiments
+
+Experiment harness for **QPriv-ZTA — Privacy-Preserving Behavioral Biometric Continuous Authentication for Zero Trust Architectures**.
+
+This repository currently implements **Experiment E6: ML-DSA benchmark**. E7–E10 are not implemented.
+
+## E6 scope
+
+E6 measures the standardized ML-DSA parameter sets through the Open Quantum Safe liboqs Python binding:
+
+| Parameter set | NIST level | Public key | Secret key | Signature |
+|---|---|---|---|---|
+| ML-DSA-44 | 2 | 1,312 B | 2,560 B | 2,420 B |
+| ML-DSA-65 | 3 | 1,952 B | 4,032 B | 3,309 B |
+| ML-DSA-87 | 5 | 2,592 B | 4,896 B | 4,627 B |
+
+For each parameter set the harness:
+
+1. Generates a real ML-KEM-768 key pair and hashes the public key.
+2. Builds a canonical JSON protocol descriptor containing server identity, ML-KEM public-key hash, key ID, signature algorithm, protocol version, validity interval, session ID and challenge ID.
+3. Signs the descriptor with ML-DSA and verifies the signature.
+4. Runs 50 warm-up and 1,000 measured iterations of key generation, signing and verification in batches of 250.
+5. Runs 100 trials of each positive and negative verification case, including modified descriptor fields, a flipped descriptor bit, a flipped signature bit, a truncated signature, an appended signature byte, an unrelated signing key, an empty signature, an empty message and a truncated public key.
+
+Timing covers one Python-visible liboqs call, measured with `time.perf_counter_ns()`; ctypes marshalling and returned-byte allocation are included. Garbage collection is disabled during timed loops and this is recorded in every raw row.
+
+## Backend
+
+- liboqs **0.16.0** built locally from tag `0.16.0` with MSVC 19.29 (Visual Studio 2019 Build Tools).
+- liboqs-python **0.16.0.2**.
+- Minimal build containing only ML-KEM-512/768/1024 and ML-DSA-44/65/87.
+- No fallback signature library and no automatic replacement of unavailable algorithms. The adapter validates the local `oqs.dll` before importing the Python binding and refuses to let liboqs-python download a different build.
+
+Recover the native build with:
+
+```bat
+scripts\build_liboqs.bat
+```
+
+The script requires Visual Studio 2019 Build Tools at its default installation path and `cmake`/`ninja` on `PATH` (the repository virtual environment provides both).
+
+## Setup
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-build.txt
+.venv\Scripts\python.exe -m pytest
+```
+
+## Run E6
+
+```powershell
+.venv\Scripts\python.exe scripts\run_e6.py --config configs\e6_config.yaml
+```
+
+Regenerate the processed tables, figures and report from the raw CSV without rerunning the benchmark:
+
+```powershell
+.venv\Scripts\python.exe scripts\summarize_e6.py --run-id <run_id>
+```
+
+Inspect the native backend without benchmarking:
+
+```powershell
+.venv\Scripts\python.exe scripts\check_liboqs.py
+```
+
+## Outputs
+
+- `results/raw/E6_mldsa.csv` — measured trials; failed trials are retained.
+- `results/raw/E6_warmup.csv` — warm-up trials (`reportable=false`).
+- `results/raw/E6_descriptors.csv` — descriptor values, hashes and initial verification.
+- `results/raw/E6_verification_tests.csv` — positive/negative verification log.
+- `results/raw/E6_availability.csv` — algorithm availability and FIPS 204 size preflight.
+- `results/raw/manifests/E6_run_<run_id>.json` — environment, library, config and code provenance.
+- `results/processed/E6_summary.csv` — latency statistics.
+- `results/processed/E6_summary_by_batch.csv` — per-batch stability.
+- `results/processed/E6_sizes.csv` — measured object sizes.
+- `results/processed/E6_verification_summary.csv` — verification outcomes per case.
+- `figures/E6_latency_median.png`, `figures/E6_latency_distribution.png`, `figures/E6_sizes.png`.
+- `E6_REPORT.md` — report generated from the measured CSV data.
+
+## Integrity rules
+
+- Measurements are never fabricated or hand-edited.
+- Failed benchmark and verification trials remain in the raw CSVs and are summarised in the report.
+- Unavailable algorithms are reported as unavailable, not as failed timings and not substituted.
+- Secret keys, KEM secret keys and raw signature bytes are never written to logs or reports; only sizes and SHA-256 digests of public artefacts are recorded.
+- Each run appends a new `run_id` block to the raw CSVs rather than editing earlier data.
+
+## Repository layout
+
+```text
+configs/        frozen experiment configuration
+scripts/        build, run, summarise and environment checks
+src/qpriv_zta/  descriptor encoding, liboqs adapter, E6 runner and analysis
+tests/          canonicalisation, crypto, schema, analysis and end-to-end tests
+results/        raw and processed measurements
+figures/        comparison graphs
+logs/           native build log
+vendor/         local liboqs source/build/install (ignored by Git)
+```
