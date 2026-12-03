@@ -38,28 +38,11 @@ def _numeric(df: pd.DataFrame, columns: Iterable[str]) -> pd.DataFrame:
     return df
 
 
-def load_run(raw_path: Path, run_id: str | None = None) -> tuple[str, pd.DataFrame]:
-    """Load a raw benchmark CSV and select one run."""
-    raw_path = Path(raw_path)
-    if not raw_path.exists():
-        raise FileNotFoundError(f"raw E6 results not found: {raw_path}")
-    df = pd.read_csv(raw_path)
-    if df.empty:
-        raise ValueError(f"raw E6 results are empty: {raw_path}")
-    if "run_id" not in df.columns:
-        raise ValueError("raw E6 results do not contain a run_id column")
-    if run_id is None:
-        run_ids = sorted(str(value) for value in df["run_id"].dropna().unique())
-        if not run_ids:
-            raise ValueError("raw E6 results contain no run IDs")
-        run_id = run_ids[-1]
-    df = df[df["run_id"].astype(str) == str(run_id)].copy()
-    if df.empty:
-        raise ValueError(f"run {run_id!r} not found in {raw_path}")
+def _decode_raw(df: pd.DataFrame) -> pd.DataFrame:
     for column in ("success", "reportable", "gc_disabled"):
         if column in df.columns:
             df[column] = _to_bool(df[column])
-    df = _numeric(
+    return _numeric(
         df,
         [
             "batch",
@@ -72,6 +55,32 @@ def load_run(raw_path: Path, run_id: str | None = None) -> tuple[str, pd.DataFra
             "signature_bytes",
         ],
     )
+
+
+def load_all_runs(raw_path: Path) -> pd.DataFrame:
+    """Load every retained run from a raw benchmark CSV."""
+    raw_path = Path(raw_path)
+    if not raw_path.exists():
+        raise FileNotFoundError(f"raw E6 results not found: {raw_path}")
+    df = pd.read_csv(raw_path)
+    if df.empty:
+        raise ValueError(f"raw E6 results are empty: {raw_path}")
+    if "run_id" not in df.columns:
+        raise ValueError("raw E6 results do not contain a run_id column")
+    return _decode_raw(df)
+
+
+def load_run(raw_path: Path, run_id: str | None = None) -> tuple[str, pd.DataFrame]:
+    """Load a raw benchmark CSV and select one run."""
+    df = load_all_runs(raw_path)
+    if run_id is None:
+        run_ids = sorted(str(value) for value in df["run_id"].dropna().unique())
+        if not run_ids:
+            raise ValueError("raw E6 results contain no run IDs")
+        run_id = run_ids[-1]
+    df = df[df["run_id"].astype(str) == str(run_id)].copy()
+    if df.empty:
+        raise ValueError(f"run {run_id!r} not found in {Path(raw_path)}")
     return str(run_id), df
 
 
@@ -175,6 +184,35 @@ def compute_latency_summary(df: pd.DataFrame) -> pd.DataFrame:
         summary["operation"], categories=_operation_order(summary["operation"]), ordered=True
     )
     return summary.sort_values(["parameter_set", "operation"]).reset_index(drop=True)
+
+
+def compute_all_run_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """Compute latency statistics separately for every retained run."""
+    frames: list[pd.DataFrame] = []
+    for run_id in sorted(str(value) for value in df["run_id"].dropna().unique()):
+        summary = compute_latency_summary(df[df["run_id"].astype(str) == run_id])
+        if summary.empty:
+            continue
+        summary = summary.copy()
+        summary.insert(0, "run_id", run_id)
+        frames.append(summary)
+    if not frames:
+        return pd.DataFrame()
+    columns = [
+        "run_id",
+        "parameter_set",
+        "operation",
+        "n_total",
+        "n_success",
+        "n_failure",
+        "median_ms",
+        "p95_ms",
+        "min_ms",
+        "max_ms",
+        "mean_ms",
+        "std_ms",
+    ]
+    return pd.concat(frames, ignore_index=True)[columns]
 
 
 def compute_batch_summary(df: pd.DataFrame) -> pd.DataFrame:
@@ -478,6 +516,11 @@ def _metric(summary: pd.DataFrame, parameter_set: str, operation: str, column: s
     return float(value) if isinstance(value, (int, float, np.integer, np.floating)) else None
 
 
+def _run_label(run_id: str) -> str:
+    parts = str(run_id).split("-")
+    return parts[1] if len(parts) >= 3 else str(run_id)
+
+
 def _describe_metric(summary: pd.DataFrame, operation: str, label: str) -> str:
     values = []
     for parameter_set in PARAMETER_ORDER:
@@ -497,6 +540,8 @@ def render_report(
     manifest: dict[str, Any],
     summary: pd.DataFrame,
     batch_summary: pd.DataFrame,
+    all_run_summary: pd.DataFrame,
+    run_manifests: list[dict[str, Any]],
     size_summary: pd.DataFrame,
     verification_summary: pd.DataFrame,
     descriptors: pd.DataFrame,
@@ -531,6 +576,11 @@ def render_report(
         else []
     )
     unavailable = [status for status in statuses if status != "AVAILABLE"]
+    retained_run_ids = (
+        sorted(str(value) for value in all_run_summary["run_id"].dropna().unique())
+        if not all_run_summary.empty and "run_id" in all_run_summary
+        else [run_id]
+    )
 
     lines: list[str] = []
     lines.append("# E6 — ML-DSA Benchmark Report")
@@ -806,6 +856,67 @@ def render_report(
     if "sizes" in figures:
         lines.append(f"![ML-DSA object sizes]({figures['sizes'].as_posix()})")
         lines.append("")
+    lines.append("### Repeatability across retained runs")
+    lines.append("")
+    lines.append(
+        f"The raw CSV retains **{len(retained_run_ids)}** complete run(s). The primary tables "
+        f"and figures above use `{run_id}` only; runs are not pooled. Each run's manifest records "
+        "the code revision, backend and environment used for that run."
+    )
+    lines.append("")
+    if run_manifests:
+        manifest_rows = []
+        for item in run_manifests:
+            item_environment = item.get("environment", {})
+            commit = str(item_environment.get("git_commit") or "")
+            manifest_rows.append(
+                (
+                    item.get("run_id", ""),
+                    item.get("started_at_utc", ""),
+                    item.get("status", ""),
+                    commit[:12],
+                    item.get("backend", {}).get("native_liboqs_version", ""),
+                    item.get("iterations", ""),
+                )
+            )
+        lines.append(
+            markdown_table(
+                ["Run", "Started (UTC)", "Status", "Commit", "liboqs", "Iterations"],
+                manifest_rows,
+            )
+        )
+        lines.append("")
+    if not all_run_summary.empty:
+        headers = ["Parameter set", "Operation"]
+        for retained_run in retained_run_ids:
+            label = _run_label(retained_run)
+            headers.extend([f"{label} median (ms)", f"{label} P95 (ms)"])
+        repeat_rows = []
+        for parameter_set in _parameter_order(all_run_summary["parameter_set"]):
+            for operation in _operation_order(all_run_summary["operation"]):
+                subset = all_run_summary[
+                    (all_run_summary["parameter_set"].astype(str) == parameter_set)
+                    & (all_run_summary["operation"].astype(str) == operation)
+                ]
+                row: list[Any] = [parameter_set, operation]
+                for retained_run in retained_run_ids:
+                    item = subset[subset["run_id"].astype(str) == retained_run]
+                    row.extend(
+                        [
+                            item.iloc[0]["median_ms"] if not item.empty else None,
+                            item.iloc[0]["p95_ms"] if not item.empty else None,
+                        ]
+                    )
+                repeat_rows.append(row)
+        lines.append(markdown_table(headers, repeat_rows))
+        lines.append("")
+        if len(retained_run_ids) > 1:
+            lines.append(
+                "Differences between retained runs are shown as measured. They reflect machine "
+                "state and scheduler variability; no run was discarded or replaced on the basis "
+                "of its timings."
+            )
+            lines.append("")
     lines.append("## 6. Signature verification tests")
     lines.append("")
     lines.append(
@@ -986,10 +1097,19 @@ def render_report(
     lines.append("")
     lines.append("## 9. Limitations and deviations")
     lines.append("")
-    lines.append("- Single machine, single operating-system family, one recorded run; no CPU pinning, isolated core or real-time scheduling.")
+    lines.append(
+        f"- Single machine, single operating-system family; {len(retained_run_ids)} complete "
+        "run(s) are retained and the primary tables use the latest. No CPU pinning, isolated "
+        "core or real-time scheduling."
+    )
     lines.append("- Python-visible timing includes ctypes and object allocation; it is not a pure C-call cycle count.")
     lines.append("- Garbage collection was disabled during timed loops as configured; this is recorded in the manifest and raw rows.")
     lines.append("- CPU frequency scaling, background processes and thermal state were not controlled beyond closing other work.")
+    lines.append(
+        "- Parameter sets were measured sequentially in the fixed order ML-DSA-44, ML-DSA-65, "
+        "ML-DSA-87; raw rows were appended between parameter-set blocks, outside the timed "
+        "calls. Measurement order, cache state and thermal history were not randomized."
+    )
     lines.append("- The descriptor uses a real ML-KEM-768 public-key hash, but E6 does not benchmark ML-KEM or establish an integrated handshake.")
     lines.append("- liboqs was built locally from tag 0.16.0 with a minimal algorithm set; the exact source commit and build flags are in the manifest.")
     lines.append("- The prototype uses software-held keys. No hardware-backed key storage or attestation is evaluated.")
@@ -1010,7 +1130,8 @@ def render_report(
     lines.append("- `results/raw/E6_verification_tests.csv` — positive and negative verification trials")
     lines.append("- `results/raw/E6_availability.csv` — parameter-set availability and size checks")
     lines.append("- `results/raw/manifests/E6_run_<run_id>.json` — run manifest")
-    lines.append("- `results/processed/E6_summary.csv` — latency summary")
+    lines.append("- `results/processed/E6_summary.csv` — latency summary for the reported run")
+    lines.append("- `results/processed/E6_summary_all_runs.csv` — latency summaries for every retained run")
     lines.append("- `results/processed/E6_summary_by_batch.csv` — per-batch stability")
     lines.append("- `results/processed/E6_sizes.csv` — object sizes")
     lines.append("- `results/processed/E6_verification_summary.csv` — verification-case summary")
@@ -1042,12 +1163,28 @@ def analyze_run(
 ) -> dict[str, Any]:
     """Load a run, write processed summaries and figures, and render the report."""
     run_id, raw_df = load_run(raw_path, run_id)
+    all_raw_df = load_all_runs(raw_path)
     verification_df = load_verification(verification_path, run_id)
     descriptors_df = load_descriptors(descriptors_path, run_id)
     manifest = load_manifest(manifest_path)
 
     summary = compute_latency_summary(raw_df)
     batch_summary = compute_batch_summary(raw_df)
+    all_run_summary = compute_all_run_summary(all_raw_df)
+    retained_run_ids = sorted(
+        str(value) for value in all_raw_df["run_id"].dropna().unique()
+    )
+    run_manifests: list[dict[str, Any]] = []
+    for retained_run in retained_run_ids:
+        candidate = Path(manifest_path).parent / f"E6_run_{retained_run}.json"
+        run_manifests.append(
+            load_manifest(candidate) if candidate.exists() else {"run_id": retained_run}
+        )
+    if not any(item.get("run_id") == run_id for item in run_manifests):
+        primary = dict(manifest)
+        primary.setdefault("run_id", run_id)
+        run_manifests.append(primary)
+        run_manifests.sort(key=lambda item: str(item.get("run_id", "")))
     expected_sizes = (
         manifest.get("config_snapshot", {}).get("signature", {}).get("expected_sizes", {})
     )
@@ -1062,12 +1199,14 @@ def analyze_run(
     figures_dir = ensure_directory(figures_dir)
 
     summary_path = processed_dir / "E6_summary.csv"
+    all_runs_path = processed_dir / "E6_summary_all_runs.csv"
     batch_path = processed_dir / "E6_summary_by_batch.csv"
     sizes_path = processed_dir / "E6_sizes.csv"
     verification_summary_path = processed_dir / "E6_verification_summary.csv"
     availability_path = processed_dir / "E6_availability.csv"
 
     summary.to_csv(summary_path, index=False)
+    all_run_summary.to_csv(all_runs_path, index=False)
     batch_summary.to_csv(batch_path, index=False)
     size_summary.to_csv(sizes_path, index=False)
     verification_summary.to_csv(verification_summary_path, index=False)
@@ -1089,6 +1228,8 @@ def analyze_run(
         manifest=manifest,
         summary=summary,
         batch_summary=batch_summary,
+        all_run_summary=all_run_summary,
+        run_manifests=run_manifests,
         size_summary=size_summary,
         verification_summary=verification_summary,
         descriptors=descriptors_df,
@@ -1106,6 +1247,7 @@ def analyze_run(
     return {
         "run_id": run_id,
         "summary_csv": summary_path,
+        "all_runs_csv": all_runs_path,
         "batch_csv": batch_path,
         "sizes_csv": sizes_path,
         "verification_summary_csv": verification_summary_path,

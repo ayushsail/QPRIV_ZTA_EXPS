@@ -99,7 +99,14 @@ def test_smoke_run_verification_matrix(smoke_run: dict) -> None:
 def test_smoke_run_analysis_outputs(smoke_run: dict) -> None:
     root = smoke_run["repo_root"]
     analysis = smoke_run["result"]["analysis"]
-    for key in ("summary_csv", "batch_csv", "sizes_csv", "verification_summary_csv", "availability_csv"):
+    for key in (
+        "summary_csv",
+        "all_runs_csv",
+        "batch_csv",
+        "sizes_csv",
+        "verification_summary_csv",
+        "availability_csv",
+    ):
         assert Path(analysis[key]).exists(), key
     for path in analysis["figures"].values():
         assert Path(path).exists() and Path(path).stat().st_size > 0
@@ -142,6 +149,7 @@ def test_smoke_run_outputs_are_confined_to_temp_repository(smoke_run: dict) -> N
         Path(result["analysis"][key])
         for key in (
             "summary_csv",
+            "all_runs_csv",
             "batch_csv",
             "sizes_csv",
             "verification_summary_csv",

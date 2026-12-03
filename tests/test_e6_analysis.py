@@ -13,6 +13,7 @@ import pytest
 from qpriv_zta.experiments import e6_analysis
 from qpriv_zta.experiments.e6_analysis import (
     analyze_run,
+    compute_all_run_summary,
     compute_batch_summary,
     compute_latency_summary,
     compute_size_summary,
@@ -118,6 +119,24 @@ def test_latency_summary_handles_all_failures() -> None:
     assert row["n_total"] == 1
     assert row["n_success"] == 0
     assert math.isnan(row["median_ms"])
+
+
+def test_all_run_summary_keeps_runs_separate() -> None:
+    first = _latency_frame()
+    first["run_id"] = "E6-run-1"
+    second = _latency_frame()
+    second["run_id"] = "E6-run-2"
+    second["duration_ms"] = second["duration_ms"] * 2.0
+    summary = compute_all_run_summary(pd.concat([first, second], ignore_index=True))
+    assert set(summary["run_id"]) == {"E6-run-1", "E6-run-2"}
+    sign_44 = summary[
+        (summary["parameter_set"] == "ML-DSA-44") & (summary["operation"] == "sign")
+    ]
+    assert len(sign_44) == 2
+    medians = sign_44.set_index("run_id")["median_ms"]
+    assert medians["E6-run-1"] == pytest.approx(5.5)
+    assert medians["E6-run-2"] == pytest.approx(11.0)
+    assert sign_44["n_total"].eq(11).all()
 
 
 def test_batch_summary_counts_each_batch() -> None:
@@ -404,7 +423,14 @@ def test_analyze_run_writes_processed_outputs_figures_and_report(tmp_path: Path)
     )
     assert result["measured_rows"] == 36
     assert result["verification_rows"] == 12
-    for key in ("summary_csv", "batch_csv", "sizes_csv", "verification_summary_csv", "availability_csv"):
+    for key in (
+        "summary_csv",
+        "all_runs_csv",
+        "batch_csv",
+        "sizes_csv",
+        "verification_summary_csv",
+        "availability_csv",
+    ):
         assert result[key].exists(), key
     for path in result["figures"].values():
         assert path.exists() and path.stat().st_size > 0
@@ -423,6 +449,8 @@ def test_analyze_run_writes_processed_outputs_figures_and_report(tmp_path: Path)
     assert "All recorded positive and negative verification trials matched their expected outcome" in text
     assert "For every executed parameter set" in text
     assert "figures/E6_latency_median.png" in text
+    assert "### Repeatability across retained runs" in text
+    assert "retains **1** complete run(s)" in text
 
 
 def test_load_run_selects_latest_and_numeric_types(tmp_path: Path) -> None:
