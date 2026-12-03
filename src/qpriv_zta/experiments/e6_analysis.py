@@ -362,9 +362,10 @@ def plot_latency_median(summary: pd.DataFrame, path: Path, run_id: str) -> None:
                     f"{value:.4f}",
                     (bar.get_x() + bar.get_width() / 2.0, value),
                     textcoords="offset points",
-                    xytext=(0, 4),
+                    xytext=(0, 5),
                     ha="center",
                     fontsize=8,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 0.4},
                 )
     fig.suptitle(f"E6 ML-DSA latency (median, min-max whiskers), run {run_id}")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
@@ -578,8 +579,8 @@ def render_report(
         ("liboqs source commit", build.get("commit")),
         ("liboqs source tag", build.get("describe")),
         ("liboqs build type", build.get("build_type")),
-        ("liboqs shared library", build.get("shared_library")),
-        ("OpenSSL used", build.get("openssl")),
+        ("BUILD_SHARED_LIBS", build.get("shared_library")),
+        ("OQS_USE_OPENSSL", build.get("openssl")),
         ("Minimal build", build.get("minimal_build")),
         ("Compiler", f"{build.get('compiler', {}).get('path')} (version {build.get('compiler', {}).get('version')})"),
         ("CMake", environment.get("tools", {}).get("cmake")),
@@ -941,29 +942,29 @@ def render_report(
     if sizes_all_match:
         lines.append(
             "For every executed parameter set, the measured public-key, secret-key and "
-            "signature sizes matched the configured FIPS 204 sizes. "
+            "signature sizes matched the configured FIPS 204 sizes."
         )
     else:
         lines.append(
             "At least one measured object size did not match the configured FIPS 204 size; "
-            "see section 4 before using the corresponding latency results. "
+            "see section 4 before using the corresponding latency results."
         )
     if verification_all_passed:
         lines.append(
             "All recorded positive and negative verification trials matched their expected "
             "outcome: valid descriptors were accepted, and modified descriptors, modified "
-            "signatures and unrelated keys were rejected. "
+            "signatures and unrelated keys were rejected."
         )
     else:
         lines.append(
             "At least one verification trial did not match its expected outcome; the failed "
-            "trials are retained in section 7 and in the raw verification log. "
+            "trials are retained in section 7 and in the raw verification log."
         )
     if unavailable:
         lines.append(
             "The availability preflight did not report every configured parameter set as "
             "AVAILABLE with matching sizes; unavailable or mismatched parameter sets were "
-            "not benchmarked and are listed in section 4. "
+            "not benchmarked and are listed in section 4."
         )
     lines.append(
         "These are functional and performance checks on one software implementation, not a "

@@ -1,0 +1,4 @@
+actual_public_key_bytes,actual_secret_key_bytes,actual_signature_bytes,alg_version,available,backend,claimed_nist_level,expected_public_key_bytes,expected_secret_key_bytes,expected_signature_bytes,experiment_id,native_liboqs_version,parameter_set,reason,run_id,sizes_match,status,timestamp_utc
+1312,2560,2420,FIPS204,True,liboqs-python,2,1312,2560,2420,E6,0.16.0,ML-DSA-44,,E6-20261203T211623Z-56a15c,True,AVAILABLE,2026-12-03T21:16:28.325794Z
+1952,4032,3309,FIPS204,True,liboqs-python,3,1952,4032,3309,E6,0.16.0,ML-DSA-65,,E6-20261203T211623Z-56a15c,True,AVAILABLE,2026-12-03T21:16:28.326631Z
+2592,4896,4627,FIPS204,True,liboqs-python,5,2592,4896,4627,E6,0.16.0,ML-DSA-87,,E6-20261203T211623Z-56a15c,True,AVAILABLE,2026-12-03T21:16:28.327377Z

@@ -1,0 +1,363 @@
+{
+  "availability": [
+    {
+      "actual_public_key_bytes": 1312,
+      "actual_secret_key_bytes": 2560,
+      "actual_signature_bytes": 2420,
+      "alg_version": "FIPS204",
+      "available": true,
+      "backend": "liboqs-python",
+      "claimed_nist_level": 2,
+      "expected_public_key_bytes": 1312,
+      "expected_secret_key_bytes": 2560,
+      "expected_signature_bytes": 2420,
+      "experiment_id": "E6",
+      "native_liboqs_version": "0.16.0",
+      "parameter_set": "ML-DSA-44",
+      "reason": "",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "sizes_match": true,
+      "status": "AVAILABLE",
+      "timestamp_utc": "2026-12-03T21:16:28.325794Z"
+    },
+    {
+      "actual_public_key_bytes": 1952,
+      "actual_secret_key_bytes": 4032,
+      "actual_signature_bytes": 3309,
+      "alg_version": "FIPS204",
+      "available": true,
+      "backend": "liboqs-python",
+      "claimed_nist_level": 3,
+      "expected_public_key_bytes": 1952,
+      "expected_secret_key_bytes": 4032,
+      "expected_signature_bytes": 3309,
+      "experiment_id": "E6",
+      "native_liboqs_version": "0.16.0",
+      "parameter_set": "ML-DSA-65",
+      "reason": "",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "sizes_match": true,
+      "status": "AVAILABLE",
+      "timestamp_utc": "2026-12-03T21:16:28.326631Z"
+    },
+    {
+      "actual_public_key_bytes": 2592,
+      "actual_secret_key_bytes": 4896,
+      "actual_signature_bytes": 4627,
+      "alg_version": "FIPS204",
+      "available": true,
+      "backend": "liboqs-python",
+      "claimed_nist_level": 5,
+      "expected_public_key_bytes": 2592,
+      "expected_secret_key_bytes": 4896,
+      "expected_signature_bytes": 4627,
+      "experiment_id": "E6",
+      "native_liboqs_version": "0.16.0",
+      "parameter_set": "ML-DSA-87",
+      "reason": "",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "sizes_match": true,
+      "status": "AVAILABLE",
+      "timestamp_utc": "2026-12-03T21:16:28.327377Z"
+    }
+  ],
+  "backend": {
+    "enabled_kem_algorithms": [
+      "ML-KEM-512",
+      "ML-KEM-768",
+      "ML-KEM-1024"
+    ],
+    "enabled_signature_algorithms": [
+      "ML-DSA-44",
+      "ML-DSA-65",
+      "ML-DSA-87"
+    ],
+    "install_prefix": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs-install",
+    "name": "liboqs-python",
+    "native_liboqs_version": "0.16.0",
+    "python_binding_version": "0.16.0.2",
+    "shared_library": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs-install\\bin\\oqs.dll",
+    "shared_library_sha256": "271101deb612f987fe7c9e39d9dd2b7295c91fc50d600503616cea9d01f16668",
+    "signature_details": {
+      "ML-DSA-44": {
+        "claimed_nist_level": 2,
+        "is_euf_cma": true,
+        "is_suf_cma": false,
+        "public_key_bytes": 1312,
+        "secret_key_bytes": 2560,
+        "signature_bytes": 2420,
+        "supports_context_signing": true,
+        "version": "FIPS204"
+      },
+      "ML-DSA-65": {
+        "claimed_nist_level": 3,
+        "is_euf_cma": true,
+        "is_suf_cma": false,
+        "public_key_bytes": 1952,
+        "secret_key_bytes": 4032,
+        "signature_bytes": 3309,
+        "supports_context_signing": true,
+        "version": "FIPS204"
+      },
+      "ML-DSA-87": {
+        "claimed_nist_level": 5,
+        "is_euf_cma": true,
+        "is_suf_cma": false,
+        "public_key_bytes": 2592,
+        "secret_key_bytes": 4896,
+        "signature_bytes": 4627,
+        "supports_context_signing": true,
+        "version": "FIPS204"
+      }
+    }
+  },
+  "batch_size": 250,
+  "benchmark_failure_count": 0,
+  "code_sha256": {
+    "canonical.py": "28eb1dc9b49d350eac745fcbd46e0af4ce7f854fed067483d83e2125e5fc4f16",
+    "config": "ebb0ce8984702395dc1afa066f0e4d83767242ab5cedb152b433e3a3d6e19372",
+    "e6.py": "b0be39ed0241c03dd70867a3a4c4d37a7a577600628d2abd5ebbe970744c67a3",
+    "pqc.py": "7fa2adc8490538288049bd391cf21df08adff369406d5f6386c4196b6b67adf0"
+  },
+  "command": [
+    "scripts\\run_e6.py",
+    "--config",
+    "configs\\e6_config.yaml"
+  ],
+  "config_path": "configs\\e6_config.yaml",
+  "config_sha256": "ebb0ce8984702395dc1afa066f0e4d83767242ab5cedb152b433e3a3d6e19372",
+  "config_snapshot": {
+    "descriptor": {
+      "descriptor_type": "PQC-AUTH-DESCRIPTOR",
+      "kem_algorithm": "ML-KEM-768",
+      "protocol": "QPriv-ZTA",
+      "protocol_version": "1.0",
+      "server_identity": "zta-pdp://qpriv.example",
+      "validity_days": 7
+    },
+    "experiment": {
+      "batch_size": 250,
+      "gc_disable_during_timing": true,
+      "id": "E6",
+      "iterations": 1000,
+      "name": "ML-DSA benchmark",
+      "negative_trials": 100,
+      "random_seed": 20261204,
+      "timer": "time.perf_counter_ns",
+      "warmup_iterations": 50
+    },
+    "paths": {
+      "figures": "figures",
+      "report": "E6_REPORT.md",
+      "results_processed": "results/processed",
+      "results_raw": "results/raw"
+    },
+    "signature": {
+      "expected_sizes": {
+        "ML-DSA-44": {
+          "public_key": 1312,
+          "secret_key": 2560,
+          "signature": 2420
+        },
+        "ML-DSA-65": {
+          "public_key": 1952,
+          "secret_key": 4032,
+          "signature": 3309
+        },
+        "ML-DSA-87": {
+          "public_key": 2592,
+          "secret_key": 4896,
+          "signature": 4627
+        }
+      },
+      "parameter_sets": [
+        "ML-DSA-44",
+        "ML-DSA-65",
+        "ML-DSA-87"
+      ]
+    }
+  },
+  "descriptor_common": {
+    "descriptor_type": "PQC-AUTH-DESCRIPTOR",
+    "kem_algorithm": "ML-KEM-768",
+    "kem_public_key_bytes": 1184,
+    "kem_public_key_sha256": "a1de9dfe6c19a295e208e7a72845a19965ceb5a60b8473905f88e880c019d303",
+    "protocol": "QPriv-ZTA",
+    "protocol_version": "1.0",
+    "server_identity": "zta-pdp://qpriv.example",
+    "validity_days": 7
+  },
+  "descriptors": {
+    "ML-DSA-44": {
+      "challenge_id": "f8f82c2e-552f-40cc-a55d-51d67dee2cbe",
+      "descriptor_bytes": 547,
+      "descriptor_sha256": "8f97295815f30e0a4feb4683732f9332e445c972da41be3b2f4008e632c606c4",
+      "descriptor_type": "PQC-AUTH-DESCRIPTOR",
+      "experiment_id": "E6",
+      "initial_verification": true,
+      "kem_algorithm": "ML-KEM-768",
+      "kem_public_key_sha256": "a1de9dfe6c19a295e208e7a72845a19965ceb5a60b8473905f88e880c019d303",
+      "key_id": "qpriv-e6-ml-dsa-44-bbd26e04642d4ef5a9417c97795fa7a9",
+      "not_after": "2026-12-10T21:16:23Z",
+      "not_before": "2026-12-03T21:16:23Z",
+      "parameter_set": "ML-DSA-44",
+      "protocol": "QPriv-ZTA",
+      "protocol_version": "1.0",
+      "public_key_bytes": 1312,
+      "public_key_sha256": "7571c5a3d2026ab11e5991f293bde4d1870dc3dc4d7653ee7c55ab02340f30ac",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "server_identity": "zta-pdp://qpriv.example",
+      "session_id": "f31f5667-da4d-458a-ba33-bbec2eca2715",
+      "signature_algorithm": "ML-DSA-44",
+      "signature_bytes": 2420,
+      "signature_sha256": "8a2392580e3e3b463459c7af9eb48e40a6076b0c2b8a4cb3d29f672507ac6390",
+      "timestamp_utc": "2026-12-03T21:16:28.351766Z",
+      "verification_error": ""
+    },
+    "ML-DSA-65": {
+      "challenge_id": "95884d14-6b63-4be3-8a7b-f05be1a17f50",
+      "descriptor_bytes": 547,
+      "descriptor_sha256": "0e9bd1ea9f284d119333292085e494fd8d210c806cbaf3e400bbc312b4d95979",
+      "descriptor_type": "PQC-AUTH-DESCRIPTOR",
+      "experiment_id": "E6",
+      "initial_verification": true,
+      "kem_algorithm": "ML-KEM-768",
+      "kem_public_key_sha256": "a1de9dfe6c19a295e208e7a72845a19965ceb5a60b8473905f88e880c019d303",
+      "key_id": "qpriv-e6-ml-dsa-65-56844dafb5b74cc08c9c9995d4e9c8a7",
+      "not_after": "2026-12-10T21:16:23Z",
+      "not_before": "2026-12-03T21:16:23Z",
+      "parameter_set": "ML-DSA-65",
+      "protocol": "QPriv-ZTA",
+      "protocol_version": "1.0",
+      "public_key_bytes": 1952,
+      "public_key_sha256": "154586744eb25f53a32508b22b65688713d86444fea0b8f011b2f810e43d12ec",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "server_identity": "zta-pdp://qpriv.example",
+      "session_id": "eed56986-114e-4dea-b4a6-7331d7c941f1",
+      "signature_algorithm": "ML-DSA-65",
+      "signature_bytes": 3309,
+      "signature_sha256": "3c82aac3f7b68d8d04fa3e136dbb02aa8edf223ce3a55067cbcc669bb7be7fb3",
+      "timestamp_utc": "2026-12-03T21:16:36.145685Z",
+      "verification_error": ""
+    },
+    "ML-DSA-87": {
+      "challenge_id": "afab9442-4e0d-4985-907e-1c9aa24dc1a8",
+      "descriptor_bytes": 547,
+      "descriptor_sha256": "2fe0412957224356db4bd9b6c2e3f113fe83e32a56c8cc0dcd40da808e3f4ed3",
+      "descriptor_type": "PQC-AUTH-DESCRIPTOR",
+      "experiment_id": "E6",
+      "initial_verification": true,
+      "kem_algorithm": "ML-KEM-768",
+      "kem_public_key_sha256": "a1de9dfe6c19a295e208e7a72845a19965ceb5a60b8473905f88e880c019d303",
+      "key_id": "qpriv-e6-ml-dsa-87-5cde04fadcd84871839699a68789b4fc",
+      "not_after": "2026-12-10T21:16:23Z",
+      "not_before": "2026-12-03T21:16:23Z",
+      "parameter_set": "ML-DSA-87",
+      "protocol": "QPriv-ZTA",
+      "protocol_version": "1.0",
+      "public_key_bytes": 2592,
+      "public_key_sha256": "40a1ab3f902eedf0535937ca75d6aef2f08cd69913414b2f6ce3b933e658083d",
+      "run_id": "E6-20261203T211623Z-56a15c",
+      "server_identity": "zta-pdp://qpriv.example",
+      "session_id": "78a59f33-38ca-43fa-b9c3-4779db60e281",
+      "signature_algorithm": "ML-DSA-87",
+      "signature_bytes": 4627,
+      "signature_sha256": "4d4b6cfda592abd37a6af494520f992a1aeb1067ac03e8bb297e602f9bdc33a5",
+      "timestamp_utc": "2026-12-03T21:16:50.452440Z",
+      "verification_error": ""
+    }
+  },
+  "duration_seconds": 44.137,
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_frequency_mhz_current": 1792.0,
+    "cpu_frequency_mhz_max": 1992.0,
+    "cpu_logical_cores": 8,
+    "cpu_physical_cores": 4,
+    "disk_free_gb": 20.86,
+    "disk_total_gb": 202.87,
+    "environment_variables": {
+      "OQS_INSTALL_PATH": null,
+      "PATH_contains_liboqs": false,
+      "PYTHONPATH": null
+    },
+    "git_commit": "973a580df32b5286899ac1521b04e1b0ccbeb707",
+    "git_dirty": false,
+    "git_status_porcelain": [],
+    "hostname": "DESKTOP-SN4BNKP",
+    "kernel_version": "10.0.19045",
+    "liboqs_build": {
+      "build_type": "Release",
+      "commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "compiler": {
+        "path": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+        "version": "19.29.30159.0"
+      },
+      "describe": "0.16.0",
+      "minimal_build": "KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87",
+      "openssl": null,
+      "shared_library": null,
+      "source_directory": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs"
+    },
+    "operator": "SOHAM",
+    "os": "Windows 10 Pro 22H2 build 19045",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "python_packages": {
+      "PyYAML": "6.0.4",
+      "liboqs-python": "0.16.0.2",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "python_version": "3.13.7",
+    "ram_total_gb": 7.9,
+    "repository": "C:\\Users\\SOHAM\\qpriv-zta-experiments",
+    "timestamp_utc": "2026-12-03T21:16:23.338071Z",
+    "tools": {
+      "cmake": "cmake version 4.5.1",
+      "git": "git version 2.50.1.windows.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "experiment_id": "E6",
+  "finished_at_utc": "2026-12-03T21:17:07.200247Z",
+  "gc_disabled_during_timing": true,
+  "iterations": 1000,
+  "negative_trials": 100,
+  "notes": "No private keys, KEM secret keys, raw signatures or secret material are recorded. Timings cover the Python-visible liboqs call.",
+  "outputs": {
+    "availability": "results\\raw\\E6_availability.csv",
+    "descriptors": "results\\raw\\E6_descriptors.csv",
+    "raw": "results\\raw\\E6_mldsa.csv",
+    "verification_tests": "results\\raw\\E6_verification_tests.csv",
+    "warmup": "results\\raw\\E6_warmup.csv"
+  },
+  "parameter_sets_executed": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+  ],
+  "parameter_sets_requested": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+  ],
+  "run_id": "E6-20261203T211623Z-56a15c",
+  "schema_version": "1.0",
+  "started_at_utc": "2026-12-03T21:16:23.062781Z",
+  "status": "COMPLETED",
+  "timer": "time.perf_counter_ns",
+  "verification": {
+    "failed_trials": 0,
+    "passed_trials": 6300,
+    "security_check_passed": true,
+    "total_trials": 6300
+  },
+  "warmup_iterations": 50
+}

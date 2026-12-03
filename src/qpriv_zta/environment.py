@@ -195,10 +195,10 @@ def liboqs_build_info() -> dict[str, Any]:
     if cache.exists():
         text = cache.read_text(encoding="utf-8", errors="replace")
         patterns = {
-            "build_type": r"^CMAKE_BUILD_TYPE:STRING=(.*)$",
-            "shared_library": r"^BUILD_SHARED_LIBS:BOOL=(.*)$",
-            "openssl": r"^OQS_USE_OPENSSL:BOOL=(.*)$",
-            "minimal_build": r"^OQS_MINIMAL_BUILD:STRING=(.*)$",
+            "build_type": r"^CMAKE_BUILD_TYPE:[A-Z]+=(.*)$",
+            "shared_library": r"^BUILD_SHARED_LIBS:[A-Z]+=(.*)$",
+            "openssl": r"^OQS_USE_OPENSSL:[A-Z]+=(.*)$",
+            "minimal_build": r"^OQS_MINIMAL_BUILD:[A-Z]+=(.*)$",
         }
         for key, pattern in patterns.items():
             match = re.search(pattern, text, flags=re.MULTILINE)
