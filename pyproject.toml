@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qpriv-zta"
 version = "0.1.0"
-description = "QPriv-ZTA experiment harness (E6: ML-DSA, E7: Groth16 ZKP, E8: replay evaluation)"
+description = "QPriv-ZTA experiment harness (E6: ML-DSA, E7: Groth16 ZKP, E8: replay evaluation, E9: input-injection evaluation)"
 requires-python = ">=3.11"
 dependencies = [
   "liboqs-python>=0.16.0.2,<0.17",
@@ -25,5 +25,5 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-python_files = ["test_*.py", "*_test.py", "E8_replay_tests.py"]
+python_files = ["test_*.py", "*_test.py", "E8_replay_tests.py", "E9_injection_tests.py"]
 addopts = "-ra"

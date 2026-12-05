@@ -2,7 +2,7 @@
 
 Experiment harness for **QPriv-ZTA — Privacy-Preserving Behavioral Biometric Continuous Authentication for Zero Trust Architectures**.
 
-This repository implements **Experiment E6: ML-DSA benchmark**, **Experiment E7: Groth16 verify-not-decode ZKP benchmark**, and **Experiment E8: replay attack evaluation**. E9–E10 are not implemented.
+This repository implements **Experiment E6: ML-DSA benchmark**, **Experiment E7: Groth16 verify-not-decode ZKP benchmark**, **Experiment E8: replay attack evaluation**, and **Experiment E9: input-injection evaluation**. E10 is not implemented.
 
 ## E6 scope
 
@@ -123,6 +123,50 @@ restart, cross-context, modified-field and expired-challenge cases.
 .venv\Scripts\python.exe -m pytest tests\E8_replay_tests.py -q
 ```
 
+## E9 scope
+
+E9 evaluates input injection against the behavioural-authentication path while
+keeping the frozen E7 BCH/Poseidon/Groth16 backend. The repository contained no
+behavioural capture, feature-extraction, matcher or fuzzy-extractor
+implementation, so E9 supplies a **test-only event-boundary pipeline**. Inputs
+are constructed in-process as raw key-down/key-up events; no OS-level trusted
+capture, platform attestation or liveness signal is evaluated.
+
+The experiment uses five synthetic target accounts, 20 trials per account for
+each of four injection classes and a genuine held-out control (500 attempts
+total), with separate deterministic RNG streams for the auxiliary population,
+enrolment, validation, victim leak, replay capture and held-out test data. The
+behavioural threshold is calibrated only on each target's validation split.
+Class A uses random syntactically valid timings; class B uses auxiliary
+population statistics; class C uses a declared ten-sample victim profile; class
+D replays previously captured genuine events under a fresh nonce and a newly
+generated proof. All classes assume the attacker controls the event input while
+the honest client retains the enrolment state and runs the prover; E9 does not
+attempt to forge a Groth16 proof without the device secrets.
+
+Every attempt records feature validation, behavioural match, BCH fuzzy
+reconstruction, real Groth16 proof generation, proof verification, policy
+decision and terminal failure stage. Failed attempts are retained. The measured
+run found that classes A and B stop at the behavioural matcher, while classes C
+and D pass the matcher and the full E7 proof pipeline. Those acceptances are
+reported as victim-profile leakage and residual liveness/origin risk: proof
+freshness does not establish that input came from a live human or a trusted
+capture device. See `docs/capture_boundary.md` and `E9_REPORT.md`.
+
+```powershell
+# Full input-injection evaluation (500 attempts; requires E7 proving artifacts)
+.venv\Scripts\python.exe scripts\run_e9.py --config configs\e9_config.yaml
+
+# Small pilot with a separate seed and tagged outputs
+.venv\Scripts\python.exe scripts\run_e9.py --targets 1 --trials 2 --seed 888001 --tag pilot
+
+# Regenerate the summary, figure and report from retained raw measurements
+.venv\Scripts\python.exe scripts\summarize_e9.py --config configs\e9_config.yaml
+
+# Automated E9 tests
+.venv\Scripts\python.exe -m pytest tests\E9_injection_tests.py -q
+```
+
 ## Outputs
 
 - `results/raw/E6_mldsa.csv` — measured trials; failed trials are retained.
@@ -150,6 +194,12 @@ restart, cross-context, modified-field and expired-challenge cases.
 - `results/processed/E8_summary.csv` — E8 per-case replay summary and acceptance results.
 - `figures/E8_reject_latency.png` — E8 median rejection latency by case.
 - `E8_REPORT.md` — E8 replay report with limitations and security findings.
+- `results/raw/E9_injection.csv` — E9 per-attempt injection outcomes and terminal stages; failed attempts retained.
+- `results/raw/manifests/E9_run_<run_id>.json` — E9 environment, config, seed separation, artifact hashes, counts and checks.
+- `results/processed/E9_injection_summary.csv` — E9 stage-wise and final acceptance summary by injection class.
+- `figures/E9_attack_classes.png` — E9 stage-wise pass rates and terminal stages by injection class.
+- `docs/capture_boundary.md` — E9 event boundary, data separation and assurance scope.
+- `E9_REPORT.md` — E9 input-injection report with limitations and liveness findings.
 
 ## Integrity rules
 
@@ -164,7 +214,7 @@ restart, cross-context, modified-field and expired-challenge cases.
 ```text
 configs/        frozen experiment configuration
 scripts/        build, run, summarise and environment checks
-src/qpriv_zta/  descriptor encoding, liboqs adapter, E6/E7 runners, protocol verifier and E8 replay analysis
+src/qpriv_zta/  descriptor encoding, liboqs adapter, E6/E7 runners, protocol verifier, E8 replay analysis and E9 behavioural/injection harness
 tests/          canonicalisation, crypto, schema, analysis and end-to-end tests
 results/        raw and processed measurements
 figures/        comparison graphs

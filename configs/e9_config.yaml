@@ -1,0 +1,51 @@
+experiment:
+  id: E9
+  name: Input injection evaluation
+  trials_per_target: 20
+  target_users: 5
+  master_seed: 20261205
+  trusted_capture_enabled: false
+  max_false_alarm_rate: 0.10
+
+behaviour:
+  key_count: 32
+  dwell_min_ms: 35
+  dwell_max_ms: 400
+  dwell_mean_ms: 100
+  dwell_between_user_std_ms: 20
+  dwell_within_user_std_ms: 6
+  flight_min_ms: 5
+  flight_max_ms: 800
+  flight_mean_ms: 140
+  flight_between_user_std_ms: 28
+  flight_within_user_std_ms: 8
+  max_duration_ms: 60000
+  enrollment_samples: 24
+  validation_samples: 60
+  threshold_percentile: 95
+  threshold_multiplier: 1.5
+
+population:
+  auxiliary_users: 80
+
+attack_c:
+  # Limited victim profile: ten genuine observations, not held-out test data.
+  leak_samples: 10
+  noise_inflation: 1.25
+
+fuzzy:
+  code: BCH(63,18,21)
+  t: 8
+
+proof:
+  wasm: artifacts/e7/build/qpriv_auth_js/qpriv_auth.wasm
+  zkey: artifacts/e7/setup/qpriv_auth_final.zkey
+  vk: artifacts/e7/setup/verification_key.json
+  service: scripts/e9_prover.js
+  timeout_seconds: 300
+
+paths:
+  results_raw: results/raw
+  results_processed: results/processed
+  figures: figures
+  artifacts: artifacts/e9/tmp

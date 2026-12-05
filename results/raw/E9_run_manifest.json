@@ -1,0 +1,315 @@
+{
+  "behaviour": {
+    "dwell_max_ms": 400.0,
+    "dwell_min_ms": 35.0,
+    "enrollment_samples": 24,
+    "feature_count": 63,
+    "flight_max_ms": 800.0,
+    "flight_min_ms": 5.0,
+    "key_count": 32,
+    "threshold_multiplier": 1.5,
+    "threshold_percentile": 95.0,
+    "threshold_source": "per-target validation split only; held-out test samples never used for thresholding",
+    "validation_samples": 60
+  },
+  "code_hashes": {
+    "configs/e9_config.yaml": "a46a53c137200f943d4ef10ae441a1b84bee002afb3bdae657db93927fe45b9f",
+    "docs/capture_boundary.md": "7e87612da56e11ee3c21e1e93cc2bc297fdc130488607f5d90293d23afea4f6c",
+    "scripts/e9_prover.js": "63d40e5d52f93e22663672249ec0df845d2a295629e79a1208d11cb586c8c769",
+    "scripts/run_e9.py": "bba4199877c63c7da76d17486bd6da702cfb37c488c75cbbf5510ed75d2385e7",
+    "scripts/summarize_e9.py": "0bf53bf436764f5e21354fb9b092271d14396459f9fe0f1f2660d7b867a4711e",
+    "src/qpriv_zta/behaviour/__init__.py": "9e16ad99a6f8a365398f7d38519cb15890627db82baa64e38d3e60f6e04acbea",
+    "src/qpriv_zta/behaviour/events.py": "983c291f9190d3b128fc65c548e166b59dce11ff2c4e16b047ac51519e99fc16",
+    "src/qpriv_zta/behaviour/fuzzy.py": "b53343ed7f86a08015b5d40f2f7f4376bd5cadd141b8e02868b165adf135f603",
+    "src/qpriv_zta/behaviour/pipeline.py": "916ce8620005837efca9c9110a1e6b0e5d27260b0ae34874c724990ff630c123",
+    "src/qpriv_zta/behaviour/proof_service.py": "5b4f082043ff4e709a2158139dc2adb4053f0985158376134e93eb2da92de62d",
+    "src/qpriv_zta/behaviour/synthetic.py": "b488f0d46a574d2fe37e7a055b152e9c44e609076976ff418094a55fb8be21ab",
+    "src/qpriv_zta/experiments/e9.py": "61e90c03723edb72e0cab5c30109fc4ee0e7756159fe4d5acf6dbfb6015a33a3",
+    "src/qpriv_zta/experiments/e9_analysis.py": "f55357ab934637cd7cf1c13aef64998d2db4f41b333b76ef46f0d7bac115619a",
+    "src/qpriv_zta/experiments/e9_schema.py": "2f9b6fed3ae9dbf1825867eda275c1f5942381e8047e9480b9886d283ab6c267",
+    "tests/E9_injection_tests.py": "85ead981eaaba5bd791f57a9d03dd2ac54134f591c6ac640db5b7e66fb5f2394"
+  },
+  "completed_at": "2026-12-05T16:00:08.334099Z",
+  "config_path": "configs/e9_config.yaml",
+  "config_sha256": "a46a53c137200f943d4ef10ae441a1b84bee002afb3bdae657db93927fe45b9f",
+  "counts": {
+    "accepted": 300,
+    "attempts": 500,
+    "backend_errors": 0,
+    "false_alarms": 0,
+    "per_class_accepted": {
+      "A_random": 0,
+      "B_population_average": 0,
+      "C_victim_informed": 100,
+      "D_replayed_genuine": 100,
+      "baseline": 100
+    },
+    "rejected": 200
+  },
+  "design": {
+    "capture_boundary": "in-process event boundary (test client)",
+    "classes": [
+      "baseline",
+      "A_random",
+      "B_population_average",
+      "C_victim_informed",
+      "D_replayed_genuine"
+    ],
+    "independent_users_note": "20 repeated trials per class over 5 synthetic accounts are not independent users",
+    "target_accounts": 5,
+    "total_attempts": 500,
+    "trials_per_target_per_class": 20,
+    "trusted_capture_enabled": false
+  },
+  "duration_seconds": 636.407,
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_frequency_mhz_current": 1792.0,
+    "cpu_frequency_mhz_max": 1992.0,
+    "cpu_logical_cores": 8,
+    "cpu_physical_cores": 4,
+    "disk_free_gb": 21.7,
+    "disk_total_gb": 202.87,
+    "environment_variables": {
+      "OQS_INSTALL_PATH": null,
+      "PATH_contains_liboqs": false,
+      "PYTHONPATH": "src"
+    },
+    "git_commit": "c8515044b5301f496631be1d52954695632bb382",
+    "git_dirty": true,
+    "git_status_porcelain": [
+      " M README.md",
+      " M pyproject.toml",
+      "?? E9_REPORT.md",
+      "?? configs/e9_config.yaml",
+      "?? docs/capture_boundary.md",
+      "?? figures/E9_attack_classes.png",
+      "?? results/processed/E9_injection_summary.csv",
+      "?? results/raw/E9_injection.csv",
+      "?? scripts/e9_prover.js",
+      "?? scripts/run_e9.py",
+      "?? scripts/summarize_e9.py",
+      "?? src/qpriv_zta/behaviour/",
+      "?? src/qpriv_zta/experiments/e9.py",
+      "?? src/qpriv_zta/experiments/e9_analysis.py",
+      "?? src/qpriv_zta/experiments/e9_schema.py",
+      "?? tests/E9_injection_tests.py"
+    ],
+    "hostname": "DESKTOP-SN4BNKP",
+    "kernel_version": "10.0.19045",
+    "liboqs_build": {
+      "build_type": "Release",
+      "commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "compiler": {
+        "path": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+        "version": "19.29.30159.0"
+      },
+      "describe": "0.16.0",
+      "minimal_build": "KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87",
+      "openssl": "OFF",
+      "shared_library": "ON",
+      "source_directory": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs"
+    },
+    "operator": "SOHAM",
+    "os": "Windows 10 Pro 22H2 build 19045",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "python_packages": {
+      "PyYAML": "6.0.4",
+      "liboqs-python": "0.16.0.2",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "python_version": "3.13.7",
+    "ram_total_gb": 7.9,
+    "repository": "C:\\Users\\SOHAM\\qpriv-zta-experiments",
+    "timestamp_utc": "2026-12-05T15:49:29.085490Z",
+    "tools": {
+      "cmake": "cmake version 4.5.1",
+      "git": "git version 2.50.1.windows.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "experiment": "E9",
+  "experiment_id": "E9",
+  "findings": {
+    "baseline_accepts": 100,
+    "class_A_accepts": 0,
+    "class_B_accepts": 0,
+    "class_C_accepts": 100,
+    "class_D_accepts": 100,
+    "replay_freshness_note": "Class D acceptance means a fresh proof over replayed genuine events is accepted; proof freshness does not establish input origin or human presence.",
+    "victim_profile_note": "Class C acceptance means the behavioural matcher was defeated by the declared limited victim profile; cryptographic proof validity does not compensate for a failed behavioural gate."
+  },
+  "injection_classes": [
+    {
+      "attacker_knowledge": "none (held-out genuine test-client samples)",
+      "class_id": "baseline",
+      "input_origin": "genuine_test_client",
+      "label": "Genuine held-out control",
+      "notes": "Positive control; not an attack."
+    },
+    {
+      "attacker_knowledge": "frozen dwell/flight limits only",
+      "class_id": "A_random",
+      "input_origin": "synthetic_injection",
+      "label": "A: random syntactic",
+      "notes": "Uniform timings inside the accepted limits; no target statistics."
+    },
+    {
+      "attacker_knowledge": "auxiliary population mean and covariance",
+      "class_id": "B_population_average",
+      "input_origin": "synthetic_injection",
+      "label": "B: population-average mimicry",
+      "notes": "Target excluded from the auxiliary population baseline."
+    },
+    {
+      "attacker_knowledge": "limited victim profile: 10 leaked samples (mean/std)",
+      "class_id": "C_victim_informed",
+      "input_origin": "synthetic_injection",
+      "label": "C: victim-profile mimicry",
+      "notes": "Leak stream is disjoint from enrolment, validation and held-out tests."
+    },
+    {
+      "attacker_knowledge": "previously captured genuine event sequence",
+      "class_id": "D_replayed_genuine",
+      "input_origin": "replayed_genuine_capture",
+      "label": "D: replayed genuine events",
+      "notes": "Fresh nonce and newly generated proof; events replayed under a new epoch."
+    }
+  ],
+  "limitations": [
+    "No production behavioural authentication pipeline exists in the repository; the tested pipeline is a test-only event-boundary implementation.",
+    "Inputs are injected in-process at the event boundary. No OS-level trusted capture, hardware attestation or platform integrity signal is evaluated.",
+    "All timing data is synthetic. Five target accounts with repeated trials are not 100 independent users, and results do not estimate a population false-accept rate.",
+    "The frozen E7 circuit binds commitment, helper hash, nonce, session, resource, transcript and protocol tag, but not the epoch or an input-origin signal.",
+    "Proof freshness and validity are cryptographic properties. They do not establish that the input came from a live human or a genuine capture device.",
+    "Victim-informed mimicry uses a declared 10-sample leak with an independent RNG stream; larger or differently biased leaks may change the behavioural match rate.",
+    "The BCH code-offset construction has t=8 over 63 bits; observed timing noise produced far fewer than eight bit errors when the behavioural gate passed.",
+    "The proving key and circuit WASM are E7 local build artifacts and are gitignored; a fresh clone needs the E7 setup before E9 proof stages can run."
+  ],
+  "master_seed": 20261205,
+  "outputs": {
+    "figure": "figures/E9_attack_classes.png",
+    "raw": "results/raw/E9_injection.csv",
+    "report": "E9_REPORT.md",
+    "summary": "results/processed/E9_injection_summary.csv",
+    "summary_rows": 5
+  },
+  "population": {
+    "auxiliary_users": 80,
+    "between_user_std_range_ms": [
+      17.1665,
+      31.086
+    ],
+    "covariance_regularisation": "1e-6 * identity",
+    "feature_count": 63,
+    "mean_range_ms": [
+      96.1356,
+      148.1166
+    ]
+  },
+  "proof_system": {
+    "backend": "Groth16 (BN254) via snarkjs",
+    "bch_code": "BCH(63,18,21)",
+    "bch_correction_capacity": 8,
+    "circuit": "E7 qpriv_auth (commitment/helper/nonce/context relation)",
+    "epoch_bound_by_circuit": false,
+    "fresh_nonce_per_attempt": true,
+    "proof_reuse": false,
+    "service": "scripts/e9_prover.js",
+    "vk": "artifacts/e7/setup/verification_key.json",
+    "vk_sha256": "57895e4eb3af0ebe9230cc19740f1b7a6626826702b64cbb620519e7e57ee2c4",
+    "wasm": "artifacts/e7/build/qpriv_auth_js/qpriv_auth.wasm",
+    "wasm_sha256": "70e8a4ff5357811f8d4f9913453e7615d42bde99acb487d145eb7e8d5163914c",
+    "zkey": "artifacts/e7/setup/qpriv_auth_final.zkey",
+    "zkey_sha256": "59fd795310ad8e6541d09d5cbf9d7ef0e15ce453df02dd28a7e11e1bfc7d9803"
+  },
+  "run_id": "E9-20261205T154928Z-1f45cf",
+  "security_checks": {
+    "all_accepted_proofs_fresh": true,
+    "all_accepted_proofs_verified": true,
+    "all_attempts_completed": true,
+    "false_alarm_rate_within_limit": true,
+    "no_backend_errors": true,
+    "no_private_material_in_results": true,
+    "population_average_rejected": true,
+    "positive_control_present": true,
+    "random_syntactic_rejected": true
+  },
+  "started_at": "2026-12-05T15:49:31.927274Z",
+  "status": "COMPLETED",
+  "targets": [
+    {
+      "behavioral_threshold": 0.507408,
+      "enrollment_samples": 24,
+      "leak_sample_count": 10,
+      "replay_capture_samples": 20,
+      "target_user_pseudonym": "synthetic-target-01",
+      "template_bit_count": 63,
+      "template_bit_weight": 38,
+      "validation_distance_median": 0.295537,
+      "validation_distance_p95": 0.338272,
+      "validation_samples": 60
+    },
+    {
+      "behavioral_threshold": 0.505362,
+      "enrollment_samples": 24,
+      "leak_sample_count": 10,
+      "replay_capture_samples": 20,
+      "target_user_pseudonym": "synthetic-target-02",
+      "template_bit_count": 63,
+      "template_bit_weight": 39,
+      "validation_distance_median": 0.299112,
+      "validation_distance_p95": 0.336908,
+      "validation_samples": 60
+    },
+    {
+      "behavioral_threshold": 0.508816,
+      "enrollment_samples": 24,
+      "leak_sample_count": 10,
+      "replay_capture_samples": 20,
+      "target_user_pseudonym": "synthetic-target-03",
+      "template_bit_count": 63,
+      "template_bit_weight": 37,
+      "validation_distance_median": 0.300163,
+      "validation_distance_p95": 0.33921,
+      "validation_samples": 60
+    },
+    {
+      "behavioral_threshold": 0.515522,
+      "enrollment_samples": 24,
+      "leak_sample_count": 10,
+      "replay_capture_samples": 20,
+      "target_user_pseudonym": "synthetic-target-04",
+      "template_bit_count": 63,
+      "template_bit_weight": 37,
+      "validation_distance_median": 0.306685,
+      "validation_distance_p95": 0.343681,
+      "validation_samples": 60
+    },
+    {
+      "behavioral_threshold": 0.511954,
+      "enrollment_samples": 24,
+      "leak_sample_count": 10,
+      "replay_capture_samples": 20,
+      "target_user_pseudonym": "synthetic-target-05",
+      "template_bit_count": 63,
+      "template_bit_weight": 27,
+      "validation_distance_median": 0.296859,
+      "validation_distance_p95": 0.341303,
+      "validation_samples": 60
+    }
+  ],
+  "tool_versions": {
+    "circomlibjs": "0.1.7",
+    "node": "22.20.0",
+    "snarkjs": "0.7.6"
+  }
+}
