@@ -2,7 +2,7 @@
 
 Experiment harness for **QPriv-ZTA — Privacy-Preserving Behavioral Biometric Continuous Authentication for Zero Trust Architectures**.
 
-This repository implements **Experiment E6: ML-DSA benchmark** and **Experiment E7: Groth16 verify-not-decode ZKP benchmark**. E8–E10 are not implemented.
+This repository implements **Experiment E6: ML-DSA benchmark**, **Experiment E7: Groth16 verify-not-decode ZKP benchmark**, and **Experiment E8: replay attack evaluation**. E9–E10 are not implemented.
 
 ## E6 scope
 
@@ -94,6 +94,35 @@ public/private split and limitations.
 .venv\Scripts\python.exe scripts\summarize_e7.py --run-id <run_id>
 ```
 
+## E8 scope
+
+E8 evaluates replay resistance for an authentication packet carrying the frozen
+E7 Groth16 proof. The repository did not contain a stateful client/verifier
+protocol, nonce store or policy engine, so E8 supplies a **test-only stateful
+verifier**: challenge records in SQLite, ordered policy checks, a persistent
+snarkjs verification service, and atomic nonce consumption. It is a research
+harness, not a production protocol.
+
+All trials reuse one legitimate, fully public E7 packet. Epoch and counter are
+envelope metadata checked by the verifier; they are not bound by the frozen E7
+circuit. No private witness or device secret is loaded or stored. The
+experiment runs 17 cases with 100 trials each, including duplicate, concurrent,
+restart, cross-context, modified-field and expired-challenge cases.
+
+```powershell
+# Full replay evaluation (100 trials per case)
+.venv\Scripts\python.exe scripts\run_e8.py
+
+# Small smoke run
+.venv\Scripts\python.exe scripts\run_e8.py --trials 2
+
+# Regenerate the report from retained raw measurements
+.venv\Scripts\python.exe scripts\summarize_e8.py
+
+# Automated replay tests
+.venv\Scripts\python.exe -m pytest tests\E8_replay_tests.py -q
+```
+
 ## Outputs
 
 - `results/raw/E6_mldsa.csv` — measured trials; failed trials are retained.
@@ -115,6 +144,12 @@ public/private split and limitations.
 - `artifacts/e7/setup/verification_key.json` — public Groth16 verification key for the measured circuit.
 - `results/raw/E7_proofs/` — public proofs and public-signal vectors for the valid and tampered cases; no witness data.
 - `E7_REPORT.md` — E7 report generated from the measured CSV data.
+- `results/raw/E8_replay.csv` — E8 per-trial replay outcomes, attempts, rejection stages and latencies.
+- `results/raw/E8_packet.json`, `results/raw/E8_challenge.json` — public E8 packet and challenge record; no witness data.
+- `results/raw/manifests/E8_run_<run_id>.json` — E8 environment, config, packet hashes, counts and security checks.
+- `results/processed/E8_summary.csv` — E8 per-case replay summary and acceptance results.
+- `figures/E8_reject_latency.png` — E8 median rejection latency by case.
+- `E8_REPORT.md` — E8 replay report with limitations and security findings.
 
 ## Integrity rules
 
@@ -129,7 +164,7 @@ public/private split and limitations.
 ```text
 configs/        frozen experiment configuration
 scripts/        build, run, summarise and environment checks
-src/qpriv_zta/  descriptor encoding, liboqs adapter, E6 runner and E7 crypto/analysis
+src/qpriv_zta/  descriptor encoding, liboqs adapter, E6/E7 runners, protocol verifier and E8 replay analysis
 tests/          canonicalisation, crypto, schema, analysis and end-to-end tests
 results/        raw and processed measurements
 figures/        comparison graphs

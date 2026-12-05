@@ -1,0 +1,207 @@
+{
+  "challenge_template": {
+    "challenge_id": "e8-valid-enrolled",
+    "counter": 7,
+    "epoch": 41,
+    "expires_at": 1796481498.5206094,
+    "issued_at": 1796481198.5206094,
+    "principal_id": "user-a",
+    "public_signals": [
+      "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+      "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+      "232745443194802810878644169170107231004",
+      "140600952891066684809897236345563420595",
+      "146529206631793493642985864898204597696",
+      "269862892690861805624095580747507961439",
+      "13089609170407797542470161758679900421",
+      "5859282433126253879",
+      "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+    ]
+  },
+  "code_sha256": {
+    "configs/e8_config.yaml": "078c19aa067b7dcc5466f861a42d6e3e9b95f5041b4d2c22a2e2fa0cea954df1",
+    "scripts/e8_verifier.js": "fcc5e9cc23f2d0e8ebc160cdb4a69216f55609f5d1cc9447f48de5f5e477c205",
+    "scripts/run_e8.py": "56c1dcdf3b5b1ef1a000724725f22a96fee9963ff51e3642c41e661882284296",
+    "scripts/summarize_e8.py": "c009ad736c2e889231278b6e9a2097a189b96d6b7bfd09338d43144fb05820c9",
+    "src/qpriv_zta/experiments/e8.py": "ecae56544f2b228a5aabf6de1478a6f07c608d9c7114093d3dcd08d99d8e159f",
+    "src/qpriv_zta/experiments/e8_analysis.py": "9f40ff1ee5c5caa14aed0914821dc77534ea18a4d05f527e705d51cf233fdb80",
+    "src/qpriv_zta/experiments/e8_schema.py": "ba809fbe122d6f5b0682bc4b8f1742e5624624a20a0643635baeda4753bff0da",
+    "src/qpriv_zta/protocol/__init__.py": "5cfe34fdeba75d8137bb47b7263b4310e836a03767f0b5991d0dba9db38e632e",
+    "src/qpriv_zta/protocol/packet.py": "f8e5f69d14bf007da8aeb05fda225089dbec696020a13d69e443f43807dcda86",
+    "src/qpriv_zta/protocol/verifier.py": "ca34c8f1036c6dd7aaf4571fb40e5a3b33b9e301c3d2176a74906cb1af565f8a",
+    "tests/E8_replay_tests.py": "f272c6a32e639983bf6094318bceb22453cecdecf0df2d72f967309914494c70"
+  },
+  "concurrency_threads": 8,
+  "config_path": "configs/e8_config.yaml",
+  "config_sha256": "078c19aa067b7dcc5466f861a42d6e3e9b95f5041b4d2c22a2e2fa0cea954df1",
+  "config_snapshot": {
+    "experiment": {
+      "concurrency_threads": 8,
+      "id": "E8",
+      "name": "Replay attack evaluation",
+      "random_seed": 20261205,
+      "timer": "time.perf_counter_ns",
+      "trials_per_case": 100
+    },
+    "packet": {
+      "challenge_id": "e8-valid-enrolled",
+      "counter": 7,
+      "epoch": 41,
+      "expires_in_seconds": 300,
+      "principal_id": "user-a",
+      "proof": "results/raw/E7_proofs/valid_enrolled.proof.json",
+      "proof_backend_timeout_seconds": 120,
+      "public_signals": "results/raw/E7_proofs/valid_enrolled.public.json",
+      "verifier_script": "scripts/e8_verifier.js",
+      "vk": "artifacts/e7/setup/verification_key.json"
+    },
+    "paths": {
+      "artifacts": "artifacts/e8/tmp",
+      "figures": "figures",
+      "results_processed": "results/processed",
+      "results_raw": "results/raw"
+    }
+  },
+  "counts": {
+    "accepted": 400,
+    "attempts": 2600,
+    "cases": 17,
+    "legitimate_accepted": 400,
+    "rejected": 2200,
+    "replay_accepted": 0,
+    "replay_attempts": 2200,
+    "total_trials": 1700,
+    "trials_per_case": 100,
+    "verifier_state_errors": 0
+  },
+  "duration_seconds": 181.618,
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_frequency_mhz_current": 1792.0,
+    "cpu_frequency_mhz_max": 1992.0,
+    "cpu_logical_cores": 8,
+    "cpu_physical_cores": 4,
+    "disk_free_gb": 21.7,
+    "disk_total_gb": 202.87,
+    "environment_variables": {
+      "OQS_INSTALL_PATH": null,
+      "PATH_contains_liboqs": false,
+      "PYTHONPATH": "src"
+    },
+    "git_commit": "53820b2cea85c97ad7084817a3892503b167427d",
+    "git_dirty": false,
+    "git_status_porcelain": [],
+    "hostname": "DESKTOP-SN4BNKP",
+    "kernel_version": "10.0.19045",
+    "liboqs_build": {
+      "build_type": "Release",
+      "commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "compiler": {
+        "path": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+        "version": "19.29.30159.0"
+      },
+      "describe": "0.16.0",
+      "minimal_build": "KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87",
+      "openssl": "OFF",
+      "shared_library": "ON",
+      "source_directory": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs"
+    },
+    "operator": "SOHAM",
+    "os": "Windows 10 Pro 22H2 build 19045",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "python_packages": {
+      "PyYAML": "6.0.4",
+      "liboqs-python": "0.16.0.2",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "python_version": "3.13.7",
+    "ram_total_gb": 7.9,
+    "repository": "C:\\Users\\SOHAM\\qpriv-zta-experiments",
+    "timestamp_utc": "2026-12-05T14:33:14.626771Z",
+    "tools": {
+      "cmake": "cmake version 4.5.1",
+      "git": "git version 2.50.1.windows.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "experiment_id": "E8",
+  "failure": "",
+  "finished_at_utc": "2026-12-05T14:36:16.019967Z",
+  "notes": "Synthetic replay evaluation of a test verifier layered on the E7 Groth16 proof backend. Only public packet data is stored. Epoch and counter are verifier-envelope fields, not inputs to the frozen E7 circuit. The terminal/verifier was implemented for E8 because the repository had no stateful authentication verifier.",
+  "outputs": {
+    "challenge": "results/raw/E8_challenge.json",
+    "figure": "figures/E8_reject_latency.png",
+    "packet": "results/raw/E8_packet.json",
+    "raw": "results/raw/E8_replay.csv",
+    "report": "E8_REPORT.md",
+    "summary": "results/processed/E8_summary.csv"
+  },
+  "packet": {
+    "challenge_id": "e8-valid-enrolled",
+    "contains_private_material": false,
+    "counter": 7,
+    "epoch": 41,
+    "path": "results/raw/E8_packet.json",
+    "proof_path": "results/raw/E7_proofs/valid_enrolled.proof.json",
+    "proof_sha256": "63d34981f8983d244cf8d6cba71ad57c370def5abd67b7ad35f6302d90af6ba3",
+    "public_signal_names": [
+      "commitment",
+      "helper_hash",
+      "nonce",
+      "session_id",
+      "resource_id",
+      "transcript_hi",
+      "transcript_lo",
+      "protocol_tag",
+      "context_tag"
+    ],
+    "public_signals": [
+      "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+      "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+      "232745443194802810878644169170107231004",
+      "140600952891066684809897236345563420595",
+      "146529206631793493642985864898204597696",
+      "269862892690861805624095580747507961439",
+      "13089609170407797542470161758679900421",
+      "5859282433126253879",
+      "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+    ],
+    "public_signals_path": "results/raw/E7_proofs/valid_enrolled.public.json",
+    "public_signals_sha256": "af515f621a93f12156e93638c9d0119af0a95ee27e1f99afa3515d08324bd9de",
+    "sha256": "a789ecdae6450532d6b626d30b33790966bd4a00d0ae56c27c40f85ed78ab03f",
+    "vk_path": "artifacts/e7/setup/verification_key.json",
+    "vk_sha256": "57895e4eb3af0ebe9230cc19740f1b7a6626826702b64cbb620519e7e57ee2c4"
+  },
+  "proof_backend_control": {
+    "error": "",
+    "service_ok": true,
+    "verified": true
+  },
+  "run_id": "E8-20261205T143314Z-8d156c",
+  "schema_version": "1.0",
+  "security_checks": {
+    "all_trials_completed": true,
+    "atomic_nonce_consumption": true,
+    "concurrent_single_accept": true,
+    "duplicate_rejection_survives_restart": true,
+    "no_private_material_in_packet": true,
+    "no_verifier_state_errors": true,
+    "positive_control_passed": true,
+    "zero_accepted_replays": true
+  },
+  "started_at_utc": "2026-12-05T14:33:14.402076Z",
+  "status": "COMPLETED",
+  "tool_versions": {
+    "node": "22.20.0",
+    "snarkjs": "0.7.6"
+  },
+  "trials_per_case": 100
+}
