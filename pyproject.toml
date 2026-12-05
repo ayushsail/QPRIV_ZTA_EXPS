@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qpriv-zta"
 version = "0.1.0"
-description = "QPriv-ZTA experiment harness (E6: ML-DSA benchmark)"
+description = "QPriv-ZTA experiment harness (E6: ML-DSA, E7: Groth16 ZKP)"
 requires-python = ">=3.11"
 dependencies = [
   "liboqs-python>=0.16.0.2,<0.17",

@@ -1,0 +1,81 @@
+experiment:
+  id: E7
+  name: Groth16 verify-not-decode ZKP benchmark
+  witness_iterations: 100
+  witness_warmup: 5
+  prove_iterations: 100
+  prove_warmup: 3
+  verify_iterations: 1000
+  verify_warmup: 20
+  tamper_trials: 1
+  random_seed: 20261204
+  timer: time.perf_counter_ns
+  gc_disable_during_timing: true
+
+circuit:
+  name: qpriv_auth
+  source: circuits/qpriv_auth.circom
+  generator: scripts/generate_e7_circuit.py
+  protocol: groth16
+  curve: bn254
+  # Public signals in the exact order of component main {public [...]}.
+  public_signals:
+    - commitment
+    - helper_hash
+    - nonce
+    - session_id
+    - resource_id
+    - transcript_hi
+    - transcript_lo
+    - protocol_tag
+    - context_tag
+
+bch:
+  name: BCH(63,18,21)
+  n: 63
+  k: 18
+  d: 21
+  designed_distance: 17
+  t: 8
+  m: 6
+  field: GF(2^6)
+  primitive_polynomial: "x^6 + x + 1 (0x43)"
+  generator_polynomial_bits: "1011110011000010110101001010011101001111010101"
+  generator_polynomial_degree: 45
+  parity_check_form: "H = [P^T | I_45]"
+
+commitment:
+  construction: "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)"
+  helper_binding: "Hp = Poseidon(DOMAIN_HELPER, pack(P))"
+  context_binding: "T = Poseidon(DOMAIN_CONTEXT, C, Hp, nonce, session, resource, transcript_hi, transcript_lo, protocol_tag)"
+  domain_commit: "QPZTA/v1/e7/commitment"
+  domain_helper: "QPZTA/v1/e7/helper-data"
+  domain_context: "QPZTA/v1/e7/context"
+  protocol_tag: "QPZTA-E7"
+  poseidon: "circomlib 2.0.5 Poseidon over BN254"
+  secret_bits: 128
+  context_bits: 128
+  transcript_bits: 256
+
+setup:
+  ptau_power: 13
+  ptau_provenance: >-
+    Locally generated with snarkjs powersoftau new/contribute/prepare phase2.
+    This is a single-machine research setup, not a production multi-party
+    ceremony. The public download host returned HTTP 403, so no public
+    ceremony transcript was used.
+  contribution_name: "E7 local phase-2 contribution"
+  build_dir: artifacts/e7/build
+  setup_dir: artifacts/e7/setup
+  r1cs: artifacts/e7/build/qpriv_auth.r1cs
+  wasm: artifacts/e7/build/qpriv_auth_js/qpriv_auth.wasm
+  ptau: artifacts/e7/setup/pot13_final.ptau
+  zkey_initial: artifacts/e7/setup/qpriv_auth_0000.zkey
+  zkey: artifacts/e7/setup/qpriv_auth_final.zkey
+  vk: artifacts/e7/setup/verification_key.json
+
+paths:
+  results_raw: results/raw
+  results_processed: results/processed
+  figures: figures
+  report: E7_REPORT.md

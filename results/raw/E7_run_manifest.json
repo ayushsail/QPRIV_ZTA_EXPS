@@ -1,0 +1,597 @@
+{
+  "bch": {
+    "d": 21,
+    "designed_distance": 17,
+    "exact_minimum_distance_method": "exhaustive enumeration of 2^18 codewords",
+    "field": "GF(2^6)",
+    "generator_matrix_shape": [
+      18,
+      63
+    ],
+    "generator_polynomial_bits": "1011110011000010110101001010011101001111010101",
+    "generator_polynomial_degree": 45,
+    "k": 18,
+    "m": 6,
+    "n": 63,
+    "name": "BCH(63,18,21)",
+    "parity_check_matrix_shape": [
+      45,
+      63
+    ],
+    "parity_check_row_weights": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "primitive_polynomial": "x^6 + x + 1 (0x43)",
+    "t": 8,
+    "verification": {
+      "generator_degree": 45,
+      "generator_polynomial_matches": true,
+      "minimum_distance_exhaustive": 21,
+      "minimum_distance_matches": true,
+      "parity_check_row_weights": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "parity_check_rows": 45
+    }
+  },
+  "benchmark_failure_count": 0,
+  "circuit": {
+    "circuit_bytes": 48379,
+    "circuit_sha256": "6dcbc2b11a38a74dfd7084d28b48dae764b65436e060da6593414c7c6996c418",
+    "circuit_source": "circuits\\qpriv_auth.circom",
+    "constraints": 4235,
+    "curve": "bn-128",
+    "labels": 5837,
+    "outputs": 0,
+    "private_inputs": 191,
+    "public_inputs": 9,
+    "r1cs_bytes": 668508,
+    "r1cs_sha256": "1dd828cfe2096de489fa8d8a9604e90421598bb1d4a555780f020deb4200419f",
+    "wasm_bytes": 3540238,
+    "wasm_sha256": "70e8a4ff5357811f8d4f9913453e7615d42bde99acb487d145eb7e8d5163914c",
+    "wires": 4189
+  },
+  "code_sha256": {
+    "bch.py": "b7e3722e581a472a5c28c1434c7fcb0fa10aa071397374243dfd494f04075c43",
+    "commitment.py": "f2503210558663b1efe066ecf6d3d583a01183a9bb37de57096f4a4c5724aa68",
+    "e7.py": "3c37515e3859965fa53007235d9136e3dd7b084db24ae331f2f0985f084c4fa0",
+    "e7_vectors.py": "25c7187a8f8093ebee162e60161a45a552da19c926140d01b3ad77c6efba4c59",
+    "generator": "2f0d2a68c9b7ec45d2a27065affbed8bef9da14d8e491c2c4a43df75421b1acf",
+    "node_bridge": "eca50b61c745392c4575db5df5f7c8d2066293bb520d0e48a8596933c0841914",
+    "poseidon.py": "b91a531be9481ba750fe5047d9b31019616e6ca205db8f380270b9715af73abe"
+  },
+  "command": [
+    "scripts\\run_e7.py"
+  ],
+  "commitment": {
+    "construction": "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)",
+    "context_binding": "T = Poseidon(DOMAIN_CONTEXT, C, Hp, nonce, session, resource, transcript_hi, transcript_lo, protocol_tag)",
+    "context_bits": 128,
+    "domain_commit": "QPZTA/v1/e7/commitment",
+    "domain_context": "QPZTA/v1/e7/context",
+    "domain_helper": "QPZTA/v1/e7/helper-data",
+    "helper_binding": "Hp = Poseidon(DOMAIN_HELPER, pack(P))",
+    "poseidon": "circomlib 2.0.5 Poseidon over BN254",
+    "protocol_tag": "QPZTA-E7",
+    "secret_bits": 128,
+    "transcript_bits": 256
+  },
+  "config_path": "configs\\e7_config.yaml",
+  "config_sha256": "b8d99c08d65f3f13ba5c3af4da1542e7e8b19f2f99f7e54284b0644f69c8bf99",
+  "config_snapshot": {
+    "bch": {
+      "d": 21,
+      "designed_distance": 17,
+      "field": "GF(2^6)",
+      "generator_polynomial_bits": "1011110011000010110101001010011101001111010101",
+      "generator_polynomial_degree": 45,
+      "k": 18,
+      "m": 6,
+      "n": 63,
+      "name": "BCH(63,18,21)",
+      "parity_check_form": "H = [P^T | I_45]",
+      "primitive_polynomial": "x^6 + x + 1 (0x43)",
+      "t": 8
+    },
+    "circuit": {
+      "curve": "bn254",
+      "generator": "scripts/generate_e7_circuit.py",
+      "name": "qpriv_auth",
+      "protocol": "groth16",
+      "public_signals": [
+        "commitment",
+        "helper_hash",
+        "nonce",
+        "session_id",
+        "resource_id",
+        "transcript_hi",
+        "transcript_lo",
+        "protocol_tag",
+        "context_tag"
+      ],
+      "source": "circuits/qpriv_auth.circom"
+    },
+    "commitment": {
+      "construction": "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)",
+      "context_binding": "T = Poseidon(DOMAIN_CONTEXT, C, Hp, nonce, session, resource, transcript_hi, transcript_lo, protocol_tag)",
+      "context_bits": 128,
+      "domain_commit": "QPZTA/v1/e7/commitment",
+      "domain_context": "QPZTA/v1/e7/context",
+      "domain_helper": "QPZTA/v1/e7/helper-data",
+      "helper_binding": "Hp = Poseidon(DOMAIN_HELPER, pack(P))",
+      "poseidon": "circomlib 2.0.5 Poseidon over BN254",
+      "protocol_tag": "QPZTA-E7",
+      "secret_bits": 128,
+      "transcript_bits": 256
+    },
+    "experiment": {
+      "gc_disable_during_timing": true,
+      "id": "E7",
+      "name": "Groth16 verify-not-decode ZKP benchmark",
+      "prove_iterations": 100,
+      "prove_warmup": 3,
+      "random_seed": 20261204,
+      "tamper_trials": 1,
+      "timer": "time.perf_counter_ns",
+      "verify_iterations": 1000,
+      "verify_warmup": 20,
+      "witness_iterations": 100,
+      "witness_warmup": 5
+    },
+    "paths": {
+      "figures": "figures",
+      "report": "E7_REPORT.md",
+      "results_processed": "results/processed",
+      "results_raw": "results/raw"
+    },
+    "setup": {
+      "build_dir": "artifacts/e7/build",
+      "contribution_name": "E7 local phase-2 contribution",
+      "ptau": "artifacts/e7/setup/pot13_final.ptau",
+      "ptau_power": 13,
+      "ptau_provenance": "Locally generated with snarkjs powersoftau new/contribute/prepare phase2. This is a single-machine research setup, not a production multi-party ceremony. The public download host returned HTTP 403, so no public ceremony transcript was used.",
+      "r1cs": "artifacts/e7/build/qpriv_auth.r1cs",
+      "setup_dir": "artifacts/e7/setup",
+      "vk": "artifacts/e7/setup/verification_key.json",
+      "wasm": "artifacts/e7/build/qpriv_auth_js/qpriv_auth.wasm",
+      "zkey": "artifacts/e7/setup/qpriv_auth_final.zkey",
+      "zkey_initial": "artifacts/e7/setup/qpriv_auth_0000.zkey"
+    }
+  },
+  "counts": {
+    "invalid_witnesses_expected": 8,
+    "invalid_witnesses_rejected": 8,
+    "valid_proofs_expected": 2,
+    "valid_proofs_verified": 2
+  },
+  "duration_seconds": 743.196,
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_frequency_mhz_current": 1792.0,
+    "cpu_frequency_mhz_max": 1992.0,
+    "cpu_logical_cores": 8,
+    "cpu_physical_cores": 4,
+    "disk_free_gb": 20.28,
+    "disk_total_gb": 202.87,
+    "environment_variables": {
+      "OQS_INSTALL_PATH": null,
+      "PATH_contains_liboqs": false,
+      "PYTHONPATH": "src"
+    },
+    "git_commit": "7dcf194936fc7bee349199dfe606239e49b7691d",
+    "git_dirty": true,
+    "git_status_porcelain": [
+      " M .gitignore",
+      "?? circuits/",
+      "?? configs/e7_config.yaml",
+      "?? scripts/e7_poseidon.js",
+      "?? scripts/e7_snarkjs.js",
+      "?? scripts/generate_e7_circuit.py",
+      "?? scripts/run_e7.py",
+      "?? scripts/summarize_e7.py",
+      "?? src/qpriv_zta/crypto/bch.py",
+      "?? src/qpriv_zta/crypto/commitment.py",
+      "?? src/qpriv_zta/crypto/poseidon.py",
+      "?? src/qpriv_zta/experiments/e7.py",
+      "?? src/qpriv_zta/experiments/e7_analysis.py",
+      "?? src/qpriv_zta/experiments/e7_schema.py",
+      "?? src/qpriv_zta/experiments/e7_vectors.py",
+      "?? tests/test_e7_analysis.py",
+      "?? tests/test_e7_circuit.py",
+      "?? tests/test_e7_crypto.py"
+    ],
+    "hostname": "DESKTOP-SN4BNKP",
+    "kernel_version": "10.0.19045",
+    "liboqs_build": {
+      "build_type": "Release",
+      "commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "compiler": {
+        "path": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+        "version": "19.29.30159.0"
+      },
+      "describe": "0.16.0",
+      "minimal_build": "KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87",
+      "openssl": "OFF",
+      "shared_library": "ON",
+      "source_directory": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs"
+    },
+    "operator": "SOHAM",
+    "os": "Windows 10 Pro 22H2 build 19045",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "python_packages": {
+      "PyYAML": "6.0.4",
+      "liboqs-python": "0.16.0.2",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "python_version": "3.13.7",
+    "ram_total_gb": 7.9,
+    "repository": "C:\\Users\\SOHAM\\qpriv-zta-experiments",
+    "timestamp_utc": "2026-12-04T18:44:30.124824Z",
+    "tools": {
+      "cmake": "cmake version 4.5.1",
+      "git": "git version 2.50.1.windows.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "experiment_id": "E7",
+  "finished_at_utc": "2026-12-04T18:56:53.141007Z",
+  "iterations": {
+    "prove": 100,
+    "verify": 1000,
+    "witness": 100
+  },
+  "notes": "Synthetic deterministic vectors only; no biometric, device-secret or private-witness values are recorded in the CSV or manifest. Groth16 is classical and the setup is a single-machine research setup, not a production ceremony. The circuit verifies the code-offset relation and does not execute the BCH decoder.",
+  "outputs": {
+    "raw": "results\\raw\\E7_zkp.csv",
+    "verification_key": "artifacts\\e7\\setup\\verification_key.json",
+    "verification_key_wrong": "artifacts\\e7\\setup\\verification_key_wrong.json"
+  },
+  "run_id": "E7-20261204T184429Z-c63582",
+  "schema_version": "1.0",
+  "security_checks": {
+    "all_valid_vectors_verified": true,
+    "invalid_witnesses_rejected": true,
+    "tampered_proof_rejected": true,
+    "tampered_public_inputs_rejected": true,
+    "verification_control_passed": true,
+    "wrong_setup_rejected": true
+  },
+  "setup": {
+    "ptau_bytes": 9438655,
+    "ptau_power": 13,
+    "ptau_provenance": "Locally generated with snarkjs powersoftau new/contribute/prepare phase2. This is a single-machine research setup, not a production multi-party ceremony. The public download host returned HTTP 403, so no public ceremony transcript was used.",
+    "ptau_sha256": "8588ebb11dc45e973cfc8311b0c00e5b7f6e5e01b25d44cc955fca8e875616c0",
+    "setup_contribution_hash": "a483899ecd966c97e0293a4627999be7271eb5deca26e3a262e1fdad672abd924fb012b4fef5586f74bd2d6eb6d9c06e4f5d05b800399f206a89a5c6301bfd29",
+    "setup_contribution_name": "E7 local phase-2 contribution",
+    "setup_mode": "local_single_machine",
+    "vk_bytes": 4391,
+    "vk_sha256": "57895e4eb3af0ebe9230cc19740f1b7a6626826702b64cbb620519e7e57ee2c4",
+    "wrong_vk": "artifacts\\e7\\setup\\verification_key_wrong.json",
+    "wrong_vk_bytes": 4390,
+    "wrong_vk_sha256": "787c4b1b73fcaeb70bf60589d4b2199e9346b9c7b8312690aeaf16e06cccff98",
+    "wrong_zkey_sha256": "1bd16e59832c02cacc6204ecb58c26f0cc5b715bf8a2a443dc408eab0a20d469",
+    "zkey_bytes": 2150915,
+    "zkey_initial_bytes": 2150492,
+    "zkey_initial_sha256": "5054731a288be433ae97b2e15a08d4d31c5296b0dbdebb821a72e082b65253c8",
+    "zkey_sha256": "59fd795310ad8e6541d09d5cbf9d7ef0e15ce453df02dd28a7e11e1bfc7d9803"
+  },
+  "started_at_utc": "2026-12-04T18:44:29.944565Z",
+  "status": "COMPLETED",
+  "timer": "time.perf_counter_ns",
+  "tool_versions": {
+    "circom": "2.2.3",
+    "node": "22.20.0",
+    "snarkjs": "0.7.6"
+  },
+  "vectors": [
+    {
+      "case_id": "valid_enrolled",
+      "description": "valid enrolled word with zero reconstruction error",
+      "expected_valid": true,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "received_weight": 25,
+        "secret_correct": true,
+        "transcript_sha256": "cb05b3dd04cf0b133fb4e25ed4740e5f09d8f78f06c9a67fa5a1d5cca9eea105"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "232745443194802810878644169170107231004",
+        "140600952891066684809897236345563420595",
+        "146529206631793493642985864898204597696",
+        "269862892690861805624095580747507961439",
+        "13089609170407797542470161758679900421",
+        "5859282433126253879",
+        "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+      ]
+    },
+    {
+      "case_id": "valid_fresh_within_radius",
+      "description": "fresh word with exactly t=8 bit errors",
+      "expected_valid": true,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 8,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "corrected",
+        "error_positions": [
+          16,
+          26,
+          28,
+          43,
+          47,
+          27,
+          46,
+          22
+        ],
+        "error_weight": 8,
+        "helper_corrupted": false,
+        "received_weight": 29,
+        "secret_correct": true,
+        "transcript_sha256": "d8f11e370a38bb6bc7794301d8cc11974ca45255817ea3d8435e7d9efc7fe49a"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "25947964003667372197412621736071901670",
+        "281692280428867621949862698984312542136",
+        "283309969949481390767239155310866778178",
+        "288365203465449204855168836490901590423",
+        "101874534296511295876524637490228749466",
+        "5859282433126253879",
+        "5661783574634621961967154380723447097863082316467033175515586588317454854238"
+      ]
+    },
+    {
+      "case_id": "invalid_outside_radius",
+      "description": "fresh word with t+1=9 bit errors",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": false,
+        "decoder_status": "chien-roots-0-locator-degree-8",
+        "error_positions": [
+          0,
+          20,
+          4,
+          9,
+          41,
+          49,
+          19,
+          50,
+          42
+        ],
+        "error_weight": 9,
+        "helper_corrupted": false,
+        "received_weight": 24,
+        "secret_correct": true,
+        "transcript_sha256": "9b095e951790622513253defc1231ae7a4d18d75e8cd98a158691369bf4384d9"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "215969727331450378568003517282024594836",
+        "334592653052482823531560429824453387149",
+        "72450070071755098980249198032643050449",
+        "206078988377180435650892893385203587815",
+        "219081450513658184032619398096924935385",
+        "5859282433126253879",
+        "19946381050653269377384806448430228975376099615853812479168243083010007583488"
+      ]
+    },
+    {
+      "case_id": "invalid_codeword",
+      "description": "self-consistent witness containing a non-codeword c",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": false,
+        "decoder_corrected_errors": 1,
+        "decoder_recovered_expected_codeword": false,
+        "decoder_status": "corrected",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "received_weight": 24,
+        "secret_correct": true,
+        "transcript_sha256": "688b7c25cce64531c1cb8e5e03504ace487ed5a7d6455e8e12d8003672c3a4f7"
+      },
+      "public_signals": [
+        "9313868045483226047090664322377244659103965670975863460053230858540828875594",
+        "11124730935345436596948554538244973731818739941833944697959739482235060717298",
+        "73489154125094796685222222967138351226",
+        "140310492267498695569914922648858432172",
+        "256674314701024703613740164542244048755",
+        "138963958838613779360482681630554606286",
+        "96362978551351703324779767619100321015",
+        "5859282433126253879",
+        "11411588628627909837458472814239599770681615522165461529799335682177955094621"
+      ]
+    },
+    {
+      "case_id": "invalid_wrong_device_secret",
+      "description": "correct codeword/helper data but a wrong device-secret limb",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "received_weight": 25,
+        "secret_correct": false,
+        "transcript_sha256": "f23c357fd4c517e6af7bbdd0172f202af7d59f7315fc22fbe6072ce1ebf62aba"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "65165945369939527979848518499460662105",
+        "187109330565209202074832513274689147561",
+        "78171342732174636270095649583889579285",
+        "321985797886996457088950870504316543018",
+        "329428508210911808368073149844557277882",
+        "5859282433126253879",
+        "951250891637112825552425849435551152204916453117200672186417150142768348013"
+      ]
+    },
+    {
+      "case_id": "invalid_corrupted_helper_data",
+      "description": "one helper-data bit flipped while the stored helper hash is unchanged",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 1,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "corrected",
+        "error_weight": 1,
+        "helper_corrupted": true,
+        "received_weight": 24,
+        "secret_correct": true,
+        "transcript_sha256": "048cb7786c776c0794210a3a6923c7cd0fc28acf9d27ca8379f47e2d902dcedd"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "168722585916670069396085424789603029180",
+        "235287704902451976642565901390372652124",
+        "20441147863695590344004560390166200436",
+        "6047554765240262715638181869021022157",
+        "20948540948721690028985355935301881565",
+        "5859282433126253879",
+        "6477190515111862956820831050530270293497321785816421199843442314718256999222"
+      ]
+    },
+    {
+      "case_id": "invalid_modified_nonce",
+      "description": "modified nonce with the original context tag retained",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "modified_field": "nonce",
+        "received_weight": 25,
+        "secret_correct": true,
+        "transcript_sha256": "cb05b3dd04cf0b133fb4e25ed4740e5f09d8f78f06c9a67fa5a1d5cca9eea105"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "232745443194802810878644169170107231005",
+        "140600952891066684809897236345563420595",
+        "146529206631793493642985864898204597696",
+        "269862892690861805624095580747507961439",
+        "13089609170407797542470161758679900421",
+        "5859282433126253879",
+        "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+      ]
+    },
+    {
+      "case_id": "invalid_modified_session",
+      "description": "modified session with the original context tag retained",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "modified_field": "session_id",
+        "received_weight": 25,
+        "secret_correct": true,
+        "transcript_sha256": "cb05b3dd04cf0b133fb4e25ed4740e5f09d8f78f06c9a67fa5a1d5cca9eea105"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "232745443194802810878644169170107231004",
+        "140600952891066684809897236345563420594",
+        "146529206631793493642985864898204597696",
+        "269862892690861805624095580747507961439",
+        "13089609170407797542470161758679900421",
+        "5859282433126253879",
+        "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+      ]
+    },
+    {
+      "case_id": "invalid_modified_resource",
+      "description": "modified resource with the original context tag retained",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "modified_field": "resource_id",
+        "received_weight": 25,
+        "secret_correct": true,
+        "transcript_sha256": "cb05b3dd04cf0b133fb4e25ed4740e5f09d8f78f06c9a67fa5a1d5cca9eea105"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "232745443194802810878644169170107231004",
+        "140600952891066684809897236345563420595",
+        "146529206631793493642985864898204597697",
+        "269862892690861805624095580747507961439",
+        "13089609170407797542470161758679900421",
+        "5859282433126253879",
+        "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+      ]
+    },
+    {
+      "case_id": "invalid_modified_transcript",
+      "description": "modified KEM transcript digest with the original context tag retained",
+      "expected_valid": false,
+      "metadata": {
+        "codeword_valid": true,
+        "decoder_corrected_errors": 0,
+        "decoder_recovered_expected_codeword": true,
+        "decoder_status": "no-errors",
+        "error_weight": 0,
+        "helper_corrupted": false,
+        "modified_field": "transcript_hi",
+        "received_weight": 25,
+        "secret_correct": true,
+        "transcript_sha256": "cb05b3dd04cf0b133fb4e25ed4740e5f09d8f78f06c9a67fa5a1d5cca9eea105"
+      },
+      "public_signals": [
+        "18931330137264559213791924157179898434127209494105278948514221749482638381361",
+        "16280604592612709693731400404199595975741310022768076757532886368936337153489",
+        "232745443194802810878644169170107231004",
+        "140600952891066684809897236345563420595",
+        "146529206631793493642985864898204597696",
+        "269862892690861805624095580747507961438",
+        "13089609170407797542470161758679900421",
+        "5859282433126253879",
+        "6121442336293988852882413306012715068578359331470318241539101839542158535927"
+      ]
+    }
+  ]
+}

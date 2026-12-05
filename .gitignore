@@ -16,6 +16,18 @@ vendor/liboqs-install/
 secrets/
 data/raw/
 
+# E7 circuit toolchain and build artefacts
+circuits/node_modules/
+circuits/package-lock.json
+tools/bin/
+artifacts/e7/build/
+artifacts/e7/setup/*.ptau
+artifacts/e7/setup/*.zkey
+artifacts/e7/private/
+artifacts/e7/witness/
+artifacts/e7/proofs/
+artifacts/e7/tmp/
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db

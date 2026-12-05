@@ -2,7 +2,7 @@
 
 Experiment harness for **QPriv-ZTA — Privacy-Preserving Behavioral Biometric Continuous Authentication for Zero Trust Architectures**.
 
-This repository currently implements **Experiment E6: ML-DSA benchmark**. E7–E10 are not implemented.
+This repository implements **Experiment E6: ML-DSA benchmark** and **Experiment E7: Groth16 verify-not-decode ZKP benchmark**. E8–E10 are not implemented.
 
 ## E6 scope
 
@@ -65,6 +65,35 @@ Inspect the native backend without benchmarking:
 .venv\Scripts\python.exe scripts\check_liboqs.py
 ```
 
+## E7 scope
+
+E7 measures a Circom/snarkjs Groth16 proof for the verify-not-decode relation.
+The client runs the BCH decoder locally; the circuit verifies that the private
+witness contains a valid BCH codeword, that `e = w' XOR P XOR c` has weight at
+most `t = 8`, and that the Poseidon commitment, helper-data hash and
+context tag are correctly bound. The frozen code is the primitive binary
+`[63,18,21]` BCH code over GF(2^6); the exact minimum distance 21 is checked by
+exhaustive enumeration.
+
+The circuit does **not** execute the decoder. Groth16 is classical and the
+local setup is a research benchmark, not a production multi-party ceremony.
+See `docs/zkp_statement.md` and `E7_REPORT.md` for the exact statement,
+public/private split and limitations.
+
+```powershell
+# Compile, run the local Groth16 setup and the full benchmark
+.venv\Scripts\python.exe scripts\run_e7.py
+
+# Reuse the existing local setup
+.venv\Scripts\python.exe scripts\run_e7.py --skip-setup
+
+# Small smoke run
+.venv\Scripts\python.exe scripts\run_e7.py --quick
+
+# Regenerate the report from retained raw measurements
+.venv\Scripts\python.exe scripts\summarize_e7.py --run-id <run_id>
+```
+
 ## Outputs
 
 - `results/raw/E6_mldsa.csv` — measured trials; failed trials are retained.
@@ -79,6 +108,13 @@ Inspect the native backend without benchmarking:
 - `results/processed/E6_verification_summary.csv` — verification outcomes per case.
 - `figures/E6_latency_median.png`, `figures/E6_latency_distribution.png`, `figures/E6_sizes.png`.
 - `E6_REPORT.md` — report generated from the measured CSV data.
+- `results/raw/E7_zkp.csv` — E7 compile, setup, witness, prove, verify and negative-test rows.
+- `results/raw/manifests/E7_run_<run_id>.json` — E7 environment, circuit, BCH, setup and vector provenance.
+- `results/processed/E7_summary.csv` — E7 latency and size statistics.
+- `figures/E7_latency.png` — witness/prove/verify latency comparison.
+- `artifacts/e7/setup/verification_key.json` — public Groth16 verification key for the measured circuit.
+- `results/raw/E7_proofs/` — public proofs and public-signal vectors for the valid and tampered cases; no witness data.
+- `E7_REPORT.md` — E7 report generated from the measured CSV data.
 
 ## Integrity rules
 
@@ -93,7 +129,7 @@ Inspect the native backend without benchmarking:
 ```text
 configs/        frozen experiment configuration
 scripts/        build, run, summarise and environment checks
-src/qpriv_zta/  descriptor encoding, liboqs adapter, E6 runner and analysis
+src/qpriv_zta/  descriptor encoding, liboqs adapter, E6 runner and E7 crypto/analysis
 tests/          canonicalisation, crypto, schema, analysis and end-to-end tests
 results/        raw and processed measurements
 figures/        comparison graphs
