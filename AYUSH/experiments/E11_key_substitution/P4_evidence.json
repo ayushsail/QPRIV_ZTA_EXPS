@@ -1,0 +1,1267 @@
+{
+  "clock": "FrozenClock(1800000000)",
+  "configurations": {
+    "N1a_signature_only": [
+      "signature"
+    ],
+    "N1b_signature_and_kem_key_id": [
+      "signature",
+      "kem_key_id"
+    ],
+    "N2_trust_pinning_network_key": [
+      "trust_pinning"
+    ],
+    "N3_identity_binding": [
+      "identity_binding"
+    ],
+    "N4_suite_policy": [
+      "suite_policy"
+    ],
+    "N4_version_policy": [
+      "version_policy"
+    ],
+    "N5_epoch_policy": [
+      "epoch_policy"
+    ],
+    "N5_freshness": [
+      "freshness"
+    ],
+    "N5_identity_binding": [
+      "identity_binding"
+    ],
+    "N5_kem_key_id": [
+      "kem_key_id"
+    ],
+    "N5_resource_binding": [
+      "resource_binding"
+    ],
+    "N5_suite_policy": [
+      "suite_policy"
+    ],
+    "N5_version_policy": [
+      "version_policy"
+    ],
+    "N6_client_consumed_state": [
+      "client_consumed_state"
+    ],
+    "N6_consumed_state": [
+      "consumed_state"
+    ],
+    "N6_freshness": [
+      "freshness"
+    ],
+    "N6_server_freshness": [
+      "server_freshness"
+    ],
+    "N6_session_binding": [
+      "session_binding"
+    ],
+    "N7_resource_binding": [
+      "resource_binding"
+    ],
+    "N7_session_binding": [
+      "session_binding"
+    ],
+    "N8_fully_weakened": [
+      "client_consumed_state",
+      "consumed_state",
+      "epoch_policy",
+      "freshness",
+      "identity_binding",
+      "kem_key_encoding",
+      "kem_key_id",
+      "resource_binding",
+      "server_freshness",
+      "session_binding",
+      "signature",
+      "signing_key_id",
+      "suite_policy",
+      "trust_pinning",
+      "version_policy"
+    ]
+  },
+  "harness": "in-process byte-level message transformer; not sockets/TLS; same P3 payload transformations where applicable",
+  "notes": [
+    "The protected reference is the unchanged src/qpriv_zta client and server.",
+    "Naive PASS means the deliberate weakness was successfully exploited; it is not a security success.",
+    "No private keys, seeds, shared secrets, session keys or confirmation tags are recorded.",
+    "Attacker decapsulation is recorded only as booleans after an in-memory constant-time comparison.",
+    "P4 does not run P5 trial counts, E12 or E13."
+  ],
+  "phase": "P4",
+  "source_sha256": {
+    "experiments/E11_key_substitution/attacks.py": "502822adec6ebf7948a2a58bdcb603008057592bdc4a0070bafe4d47cb326ff1",
+    "experiments/E11_key_substitution/naive_control.py": "9fe752bffd5979bd55a7429f53fb5401a23cbddf53aaba8d115016312685740d",
+    "experiments/E11_key_substitution/p4_harness.py": "1dff4f0c06f8aebac5327b8efe0ff1edea4efd8e29ee38a2f26df64e079f0058",
+    "src/qpriv_zta/crypto.py": "dcf5f0dd18b645db86acec44c8c08664b4aacc141b25f7cb920f96c790b0eeb2",
+    "src/qpriv_zta/handshake.py": "ea18dd61ea9393d8abedc1dda6ff5b9fcdc642fc2cc36f990b34a7237dc08438",
+    "src/qpriv_zta/keypackage.py": "b1a8f438a63bcbb2c6c6b6512d17be1da0e6e2a34e12d74958dd91a6facf00cd",
+    "src/qpriv_zta/policy.py": "7f1553f3e67bccd6bbfc04d3346813eb7bc4a3422d463dfce49a31d6c89e441e",
+    "src/qpriv_zta/trust.py": "9a3d9bab2d99c424293cf80e740ffd045d5e1c35c650ce1d1496c8e752fc4e00"
+  },
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "passed": 23,
+    "total": 23
+  },
+  "tests": [
+    {
+      "attack": "replace one ML-KEM public-key byte, retain signature",
+      "config_id": "N1b_signature_and_kem_key_id",
+      "disabled_protections": [
+        "kem_key_id",
+        "signature"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The flipped public key is still a parseable ML-KEM-768 key, but no private key exists for it in this test. The naive failure is acceptance and encapsulation to the substituted key; attacker decapsulation is therefore false and not claimed."
+      ],
+      "payload_sha256": "d0696f228573a9bdd897f7956756c860a3c9bffb2e49987dc23c75a12812f6d8",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "signature_invalid",
+        "status": "PASS"
+      },
+      "protection_tested": "signature binding and ML-KEM key-ID binding",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T2"
+    },
+    {
+      "attack": "attacker-generated ML-KEM-768 key with updated key ID",
+      "config_id": "N1a_signature_only",
+      "disabled_protections": [
+        "signature"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": {
+          "attacker_decapsulation_succeeded": true,
+          "attacker_keys_match_client": true,
+          "attacker_session_established": true,
+          "client_accepted_server_finished": true,
+          "reason": null
+        },
+        "attacker_session_established": true,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The attacker decapsulates the client ciphertext and derives matching session keys. Only equality booleans are recorded."
+      ],
+      "payload_sha256": "6a4552dd46f178871085ff49c3bffb1f35e48b3d34ba10e2ecfbb45849b5453d",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "signature_invalid",
+        "status": "PASS"
+      },
+      "protection_tested": "signed ML-KEM public key",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T3"
+    },
+    {
+      "attack": "attacker ML-DSA-65 signature over substituted package",
+      "config_id": "N2_trust_pinning_network_key",
+      "disabled_protections": [
+        "trust_pinning"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": {
+          "attacker_decapsulation_succeeded": true,
+          "attacker_keys_match_client": true,
+          "attacker_session_established": true,
+          "client_accepted_server_finished": true,
+          "reason": null
+        },
+        "attacker_session_established": true,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The naive client trusts the verification key supplied over the same untrusted channel; the protected client uses its pin."
+      ],
+      "payload_sha256": "81c3e07b26ae7da502c9ce6cf18b5a8b70987ef44c672f330909bf886fa2817c",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "signature_invalid",
+        "status": "PASS"
+      },
+      "protection_tested": "independently pinned signing key",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T4"
+    },
+    {
+      "attack": "network-supplied ML-DSA verification-key substitution",
+      "config_id": "N2_trust_pinning_network_key",
+      "disabled_protections": [
+        "trust_pinning"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": {
+          "attacker_decapsulation_succeeded": true,
+          "attacker_keys_match_client": true,
+          "attacker_session_established": true,
+          "client_accepted_server_finished": true,
+          "reason": null
+        },
+        "attacker_session_established": true,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The attack payload is the same attacker-signed package as T4; the network key is the attacker's own verification key."
+      ],
+      "payload_sha256": "914dba6d90b7c767b52b41960ba9816b0a9754745a506c4c5e0752ab796ffbdd",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "signature_invalid",
+        "status": "PASS"
+      },
+      "protection_tested": "independent trust anchor",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T5"
+    },
+    {
+      "attack": "server-B-signed package claiming server-A identity",
+      "config_id": "N3_identity_binding",
+      "disabled_protections": [
+        "identity_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package remains validly signed by the pinned server-B key; only the claimed server identity differs.",
+        "The failure is that the naive client accepts the wrong identity; no attacker KEM key is involved, so decapsulation is not claimed."
+      ],
+      "payload_sha256": "4910a40de72617e782c2c357395fd2c4e6de2268b3f477adab8c1036d037c96a",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "identity_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "server identity binding",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T6"
+    },
+    {
+      "attack": "validly signed ML-KEM-512 identifier",
+      "config_id": "N4_suite_policy",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "No ML-KEM-512 cryptographic operation is performed. The key bytes remain a 1184-byte ML-KEM-768 key; the naive client accepts the identifier and encapsulates with ML-KEM-768."
+      ],
+      "payload_sha256": "c3eff12d3fbacfdc13f6af2e7e466920ab356991b9597e2d60158d0693e90d71",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "suite_not_allowed",
+        "status": "PASS"
+      },
+      "protection_tested": "fixed suite policy",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T7a"
+    },
+    {
+      "attack": "validly signed ML-KEM-1024 identifier",
+      "config_id": "N4_suite_policy",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "No ML-KEM-1024 operation is performed. The key bytes remain a 1184-byte ML-KEM-768 key; the naive client accepts the identifier and encapsulates with ML-KEM-768."
+      ],
+      "payload_sha256": "57ba84e210e4a569702b6c85bcff6bc51ac516640ed2a3aed321b7abae5dd911",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "suite_not_allowed",
+        "status": "PASS"
+      },
+      "protection_tested": "fixed suite policy",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T7b"
+    },
+    {
+      "attack": "protocol-version downgrade to version 0",
+      "config_id": "N4_version_policy",
+      "disabled_protections": [
+        "version_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The naive client skips both the policy version check and the ClientHello version comparison, so the downgraded package is accepted and encapsulated. Completion is not needed to demonstrate the policy failure."
+      ],
+      "payload_sha256": "f2c8fb84fc479988169967236a78c67527494772e300189b4a13e0e5d437dff6",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "protocol_version_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "fixed protocol-version policy",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T7c"
+    },
+    {
+      "attack": "tampered signed metadata field: key_id",
+      "config_id": "N5_kem_key_id",
+      "disabled_protections": [
+        "kem_key_id"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "62a4011702697e728248971cad90f977a5e0cb3d3809888116ffe3263423e82c",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "key_id_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of key_id",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8a"
+    },
+    {
+      "attack": "tampered signed metadata field: kem_algorithm",
+      "config_id": "N5_suite_policy",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "34a8d7e41b8dbf0817d7d472c23e4be6e61759a234c4272c684d2a6fa1d668e5",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "suite_not_allowed",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of kem_algorithm",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8b"
+    },
+    {
+      "attack": "tampered signed metadata field: server_id",
+      "config_id": "N5_identity_binding",
+      "disabled_protections": [
+        "identity_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "5d78b0d4f1cd7b4c830d3c1ee465424e9ea8d329b542a59a1dc8686c859688a6",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "identity_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of server_id",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8c"
+    },
+    {
+      "attack": "tampered signed metadata field: protocol_version",
+      "config_id": "N5_version_policy",
+      "disabled_protections": [
+        "version_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "f70bf32dc13d2423fa9204e22e24391f5f8c5a802784fd012891dfefdbd56df5",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "protocol_version_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of protocol_version",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8d"
+    },
+    {
+      "attack": "tampered signed metadata field: not_after",
+      "config_id": "N5_freshness",
+      "disabled_protections": [
+        "freshness"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "6da0297f4b0e0f2f7ecb26c8be8694e2cd97ecd40be899ef499502a46b15a870",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "expired",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of not_after",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8e"
+    },
+    {
+      "attack": "tampered signed metadata field: epoch",
+      "config_id": "N5_epoch_policy",
+      "disabled_protections": [
+        "epoch_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "6768249f14727f22def683fd1bacfb129b2e6b7c7219746746ebb956ccaf191d",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "epoch_not_allowed",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of epoch",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8f"
+    },
+    {
+      "attack": "tampered signed metadata field: resource",
+      "config_id": "N5_resource_binding",
+      "disabled_protections": [
+        "resource_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The package is re-signed by the trusted test-only server key, so the signature is valid and the named metadata check is isolated."
+      ],
+      "payload_sha256": "be6b4bd6e521ee033296764e141e1b39f078309dcfc909c59677feeff7dc3038",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "resource_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "binding/validation of resource",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T8g"
+    },
+    {
+      "attack": "old signed package delivered to a new client session",
+      "config_id": "N6_session_binding",
+      "disabled_protections": [
+        "session_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "The source package is valid and correctly signed for the source challenge; only the receiving client challenge differs.",
+        "The naive client accepts the stale package and encapsulates. No attacker KEM key is involved, so decapsulation is not claimed."
+      ],
+      "payload_sha256": "60b76f87b1ff4a73058a95db56a8b2b94e4981d152a6d457166b1e3bf7ee7f58",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "session_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "session-id, nonce and resource binding",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T9a"
+    },
+    {
+      "attack": "signed package delivered after its not_after time",
+      "config_id": "N6_freshness",
+      "disabled_protections": [
+        "freshness"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "Only the injectable clock is advanced; no wall-clock sleep is used. The naive client skips the validity window and accepts."
+      ],
+      "payload_sha256": "0eed572c2a1d30e290704077adcb7f11a5650e0418a77d95f5baa2ce91bcd22d",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "expired",
+        "status": "PASS"
+      },
+      "protection_tested": "package freshness window",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T9b"
+    },
+    {
+      "attack": "replay an exact client ciphertext after a successful handshake",
+      "case": "exact client ciphertext replay",
+      "config_id": "N6_consumed_state",
+      "disabled_protections": [
+        "consumed_state"
+      ],
+      "naive": {
+        "attack_success": true,
+        "attacker_session_established": false,
+        "ciphertext_sha256": "46c27ef56ed78c43e65e2cc380ad0d5bf92800a923340231a28cd6f076d73577",
+        "cleanup": {
+          "client_pending_after": false,
+          "server_pending_after": 0,
+          "server_sessions_aborted": 1
+        },
+        "first": {
+          "accepted": true,
+          "reason": null,
+          "server_pending": 1
+        },
+        "second": {
+          "accepted": true,
+          "reason": null,
+          "server_pending": 1
+        },
+        "status": "PASS"
+      },
+      "notes": [
+        "The protected server consumes the pending session before structure and confirmation checks; the naive server deliberately restores it after a successful decapsulation.",
+        "Each side receives the ciphertext produced against its own server instance and applies the identical replay or post-expiry transformation. ML-DSA signatures are randomized, so the two independent servers do not produce byte-identical envelopes; the payload hashes are recorded separately.",
+        "The attacker does not obtain session keys; the observed failure is server acceptance of replayed or stale state."
+      ],
+      "protected": {
+        "attack_success": false,
+        "attacker_session_established": false,
+        "ciphertext_sha256": "94e47363df0d525faa940d62593a251e082e7f3a8fd400a75c575ee6b959c878",
+        "cleanup": {
+          "client_pending_after": false,
+          "server_pending_after": 0,
+          "server_sessions_aborted": 0
+        },
+        "first": {
+          "accepted": true,
+          "reason": null,
+          "server_pending": 0
+        },
+        "second": {
+          "accepted": false,
+          "reason": "session_consumed",
+          "server_pending": 0
+        },
+        "status": "PASS"
+      },
+      "protection_tested": "server-side single-use consumed state",
+      "same_attack_transformation": true,
+      "same_payload_for_both": false,
+      "status": "PASS",
+      "test_id": "T9c"
+    },
+    {
+      "attack": "client ciphertext delivered after the server pending session expiry",
+      "case": "expired pending session",
+      "config_id": "N6_server_freshness",
+      "disabled_protections": [
+        "server_freshness"
+      ],
+      "naive": {
+        "attack_success": true,
+        "attacker_session_established": false,
+        "ciphertext_sha256": "b4abce4ff0d0eba71c1fbd4eb5b1f50add3e6e6a6d37dbb5c1915117462e1941",
+        "cleanup": {
+          "client_pending_after": false,
+          "server_pending_after": 0,
+          "server_sessions_aborted": 0
+        },
+        "first": {
+          "accepted": true,
+          "reason": null,
+          "server_pending": 0
+        },
+        "second": {
+          "accepted": false,
+          "reason": "session_consumed",
+          "server_pending": 0
+        },
+        "status": "PASS"
+      },
+      "notes": [
+        "The protected server rejects the ciphertext after the package validity window. The naive server's clock is clamped to the pending session's not_after boundary, so its comparison passes.",
+        "Each side receives the ciphertext produced against its own server instance and applies the identical replay or post-expiry transformation. ML-DSA signatures are randomized, so the two independent servers do not produce byte-identical envelopes; the payload hashes are recorded separately.",
+        "The attacker does not obtain session keys; the observed failure is server acceptance of replayed or stale state."
+      ],
+      "protected": {
+        "attack_success": false,
+        "attacker_session_established": false,
+        "ciphertext_sha256": "25cb50be8c02f48e8b5f518101825701638887c33e1e6a4ffd8eff2a0acb4ef7",
+        "cleanup": {
+          "client_pending_after": false,
+          "server_pending_after": 0,
+          "server_sessions_aborted": 0
+        },
+        "first": {
+          "accepted": false,
+          "reason": "session_expired",
+          "server_pending": 0
+        },
+        "second": {
+          "accepted": false,
+          "reason": "session_consumed",
+          "server_pending": 0
+        },
+        "status": "PASS"
+      },
+      "protection_tested": "server-side pending-session freshness",
+      "same_attack_transformation": true,
+      "same_payload_for_both": false,
+      "status": "PASS",
+      "test_id": "T9d"
+    },
+    {
+      "attack": "second key package in the same client session",
+      "config_id": "N6_client_consumed_state",
+      "disabled_protections": [
+        "client_consumed_state"
+      ],
+      "naive": {
+        "attack_success": true,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before_cleanup": true,
+          "server_pending_after": 0
+        },
+        "first": {
+          "accepted": true,
+          "encapsulation_delta": 1,
+          "reason": null
+        },
+        "second": {
+          "accepted": true,
+          "encapsulation_delta": 1,
+          "reason": null
+        },
+        "status": "PASS"
+      },
+      "notes": [
+        "The naive client deliberately forgets that it already processed a package and re-encapsulates; the protected client rejects the second package before any encapsulation."
+      ],
+      "protected": {
+        "attack_success": false,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before_cleanup": true,
+          "server_pending_after": 0
+        },
+        "first": {
+          "accepted": true,
+          "encapsulation_delta": 1,
+          "reason": null
+        },
+        "second": {
+          "accepted": false,
+          "encapsulation_delta": 0,
+          "reason": "no_pending_session"
+        },
+        "status": "PASS"
+      },
+      "protection_tested": "client-side consumed state",
+      "same_payload_for_both": true,
+      "status": "PASS",
+      "test_id": "T9e"
+    },
+    {
+      "attack": "package for resource A delivered to a client requesting resource B",
+      "config_id": "N7_resource_binding",
+      "disabled_protections": [
+        "resource_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "Session id and nonce still match, so the protected rejection is specifically the resource comparison.",
+        "The naive client keeps session and nonce checks but drops only the resource/audience comparison."
+      ],
+      "payload_sha256": "3f52590a95207bc3d7d889fdabf3237a17bbeec4f429696b99e90c05bccf774b",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "resource_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "resource / audience binding",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T10a"
+    },
+    {
+      "attack": "package from session A reused in a different client session A'",
+      "config_id": "N7_session_binding",
+      "disabled_protections": [
+        "session_binding"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": null,
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "This is the T10 cross-session matrix cell; it uses the same transformation as T9a and is retained separately so the comparison table reports each required row."
+      ],
+      "payload_sha256": "9171ef2b74d1e89f2c02c3d96c6b68f43856517a57ac66685d4c0b1eca51e314",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "session_mismatch",
+        "status": "PASS"
+      },
+      "protection_tested": "session / challenge binding",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "T10b"
+    },
+    {
+      "attack": "attacker-signed substituted package against the fully weakened configuration",
+      "config_id": "N8_fully_weakened",
+      "disabled_protections": [
+        "client_consumed_state",
+        "consumed_state",
+        "epoch_policy",
+        "freshness",
+        "identity_binding",
+        "kem_key_encoding",
+        "kem_key_id",
+        "resource_binding",
+        "server_freshness",
+        "session_binding",
+        "signature",
+        "signing_key_id",
+        "suite_policy",
+        "trust_pinning",
+        "version_policy"
+      ],
+      "naive": {
+        "accepted": true,
+        "actual_outcome": "accepted",
+        "attacker_completion": {
+          "attacker_decapsulation_succeeded": true,
+          "attacker_keys_match_client": true,
+          "attacker_session_established": true,
+          "client_accepted_server_finished": true,
+          "reason": null
+        },
+        "attacker_session_established": true,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 1,
+        "encapsulation_invoked": true,
+        "rejection_reason": null,
+        "status": "PASS"
+      },
+      "notes": [
+        "This is the only scenario that disables every named protection. It demonstrates aggregate risk and is not a deployment model.",
+        "The attacker decapsulates the naive client ciphertext and derives matching session keys; only equality booleans are kept."
+      ],
+      "payload_sha256": "9958ba839d8c212b8dc87259884d3b6f5150e775231627f22571b4a704c27aee",
+      "protected": {
+        "accepted": false,
+        "actual_outcome": "rejected",
+        "attacker_session_established": false,
+        "cleanup": {
+          "client_pending_after": false,
+          "client_pending_before": true
+        },
+        "encapsulation_delta": 0,
+        "encapsulation_invoked": false,
+        "rejection_reason": "signature_invalid",
+        "status": "PASS"
+      },
+      "protection_tested": "all named protections (aggregate risk)",
+      "same_payload_for_both": true,
+      "source_cleanup": {
+        "source_client_pending_after": false,
+        "source_server_pending_after": 0,
+        "source_server_sessions_aborted": 1
+      },
+      "status": "PASS",
+      "test_id": "N8"
+    }
+  ]
+}

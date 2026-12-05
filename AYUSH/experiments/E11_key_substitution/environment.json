@@ -1,0 +1,86 @@
+{
+  "captured_at_utc": "2026-12-05T12:40:47.989317+00:00",
+  "experiment": "E11",
+  "git_commit": null,
+  "libraries": {
+    "cryptography": "49.0.0",
+    "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+    "pytest": "9.2.0"
+  },
+  "notes": [
+    "Isolated E11 key-establishment reference protocol; not the full QPriv-ZTA framework.",
+    "Environment was captured at P0 and refreshed at P5; source hashes cover the P0-P5 reference modules, tests, attack harness, naive controls, P5 trial harness, evidence generators and configs.",
+    "Private key seeds are test-only and never written to this file.",
+    "ML-KEM-512 is not exposed by the installed backend; P3/P4/P5 use it only as an unsupported suite identifier."
+  ],
+  "phase": "P0",
+  "platform": {
+    "cpu_count_logical": 16,
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "ram_bytes": 16474509312,
+    "release": "11",
+    "system": "Windows",
+    "version": "10.0.26300"
+  },
+  "python": {
+    "compiler": "MSC v.1944 64 bit (AMD64)",
+    "executable": "C:\\Users\\Ayush\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "implementation": "CPython",
+    "version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      7
+    ]
+  },
+  "refreshed_at_phase": "P5",
+  "repository": "D:\\EXP",
+  "source_sha256": {
+    "configs/E11_trust_store.json": "5fa48c3f9d36154ba123dab50b03bd785a87df9e00c2d42d6985293ff90868fc",
+    "experiments/E11_key_substitution/attacks.py": "502822adec6ebf7948a2a58bdcb603008057592bdc4a0070bafe4d47cb326ff1",
+    "experiments/E11_key_substitution/e11_fixtures.py": "94b43afba8f456143c3fe1377200813e1fa92fc472db4c007ccc4ba6356a0a55",
+    "experiments/E11_key_substitution/generate_test_trust_store.py": "0a06a2ca0eae5b1c0a2787821efcb488ab822b81429a7cdfb18826d7c48bc7d3",
+    "experiments/E11_key_substitution/naive_control.py": "9fe752bffd5979bd55a7429f53fb5401a23cbddf53aaba8d115016312685740d",
+    "experiments/E11_key_substitution/p2_evidence.py": "238e0e4d34efe330f578124558f59c74653dd8315b256024c9865c6fae020b52",
+    "experiments/E11_key_substitution/p4_harness.py": "1dff4f0c06f8aebac5327b8efe0ff1edea4efd8e29ee38a2f26df64e079f0058",
+    "experiments/E11_key_substitution/p5_harness.py": "6892f0c55abb5ebe10b163b867367d54a6c830c672669e75901fcb19d5cedb98",
+    "experiments/E11_key_substitution/record_environment.py": "7fcbffc905def0f335b04b76e4b17563606282dc2d91bc91088a60bf1e7012aa",
+    "experiments/E11_key_substitution/run_p3.py": "5d68bd585a894dd87ef1c25b0915ac657565c5ad68f20bf2d28773f2610ffa84",
+    "experiments/E11_key_substitution/run_p4.py": "ad65857cfe88725d447d23f77755b31df5c9058d5f490c8c794127695cacfc5b",
+    "experiments/E11_key_substitution/run_p5.py": "f1d381edccb4d7f57cbadc45eea3f12383666c2ee3ecf2f79757ac7d5d44b054",
+    "experiments/E11_key_substitution/test_p4.py": "193e31d5a2746c89fcd888256366c7b4d56e08124a2ccb60ece2c056e7c15147",
+    "experiments/E11_key_substitution/test_p5.py": "4a687c73e935b6387ed7c1b675c7fcc82512a48843976fc76c422012d5fc384d",
+    "pytest.ini": "eb47c46cc8566a472010ed721f98d6ad264b0b15fc94ba7abb0ed1b395389b37",
+    "requirements.txt": "6eb88f7af868ee1af4598315da7ec86c238a7a2ba98bcc2def8b21a171353df6",
+    "src/qpriv_zta/__init__.py": "b62e7bf4fa1d93bb33d69cb8883d8612cff5b84616882e8145c458d49e80bf65",
+    "src/qpriv_zta/canonical.py": "58f039d33cb0fee6d64ffd5dfea5f3561625b6f87854f2568d67e33a8ad34c4f",
+    "src/qpriv_zta/clock.py": "7b716767ecdd0944f112825c5de3410250814caec6dbf3419ba01cd372e6da21",
+    "src/qpriv_zta/crypto.py": "dcf5f0dd18b645db86acec44c8c08664b4aacc141b25f7cb920f96c790b0eeb2",
+    "src/qpriv_zta/errors.py": "c14ccea8dacfe3ebf6b5c625d6f3feaeec23d9327cfa3d4ebaef1ec6850a3c49",
+    "src/qpriv_zta/handshake.py": "ea18dd61ea9393d8abedc1dda6ff5b9fcdc642fc2cc36f990b34a7237dc08438",
+    "src/qpriv_zta/keypackage.py": "b1a8f438a63bcbb2c6c6b6512d17be1da0e6e2a34e12d74958dd91a6facf00cd",
+    "src/qpriv_zta/policy.py": "7f1553f3e67bccd6bbfc04d3346813eb7bc4a3422d463dfce49a31d6c89e441e",
+    "src/qpriv_zta/trust.py": "9a3d9bab2d99c424293cf80e740ffd045d5e1c35c650ce1d1496c8e752fc4e00",
+    "src/qpriv_zta/validation.py": "bf8c96cb8142a033946f94b893bc81a08c5f669075642657e6f44813c3dea933",
+    "tests/test_canonical.py": "e5591616480b8e271b79662631028f2a2484b03eab32c4bb5e4e88d17cf6073d",
+    "tests/test_crypto_smoke.py": "0733da9018a348769d65e5dd324fd6df3a68fbaefd4d308fd3335240daebfd6a",
+    "tests/test_handshake.py": "9e253ec0d7ae8f98e98090f958a6475c94c060d42ae1a4559dd5baa64c1bcd88",
+    "tests/test_keypackage.py": "a5d7017f297de8079c44d077bc029ef9395368121035e0ca2cd21465cf8d23bb",
+    "tests/test_naive_control_scaffold.py": "58fa5b9566727c990a19bd1f628b83e6db3b0906d45e7c2692d82e7e188f7166",
+    "tests/test_p3.py": "46db7e258fc52080a529b01414c453b63cd6d444f02ceb27938f1c83a47a70e2",
+    "tests/test_trust.py": "4ca78714640b3fbfa9ebf3c81278b2fa95098ae249663faafda1e3bc869ba3bf"
+  },
+  "suite": {
+    "kem": "ML-KEM-768",
+    "kem_ciphertext_bytes": 1088,
+    "kem_public_key_bytes": 1184,
+    "kem_secret_seed_bytes": 64,
+    "shared_secret_bytes": 32,
+    "signature": "ML-DSA-65",
+    "signature_bytes": 3309,
+    "signature_public_key_bytes": 1952,
+    "signature_secret_seed_bytes": 32
+  }
+}

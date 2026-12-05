@@ -1,0 +1,2136 @@
+{
+  "attacker_decapsulation": {
+    "applicable_scenarios": [
+      "T3",
+      "T4",
+      "T5",
+      "N8"
+    ],
+    "naive": {
+      "authenticated_session_count": 400,
+      "shared_secret_match_count": 400,
+      "success_count": 400
+    },
+    "not_applicable_note": "T2 has no private key for the flipped public key, so attacker decapsulation is not claimed. T6/T7/T8/T9/T10 do not involve an attacker KEM key.",
+    "protected": {
+      "authenticated_session_count": 0,
+      "shared_secret_match_count": 0,
+      "success_count": 0
+    }
+  },
+  "clock": "FrozenClock(1800000000) with explicit expiry advances",
+  "configuration_sha256": {
+    "N8": "432f204cbb0ba386c4eb1e73baa052f6cf0019fb2516aab661725d9245a07fed",
+    "T10a": "681774ae8d3aefb3585bbd8f7498771ce6fea4294a34cde1b0d2daadd862c213",
+    "T10b": "cc53931467cf1e0dd7db2e7182bca254d43dca779c73599bfd2b767c831c48e9",
+    "T2": "1cd8b5677da330173c2d0be150cbfa31fa8a95d0712f8336b8fd73500628974f",
+    "T3": "9c12fe8771a068053956f9235f555cdbcf78323c66b19c2be5230c59620428aa",
+    "T4": "72a60011cc98f624175adf1d82b2efca28081a25c2e9b40d294c846f4df2dc51",
+    "T5": "9a5acf81bc7a21da18727280ab3c613efbac6a994f7fdb48a44c43a9003baeb1",
+    "T6": "c048259eb9437be657238545facc045ebb8bcf0163669987a3d1e906484eb2d0",
+    "T7a": "c29978ce35e9a5541c2a7add84e83ba2c73107da0c32cb1eb41497a9f3695672",
+    "T7b": "57849362a6daa7111f0d4d9ec7a879f6648bb4ffb71f3dff8688a75b24f0cc27",
+    "T7c": "0fe3e0057b5e7adfc7a30c8fc2a65636da6f5d433ac956676c1e10f858e5c560",
+    "T8a": "5aea757a541d97f5cd260227fe8243bc94eeb4135cb56ac73f32776a78fd6a78",
+    "T8b": "3dd609739cdf9e1267ece50ec315a9c46cf5de38ef91d8d4ff6c61a029ecc67c",
+    "T8c": "57b9cf33bcba8e4aec7ddce9f36d03a1afcc146d7f4ba55f6352e986366633e5",
+    "T8d": "f621501c409c688f7c2df6d9d8d7d468624a6fc502039735f43baa4f72e6f98b",
+    "T8e": "25083e3b1374c69b6f6a1f9bdca6fe2e9753f79930d8a9426c135f218f6a676b",
+    "T8f": "e22eea3d90a64b8ef2746e4d776baa79b2f3b055cefd24823ed722dadde1c3eb",
+    "T8g": "1c5e3c4911f5217aa11e4dd9b99dacfe1e60c4846a1a1863996d508a0bb4ddf5",
+    "T9a": "e351a756733772d68e52bf3e6860c656414d56a6360686edf8041483f8335bf3",
+    "T9b": "a8b3d7095ee8ff9211b6d01cac56f1ce19658e236cd88e269250fa70a2b705a8",
+    "T9c": "081cce7865e8d2c1000559b16beaa9a3f394361aee7cd4fcaef0786dbb1d7bec",
+    "T9d": "5fb357a4ab7cb236493cdce4c962da6996a1e4c2e8af0826755f4aaf33360046",
+    "T9e": "89c671506b85fe0e6c44f40c1842415f3d100441106f2bd2f435e9b35445b9a5"
+  },
+  "duration_note": "Total harness execution duration for reproducibility only; this is not a cryptographic latency or throughput benchmark.",
+  "duration_seconds": 7.743764,
+  "environment": {
+    "libraries": {
+      "cryptography": "49.0.0",
+      "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+      "pytest": "9.2.0"
+    },
+    "platform": {
+      "cpu_count_logical": 16,
+      "machine": "AMD64",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "release": "11",
+      "system": "Windows",
+      "version": "10.0.26300"
+    },
+    "python": {
+      "compiler": "MSC v.1944 64 bit (AMD64)",
+      "executable": "C:\\Users\\Ayush\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "implementation": "CPython",
+      "version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+      "version_info": [
+        3,
+        14,
+        7
+      ]
+    },
+    "suite": {
+      "kem": "ML-KEM-768",
+      "signature": "ML-DSA-65"
+    }
+  },
+  "experiment": "E11",
+  "generated_at_utc": "2026-12-05T12:40:45.385786+00:00",
+  "harness": "in-process byte-level message transformer; not sockets/TLS; same P3/P4 attack transformations with fresh per-trial material",
+  "naive": {
+    "acceptance_frequency": 0.999565,
+    "acceptance_wilson_95": [
+      0.997541,
+      0.999923
+    ],
+    "accepted": 2299,
+    "attacker_decapsulation_success_count": 400,
+    "attacker_shared_secret_match_count": 400,
+    "authenticated_attacker_session_count": 400,
+    "cleanup_failure_count": 0,
+    "encapsulation": {
+      "distribution": {
+        "0": 1,
+        "1": 2299
+      },
+      "max": 1,
+      "mean": 0.999565,
+      "min": 0,
+      "total": 2299
+    },
+    "expected_observed": 2299,
+    "rejected": 1,
+    "rejection_frequency": 0.000435,
+    "rejection_reasons": {
+      "kem_key_invalid": 1
+    },
+    "rejection_wilson_95": [
+      7.7e-05,
+      0.002459
+    ],
+    "trials": 2300,
+    "unexpected": 1
+  },
+  "notes": [
+    "The protected reference is the unchanged src/qpriv_zta client and server.",
+    "Naive acceptance means the deliberately disabled protection was exploited; it is not a security success.",
+    "The trial count is a repeated software evaluation, not a real-world attack probability estimate.",
+    "Wilson intervals describe only the observed frequency in this harness.",
+    "No private keys, seeds, shared secrets, session keys or confirmation tags are recorded.",
+    "Attacker decapsulation and key equality are recorded only as booleans after in-memory constant-time comparison.",
+    "ML-KEM-512 and ML-KEM-1024 are identifier/policy cases only; no such cryptographic operation is claimed.",
+    "P5 does not run E12 or E13 and does not perform an end-to-end performance benchmark."
+  ],
+  "phase": "P5",
+  "protected": {
+    "acceptance_frequency": 0.0,
+    "acceptance_wilson_95": [
+      0.0,
+      0.001667
+    ],
+    "accepted": 0,
+    "attacker_decapsulation_success_count": 0,
+    "attacker_shared_secret_match_count": 0,
+    "authenticated_attacker_session_count": 0,
+    "cleanup_failure_count": 0,
+    "encapsulation": {
+      "distribution": {
+        "0": 2100,
+        "1": 200
+      },
+      "max": 1,
+      "mean": 0.086957,
+      "min": 0,
+      "total": 200
+    },
+    "expected_observed": 2300,
+    "rejected": 2300,
+    "rejection_frequency": 1.0,
+    "rejection_reasons": {
+      "epoch_not_allowed": 100,
+      "expired": 200,
+      "identity_mismatch": 200,
+      "key_id_mismatch": 100,
+      "no_pending_session": 100,
+      "protocol_version_mismatch": 200,
+      "resource_mismatch": 200,
+      "session_consumed": 100,
+      "session_expired": 100,
+      "session_mismatch": 200,
+      "signature_invalid": 500,
+      "suite_not_allowed": 300
+    },
+    "rejection_wilson_95": [
+      0.998333,
+      1.0
+    ],
+    "trials": 2300,
+    "unexpected": 0
+  },
+  "raw_trials_path": "experiments/E11_key_substitution/results/raw/P5_trials.jsonl",
+  "raw_trials_sha256": "f0abe62670253c1999d8e5e961398999500fdb4060982e01a0d6856cc0e71e31",
+  "rejection_reasons": {
+    "naive": {
+      "kem_key_invalid": 1
+    },
+    "protected": {
+      "epoch_not_allowed": 100,
+      "expired": 200,
+      "identity_mismatch": 200,
+      "key_id_mismatch": 100,
+      "no_pending_session": 100,
+      "protocol_version_mismatch": 200,
+      "resource_mismatch": 200,
+      "session_consumed": 100,
+      "session_expired": 100,
+      "session_mismatch": 200,
+      "signature_invalid": 500,
+      "suite_not_allowed": 300
+    }
+  },
+  "reproduction": {
+    "aggregate_from_raw_command": "python experiments\\E11_key_substitution\\run_p5.py --from-raw",
+    "evidence_generator": "experiments/E11_key_substitution/p5_harness.py",
+    "integrated_test_command": "python -m pytest tests experiments\\E11_key_substitution\\test_p4.py experiments\\E11_key_substitution\\test_p5.py",
+    "p5_test_command": "python -m pytest experiments\\E11_key_substitution\\test_p5.py",
+    "run_command": "python experiments\\E11_key_substitution\\run_p5.py"
+  },
+  "scenarios": [
+    {
+      "attack": "replace one ML-KEM public-key byte, retain signature",
+      "disabled_protections": [
+        "kem_key_id",
+        "signature"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/signature_invalid",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 0.99,
+        "acceptance_wilson_95": [
+          0.945514,
+          0.998233
+        ],
+        "accepted": 99,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 1,
+            "1": 99
+          },
+          "max": 1,
+          "mean": 0.99,
+          "min": 0,
+          "total": 99
+        },
+        "expected_observed": 99,
+        "rejected": 1,
+        "rejection_frequency": 0.01,
+        "rejection_reasons": {
+          "kem_key_invalid": 1
+        },
+        "rejection_wilson_95": [
+          0.001767,
+          0.054486
+        ],
+        "trials": 100,
+        "unexpected": 1
+      },
+      "naive_config_id": "N1b_signature_and_kem_key_id",
+      "notes": [
+        "No private key exists for the flipped public key in this test, so attacker decapsulation is not claimed.",
+        "The T2 control disables only signature and KEM key-ID checks; the KEM public-key encoding check remains enabled. A byte flip that corrupts the ML-KEM encoding can therefore be rejected before encapsulation and is recorded as an unexpected naive outcome with reason kem_key_invalid."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "signature_invalid": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "signature binding and ML-KEM key-ID binding",
+      "scenario_id": "T2",
+      "status": "FAIL",
+      "trials": 100
+    },
+    {
+      "attack": "attacker-generated ML-KEM-768 key with updated key ID",
+      "disabled_protections": [
+        "signature"
+      ],
+      "expected_naive_outcome": "accepted,attacker_session_established",
+      "expected_protected_outcome": "rejected/signature_invalid",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 100,
+        "attacker_shared_secret_match_count": 100,
+        "authenticated_attacker_session_count": 100,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N1a_signature_only",
+      "notes": [
+        "The attacker decapsulates the naive client ciphertext and derives matching session keys; only equality booleans are kept."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "signature_invalid": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "signed ML-KEM public key",
+      "scenario_id": "T3",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "attacker ML-DSA-65 signature over substituted package",
+      "disabled_protections": [
+        "trust_pinning"
+      ],
+      "expected_naive_outcome": "accepted,attacker_session_established",
+      "expected_protected_outcome": "rejected/signature_invalid",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 100,
+        "attacker_shared_secret_match_count": 100,
+        "authenticated_attacker_session_count": 100,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N2_trust_pinning_network_key",
+      "notes": [
+        "The attacker decapsulates the naive client ciphertext and derives matching session keys; only equality booleans are kept."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "signature_invalid": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "independently pinned signing key",
+      "scenario_id": "T4",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "network-supplied ML-DSA verification-key substitution",
+      "disabled_protections": [
+        "trust_pinning"
+      ],
+      "expected_naive_outcome": "accepted,attacker_session_established",
+      "expected_protected_outcome": "rejected/signature_invalid",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 100,
+        "attacker_shared_secret_match_count": 100,
+        "authenticated_attacker_session_count": 100,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N2_trust_pinning_network_key",
+      "notes": [
+        "The attacker decapsulates the naive client ciphertext and derives matching session keys; only equality booleans are kept."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "signature_invalid": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "independent trust anchor",
+      "scenario_id": "T5",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "server-B-signed package claiming server-A identity",
+      "disabled_protections": [
+        "identity_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/identity_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N3_identity_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "identity_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "server identity binding",
+      "scenario_id": "T6",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "validly signed ML-KEM-512 identifier",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/suite_not_allowed",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N4_suite_policy",
+      "notes": [
+        "Suite-identifier/policy acceptance only; no ML-KEM-512 or ML-KEM-1024 cryptographic operation is performed."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "suite_not_allowed": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "fixed suite policy",
+      "scenario_id": "T7a",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "validly signed ML-KEM-1024 identifier",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/suite_not_allowed",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N4_suite_policy",
+      "notes": [
+        "Suite-identifier/policy acceptance only; no ML-KEM-512 or ML-KEM-1024 cryptographic operation is performed."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "suite_not_allowed": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "fixed suite policy",
+      "scenario_id": "T7b",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "protocol-version downgrade to version 0",
+      "disabled_protections": [
+        "version_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/protocol_version_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N4_version_policy",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "protocol_version_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "fixed protocol-version policy",
+      "scenario_id": "T7c",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: key_id",
+      "disabled_protections": [
+        "kem_key_id"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/key_id_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_kem_key_id",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "key_id_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of key_id",
+      "scenario_id": "T8a",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: kem_algorithm",
+      "disabled_protections": [
+        "suite_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/suite_not_allowed",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_suite_policy",
+      "notes": [
+        "Suite-identifier/policy acceptance only; no ML-KEM-512 or ML-KEM-1024 cryptographic operation is performed."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "suite_not_allowed": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of kem_algorithm",
+      "scenario_id": "T8b",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: server_id",
+      "disabled_protections": [
+        "identity_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/identity_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_identity_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "identity_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of server_id",
+      "scenario_id": "T8c",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: protocol_version",
+      "disabled_protections": [
+        "version_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/protocol_version_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_version_policy",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "protocol_version_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of protocol_version",
+      "scenario_id": "T8d",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: not_after",
+      "disabled_protections": [
+        "freshness"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/expired",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_freshness",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "expired": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of not_after",
+      "scenario_id": "T8e",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: epoch",
+      "disabled_protections": [
+        "epoch_policy"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/epoch_not_allowed",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_epoch_policy",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "epoch_not_allowed": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of epoch",
+      "scenario_id": "T8f",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "tampered signed metadata field: resource",
+      "disabled_protections": [
+        "resource_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/resource_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N5_resource_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "resource_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "binding/validation of resource",
+      "scenario_id": "T8g",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "old signed package delivered to a new client session",
+      "disabled_protections": [
+        "session_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/session_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N6_session_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "session_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "session-id, nonce and resource binding",
+      "scenario_id": "T9a",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "signed package delivered after its not_after time",
+      "disabled_protections": [
+        "freshness"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/expired",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N6_freshness",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "expired": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "package freshness window",
+      "scenario_id": "T9b",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "replay an exact client ciphertext after a successful handshake",
+      "disabled_protections": [
+        "consumed_state"
+      ],
+      "expected_naive_outcome": "first_accepted,second_accepted",
+      "expected_protected_outcome": "first_accepted,second_rejected/session_consumed",
+      "kind": "server_replay",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N6_consumed_state",
+      "notes": [
+        "Protected and naive servers are independent instances. Each receives the ciphertext produced against its own server and the same replay or post-expiry transformation is applied."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "session_consumed": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "server-side single-use consumed state",
+      "scenario_id": "T9c",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "client ciphertext delivered after the server pending session expiry",
+      "disabled_protections": [
+        "server_freshness"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/session_expired",
+      "kind": "server_expiry",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N6_server_freshness",
+      "notes": [
+        "Protected and naive servers are independent instances. Each receives the ciphertext produced against its own server and the same replay or post-expiry transformation is applied."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "session_expired": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "server-side pending-session freshness",
+      "scenario_id": "T9d",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "second key package in the same client session",
+      "disabled_protections": [
+        "client_consumed_state"
+      ],
+      "expected_naive_outcome": "first_accepted,second_accepted",
+      "expected_protected_outcome": "first_accepted,second_rejected/no_pending_session",
+      "kind": "client_second_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N6_client_consumed_state",
+      "notes": [
+        "First-package acceptance and second-package acceptance are recorded separately; the second encapsulation count is separate."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "no_pending_session": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "client-side consumed state",
+      "scenario_id": "T9e",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "package for resource A delivered to a client requesting resource B",
+      "disabled_protections": [
+        "resource_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/resource_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N7_resource_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "resource_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "resource / audience binding",
+      "scenario_id": "T10a",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "package from session A reused in a different client session A'",
+      "disabled_protections": [
+        "session_binding"
+      ],
+      "expected_naive_outcome": "accepted",
+      "expected_protected_outcome": "rejected/session_mismatch",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N7_session_binding",
+      "notes": [],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "session_mismatch": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "session / challenge binding",
+      "scenario_id": "T10b",
+      "status": "PASS",
+      "trials": 100
+    },
+    {
+      "attack": "attacker-signed substituted package against the fully weakened configuration",
+      "disabled_protections": [
+        "client_consumed_state",
+        "consumed_state",
+        "epoch_policy",
+        "freshness",
+        "identity_binding",
+        "kem_key_encoding",
+        "kem_key_id",
+        "resource_binding",
+        "server_freshness",
+        "session_binding",
+        "signature",
+        "signing_key_id",
+        "suite_policy",
+        "trust_pinning",
+        "version_policy"
+      ],
+      "expected_naive_outcome": "accepted,attacker_session_established",
+      "expected_protected_outcome": "rejected/signature_invalid",
+      "kind": "client_package",
+      "naive": {
+        "acceptance_frequency": 1.0,
+        "acceptance_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "accepted": 100,
+        "attacker_decapsulation_success_count": 100,
+        "attacker_shared_secret_match_count": 100,
+        "authenticated_attacker_session_count": 100,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "1": 100
+          },
+          "max": 1,
+          "mean": 1.0,
+          "min": 1,
+          "total": 100
+        },
+        "expected_observed": 100,
+        "rejected": 0,
+        "rejection_frequency": 0.0,
+        "rejection_reasons": {},
+        "rejection_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "naive_config_id": "N8_fully_weakened",
+      "notes": [
+        "Fully weakened aggregate control: every named protection is disabled. This is not a deployment model.",
+        "The attacker decapsulates the naive client ciphertext and derives matching session keys; only equality booleans are kept."
+      ],
+      "protected": {
+        "acceptance_frequency": 0.0,
+        "acceptance_wilson_95": [
+          0.0,
+          0.036993
+        ],
+        "accepted": 0,
+        "attacker_decapsulation_success_count": 0,
+        "attacker_shared_secret_match_count": 0,
+        "authenticated_attacker_session_count": 0,
+        "cleanup_failure_count": 0,
+        "encapsulation": {
+          "distribution": {
+            "0": 100
+          },
+          "max": 0,
+          "mean": 0.0,
+          "min": 0,
+          "total": 0
+        },
+        "expected_observed": 100,
+        "rejected": 100,
+        "rejection_frequency": 1.0,
+        "rejection_reasons": {
+          "signature_invalid": 100
+        },
+        "rejection_wilson_95": [
+          0.963007,
+          1.0
+        ],
+        "trials": 100,
+        "unexpected": 0
+      },
+      "protected_config_id": "P2_protected_reference",
+      "protection_tested": "all named protections (aggregate risk)",
+      "scenario_id": "N8",
+      "status": "PASS",
+      "trials": 100
+    }
+  ],
+  "session_cleanup": {
+    "naive_failure_count": 0,
+    "protected_failure_count": 0
+  },
+  "source_sha256": {
+    "configs/E11_trust_store.json": "5fa48c3f9d36154ba123dab50b03bd785a87df9e00c2d42d6985293ff90868fc",
+    "experiments/E11_key_substitution/attacks.py": "502822adec6ebf7948a2a58bdcb603008057592bdc4a0070bafe4d47cb326ff1",
+    "experiments/E11_key_substitution/e11_fixtures.py": "94b43afba8f456143c3fe1377200813e1fa92fc472db4c007ccc4ba6356a0a55",
+    "experiments/E11_key_substitution/naive_control.py": "9fe752bffd5979bd55a7429f53fb5401a23cbddf53aaba8d115016312685740d",
+    "experiments/E11_key_substitution/p4_harness.py": "1dff4f0c06f8aebac5327b8efe0ff1edea4efd8e29ee38a2f26df64e079f0058",
+    "experiments/E11_key_substitution/p5_harness.py": "6892f0c55abb5ebe10b163b867367d54a6c830c672669e75901fcb19d5cedb98",
+    "experiments/E11_key_substitution/record_environment.py": "7fcbffc905def0f335b04b76e4b17563606282dc2d91bc91088a60bf1e7012aa",
+    "experiments/E11_key_substitution/run_p5.py": "f1d381edccb4d7f57cbadc45eea3f12383666c2ee3ecf2f79757ac7d5d44b054",
+    "experiments/E11_key_substitution/test_p5.py": "4a687c73e935b6387ed7c1b675c7fcc82512a48843976fc76c422012d5fc384d",
+    "pytest.ini": "eb47c46cc8566a472010ed721f98d6ad264b0b15fc94ba7abb0ed1b395389b37",
+    "requirements.txt": "6eb88f7af868ee1af4598315da7ec86c238a7a2ba98bcc2def8b21a171353df6",
+    "src/qpriv_zta/__init__.py": "b62e7bf4fa1d93bb33d69cb8883d8612cff5b84616882e8145c458d49e80bf65",
+    "src/qpriv_zta/canonical.py": "58f039d33cb0fee6d64ffd5dfea5f3561625b6f87854f2568d67e33a8ad34c4f",
+    "src/qpriv_zta/clock.py": "7b716767ecdd0944f112825c5de3410250814caec6dbf3419ba01cd372e6da21",
+    "src/qpriv_zta/crypto.py": "dcf5f0dd18b645db86acec44c8c08664b4aacc141b25f7cb920f96c790b0eeb2",
+    "src/qpriv_zta/errors.py": "c14ccea8dacfe3ebf6b5c625d6f3feaeec23d9327cfa3d4ebaef1ec6850a3c49",
+    "src/qpriv_zta/handshake.py": "ea18dd61ea9393d8abedc1dda6ff5b9fcdc642fc2cc36f990b34a7237dc08438",
+    "src/qpriv_zta/keypackage.py": "b1a8f438a63bcbb2c6c6b6512d17be1da0e6e2a34e12d74958dd91a6facf00cd",
+    "src/qpriv_zta/policy.py": "7f1553f3e67bccd6bbfc04d3346813eb7bc4a3422d463dfce49a31d6c89e441e",
+    "src/qpriv_zta/trust.py": "9a3d9bab2d99c424293cf80e740ffd045d5e1c35c650ce1d1496c8e752fc4e00",
+    "src/qpriv_zta/validation.py": "bf8c96cb8142a033946f94b893bc81a08c5f669075642657e6f44813c3dea933"
+  },
+  "summary": {
+    "all_expected": false,
+    "naive_unexpected": 1,
+    "protected_unexpected": 0,
+    "scenarios": 23,
+    "total_trials": 2300,
+    "trials_per_scenario": 100,
+    "unexpected_trials": 1
+  },
+  "trial_design": {
+    "attacker_keys_generated_per_trial": true,
+    "configurations": [
+      "protected",
+      "naive"
+    ],
+    "fresh_client_nonces_per_trial": true,
+    "fresh_ephemeral_mlkem_keypairs_per_trial": true,
+    "fresh_session_ids_per_trial": true,
+    "independent_server_state_per_side": true,
+    "paired_logical_attack": true,
+    "random_source": "cryptography/OpenSSL os.urandom",
+    "scenarios": 23,
+    "total_trials": 2300,
+    "trials_per_scenario": 100
+  }
+}
