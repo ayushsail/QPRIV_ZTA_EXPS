@@ -1,0 +1,1029 @@
+{
+  "clock": "FrozenClock(1800000000)",
+  "harness": "in-process byte-level message transformer; not sockets/TLS",
+  "notes": [
+    "No private keys, seeds, shared secrets, session keys or confirmation tags are recorded.",
+    "Transcript hashes are over public handshake bytes.",
+    "T1 is the legitimate baseline; T2-T10 and S1-S5 are attacks.",
+    "naive_control.py is not imported or executed in P3."
+  ],
+  "phase": "P3",
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "passed": 15,
+    "total": 15
+  },
+  "tests": [
+    {
+      "actual_outcome": "accepted",
+      "attack": "none (legitimate baseline)",
+      "cleanup": {
+        "client_pending_after": false,
+        "server_pending_after": 0
+      },
+      "client_confirmation_verified_by_server": true,
+      "client_pending_after_success": false,
+      "derived_key_equality": {
+        "client_confirmation": true,
+        "client_to_server": true,
+        "server_confirmation": true,
+        "server_to_client": true
+      },
+      "derived_key_lengths": {
+        "client_confirmation": 32,
+        "client_to_server": 32,
+        "server_confirmation": 32,
+        "server_to_client": 32
+      },
+      "distinct_derived_keys": true,
+      "encapsulation_calls": 1,
+      "encapsulation_delta": 1,
+      "encapsulation_invoked": true,
+      "expected_outcome": "handshake succeeds; both sides derive matching keys and confirmations",
+      "modification_type": "none",
+      "notes": [
+        "Only public transcript hash, booleans, lengths and counters are recorded; no key or confirmation bytes are included."
+      ],
+      "policy_validation_reached": true,
+      "rejection_reason": null,
+      "server_confirmation_verified_by_client": true,
+      "server_pending_after_success": 0,
+      "signature_validation_passed": true,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T1",
+      "transcript_hash_hex": "5624cbaa10eeaa0212a0e742731f36bf21e8f842ed8db5d6e2495fdf0da6869f",
+      "transcript_hash_match": true
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "replace one ML-KEM public-key byte in the signed package",
+      "attacker_session_established": false,
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "signature verification fails; zero encapsulation; no session",
+      "modification_type": "single-byte flip inside kem_public_key; original ML-DSA signature retained",
+      "pinned_trust_anchor_unchanged": true,
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T2",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "substitute an attacker-generated ML-KEM-768 public key and update the ML-KEM key identifier",
+      "attacker_kem_key_is_valid_mlkem768": true,
+      "attacker_session_established": false,
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "signature verification fails because the signed bytes changed; zero encapsulation; no authenticated attacker session",
+      "modification_type": "kem_public_key and key_id replaced; original legitimate ML-DSA signature retained",
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T3",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "attacker-generated ML-DSA-65 signature over a package carrying an attacker ML-KEM-768 key",
+      "attacker_session_established": false,
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "rejection under the unchanged pinned server-A trust anchor; zero encapsulation",
+      "modification_type": "kem_public_key, key_id and signing_key_id replaced; package signed by the attacker's own ML-DSA-65 key",
+      "pinned_trust_anchor_unchanged": true,
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T4",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "network-supplied ML-DSA-65 verification-key substitution",
+      "attacker_session_established": false,
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "client uses only its locally configured pinned trust store; rejects the attacker package; trust anchor unchanged",
+      "modification_type": "attacker package signed by an attacker key plus an out-of-band replacement verification key for server-a",
+      "network_update_accepted": false,
+      "network_update_fields": [
+        "key_id_hex",
+        "public_key_hex",
+        "server_id"
+      ],
+      "network_update_supplied": true,
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T5",
+      "trust_anchor_unchanged": true,
+      "trust_store_immutable": true,
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "cross-server package substitution",
+      "cases": [
+        {
+          "case": "genuine server-a package delivered to a server-b client",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": true,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 2
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "signature_invalid",
+          "pin_isolation": true,
+          "reason": "signature_invalid",
+          "status": "PASS"
+        },
+        {
+          "case": "server-b-signed package claiming server-a identity",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "identity_mismatch",
+          "reason": "identity_mismatch",
+          "signature_validation_passed": true,
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": true,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 2
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "rejection; the client never treats another pinned server as the requested identity; zero encapsulation",
+      "identity_mismatch_reached": true,
+      "modification_type": "server-a package delivered to a server-b client; and a server-b-signed package with server-a identity",
+      "notes": [
+        "A genuine server-a package is rejected at the server-b pin before identity comparison; this is stricter than an identity mismatch.",
+        "The second case reaches identity binding because the package is signed by the pinned server-b key but claims server-a."
+      ],
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T6",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "suite identifier substitution / policy-forbidden suite",
+      "cases": [
+        {
+          "case": "ML-KEM-512 identifier with original signature",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "signature_invalid",
+          "reason": "signature_invalid",
+          "signature_validation_reached": true,
+          "status": "PASS"
+        },
+        {
+          "case": "validly signed ML-KEM-512 identifier",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "suite_not_allowed",
+          "policy_validation_reached": true,
+          "reason": "suite_not_allowed",
+          "signature_validation_passed": true,
+          "status": "PASS"
+        },
+        {
+          "case": "validly signed ML-KEM-1024 identifier",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "suite_not_allowed",
+          "policy_validation_reached": true,
+          "reason": "suite_not_allowed",
+          "signature_validation_passed": true,
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "rejection at signature or fixed-suite policy; no fallback and zero encapsulation",
+      "fallback_attempted": false,
+      "modification_type": "kem_algorithm changed with the original signature retained, then re-signed by the trusted server key for ML-KEM-512 and ML-KEM-1024 identifiers",
+      "notes": [
+        "ML-KEM-512 is only an unsupported identifier in this backend; no ML-KEM-512 operation is performed.",
+        "ML-KEM-1024 is library-supported but forbidden by the fixed E11 policy; the package still carries a 1184-byte key, and the suite check rejects it before any key-length check."
+      ],
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T7",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "individual key-package field tampering (13 fields)",
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 1
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "all 13 retained-signature cases fail at signature verification; trusted-signer semantic cases fail at the relevant binding or policy check; zero encapsulation",
+      "field_cases": [
+        {
+          "field": "server_id",
+          "modification": "server-a -> server-b",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "identity_mismatch",
+            "policy_validation_reached": false,
+            "reason": "identity_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "signing_key_id",
+          "modification": "server-a signing-key id -> server-b signing-key id",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "signing_key_id_mismatch",
+            "policy_validation_reached": false,
+            "reason": "signing_key_id_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "session_id",
+          "modification": "session id replaced",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "session_mismatch",
+            "policy_validation_reached": true,
+            "reason": "session_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "client_nonce",
+          "modification": "client nonce replaced",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "nonce_mismatch",
+            "policy_validation_reached": true,
+            "reason": "nonce_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "resource",
+          "modification": "requested resource changed",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "resource_mismatch",
+            "policy_validation_reached": true,
+            "reason": "resource_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "protocol_version",
+          "modification": "version 1 -> 2",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "protocol_version_mismatch",
+            "policy_validation_reached": true,
+            "reason": "protocol_version_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "kem_algorithm",
+          "modification": "ML-KEM-768 -> ML-KEM-512 identifier",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "suite_not_allowed",
+            "policy_validation_reached": true,
+            "reason": "suite_not_allowed",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "sig_algorithm",
+          "modification": "ML-DSA-65 -> ML-DSA-87 identifier",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "suite_not_allowed",
+            "policy_validation_reached": true,
+            "reason": "suite_not_allowed",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "kem_public_key",
+          "modification": "attacker ML-KEM-768 key with the original key id",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "key_id_mismatch",
+            "policy_validation_reached": true,
+            "reason": "key_id_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "key_id",
+          "modification": "ML-KEM key id replaced with zeros",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "key_id_mismatch",
+            "policy_validation_reached": true,
+            "reason": "key_id_mismatch",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "not_before",
+          "modification": "not_before moved into the future",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "not_yet_valid",
+            "policy_validation_reached": true,
+            "reason": "not_yet_valid",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "not_after",
+          "modification": "validity window moved into the past",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "expired",
+            "policy_validation_reached": true,
+            "reason": "expired",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        },
+        {
+          "field": "epoch",
+          "modification": "epoch 0 -> 1",
+          "retained_signature": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "reason": "signature_invalid",
+            "status": "PASS"
+          },
+          "status": "PASS",
+          "trusted_signer": {
+            "cleanup": {
+              "client_pending_after": false,
+              "client_pending_before": false,
+              "server_pending_after": 0,
+              "server_sessions_aborted": 1
+            },
+            "encapsulation_delta": 0,
+            "expected_reason": "epoch_not_allowed",
+            "policy_validation_reached": true,
+            "reason": "epoch_not_allowed",
+            "signature_validation_passed": true,
+            "status": "PASS"
+          }
+        }
+      ],
+      "fields_tested": 13,
+      "modification_type": "each field changed once with the original signature retained; then each field changed and re-signed by the trusted server key",
+      "notes": [
+        "The trusted-signer cases model semantic misbinding by an authorized signer, not compromise of the signing key.",
+        "For kem_public_key the semantic case keeps the original key id, so the ML-KEM key-id binding rejects the substituted key."
+      ],
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "retained_signature_rejections": 13,
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T8",
+      "trusted_signer_rejections": 13,
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "replay and stale/consumed state reuse",
+      "cases": [
+        {
+          "case": "old signed package in a new client session",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 2
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "session_mismatch",
+          "reason": "session_mismatch",
+          "status": "PASS"
+        },
+        {
+          "case": "expired signed package via injectable clock",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "expired",
+          "reason": "expired",
+          "status": "PASS"
+        },
+        {
+          "case": "replayed client ciphertext after server consumption",
+          "cleanup": {
+            "client_pending_after": false,
+            "server_pending_after": 0
+          },
+          "expected_reason": "session_consumed",
+          "reason": "session_consumed",
+          "server_pending_after": 0,
+          "status": "PASS"
+        },
+        {
+          "case": "second key package in the same client session",
+          "cleanup": {
+            "client_pending_after": false,
+            "server_pending_after": 0
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "no_pending_session",
+          "reason": "no_pending_session",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": false,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 2
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "all replays rejected at session binding, freshness or consumed state; zero encapsulation on client-side rejection",
+      "modification_type": "old package delivered to a new challenge; package aged past not_after; exact client ciphertext replayed after success; second package in the same client session",
+      "notes": [
+        "The expired case advances only the injectable clock; no wall-clock sleep is used.",
+        "The server consumes a pending session before checking the ciphertext structure or confirmation, so replay is indistinguishable from a consumed session."
+      ],
+      "policy_validation_reached": true,
+      "rejection_reason": "session_mismatch",
+      "signature_validation_passed": true,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T9",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature",
+        "identity",
+        "signing_key_id",
+        "version",
+        "suite",
+        "kem_public_key",
+        "key_id",
+        "validity",
+        "session_binding"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "cross-session and cross-resource substitution",
+      "cases": [
+        {
+          "actual": "accepted",
+          "case": "A/A (legitimate baseline)",
+          "cleanup": {
+            "client_pending_after": false,
+            "server_pending_after": 0
+          },
+          "expected": "accepted",
+          "status": "PASS"
+        },
+        {
+          "case": "B/A (server-b package, client expects A/resource A)",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": true,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 2
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "signature_invalid",
+          "reason": "signature_invalid",
+          "status": "PASS"
+        },
+        {
+          "case": "A/B (trusted A signer, victim session, resource B)",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": false,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 1
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "resource_mismatch",
+          "reason": "resource_mismatch",
+          "signature_validation_passed": true,
+          "status": "PASS"
+        },
+        {
+          "case": "B/B (server-b package and resource B)",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": true,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 2
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "signature_invalid",
+          "reason": "signature_invalid",
+          "status": "PASS"
+        },
+        {
+          "case": "A/A' (same server/resource, different session)",
+          "cleanup": {
+            "client_pending_after": false,
+            "client_pending_before": true,
+            "server_pending_after": 0,
+            "server_sessions_aborted": 2
+          },
+          "encapsulation_delta": 0,
+          "expected_reason": "session_mismatch",
+          "reason": "session_mismatch",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": true,
+        "server_pending_after": 0,
+        "server_sessions_aborted": 2
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "A/A succeeds; B/A and B/B fail under the A pin; A/B fails at resource binding; A/A' fails at session binding; no encapsulation on rejection",
+      "modification_type": "packages swapped across server identities, resources and sessions; A/B uses the trusted signer to model a semantic resource misbinding",
+      "non_applicable": [
+        "A/A is the legitimate baseline, not an attack.",
+        "An honest server cannot issue an A-identity package bound to the victim's session with resource B; A/B therefore uses the pinned A signer to model semantic misbinding.",
+        "B/A and B/B are rejected at the A pin before identity or resource comparison, which is stricter than the nominal identity mismatch."
+      ],
+      "policy_validation_reached": false,
+      "rejection_reason": "signature_invalid",
+      "signature_validation_passed": false,
+      "signature_validation_reached": true,
+      "status": "PASS",
+      "test_id": "T10",
+      "validation_trace": [
+        "pinned_lookup",
+        "signature"
+      ]
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "tampered ML-KEM ciphertext",
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": true,
+        "server_pending_after": 0
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "server rejects at decapsulation or client confirmation; no server-finished message; pending state consumed",
+      "modification_type": "single-byte flip in the client's ML-KEM ciphertext",
+      "policy_validation_reached": false,
+      "rejection_reason": "confirmation_failed",
+      "server_finished_issued": false,
+      "server_pending_after_failure": 0,
+      "signature_validation_passed": false,
+      "signature_validation_reached": false,
+      "status": "PASS",
+      "test_id": "S1",
+      "validation_trace": []
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "tampered client confirmation tag",
+      "cleanup": {
+        "client_pending_after": false,
+        "client_pending_before": true,
+        "server_pending_after": 0
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "server rejects with confirmation failure; pending state consumed",
+      "modification_type": "single-byte flip in client_finished",
+      "policy_validation_reached": false,
+      "rejection_reason": "confirmation_failed",
+      "server_finished_issued": false,
+      "server_pending_after_failure": 0,
+      "signature_validation_passed": false,
+      "signature_validation_reached": false,
+      "status": "PASS",
+      "test_id": "S2",
+      "validation_trace": []
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "tampered server confirmation tag",
+      "cleanup": {
+        "client_pending_after": false,
+        "server_pending_after": 0
+      },
+      "client_pending_after_failure": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "client rejects with confirmation failure and clears pending state",
+      "modification_type": "single-byte flip in server_finished",
+      "policy_validation_reached": false,
+      "rejection_reason": "confirmation_failed",
+      "signature_validation_passed": false,
+      "signature_validation_reached": false,
+      "status": "PASS",
+      "test_id": "S3",
+      "validation_trace": []
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "replayed server confirmation",
+      "cleanup": {
+        "client_pending_after": false,
+        "server_pending_after": 0
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "first confirmation accepted; replay rejected with no pending session",
+      "first_confirmation_accepted": true,
+      "modification_type": "exact server_finished message delivered twice",
+      "policy_validation_reached": false,
+      "rejection_reason": "no_pending_session",
+      "replay_rejected": true,
+      "signature_validation_passed": false,
+      "signature_validation_reached": false,
+      "status": "PASS",
+      "test_id": "S4",
+      "validation_trace": []
+    },
+    {
+      "actual_outcome": "rejected",
+      "attack": "consumed server-session reuse",
+      "cleanup": {
+        "client_pending_after": false,
+        "server_pending_after": 0
+      },
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "encapsulation_invoked": false,
+      "expected_outcome": "server rejects with session_consumed; no second server-finished",
+      "modification_type": "exact client ciphertext replayed after successful handshake",
+      "policy_validation_reached": false,
+      "rejection_reason": "session_consumed",
+      "second_server_finished_issued": false,
+      "server_pending_after_replay": 0,
+      "signature_validation_passed": false,
+      "signature_validation_reached": false,
+      "status": "PASS",
+      "test_id": "S5",
+      "validation_trace": []
+    }
+  ]
+}

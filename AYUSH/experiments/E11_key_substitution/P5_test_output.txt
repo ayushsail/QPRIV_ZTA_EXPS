@@ -1,0 +1,51 @@
+﻿=== P5 functional and evidence-consistency tests: python -m pytest experiments\E11_key_substitution\test_p5.py ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\EXP
+configfile: pytest.ini
+plugins: anyio-4.14.0
+collected 20 items
+
+experiments\E11_key_substitution\test_p5.py ....................         [100%]
+
+============================== warnings summary ===============================
+C:\Users\Ayush\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\Ayush\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 1 warning in 0.59s ========================
+
+
+=== Integrated suite: python -m pytest tests experiments\E11_key_substitution\test_p4.py experiments\E11_key_substitution\test_p5.py ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\EXP
+configfile: pytest.ini
+plugins: anyio-4.14.0
+collected 217 items
+
+tests\test_canonical.py ........................................         [ 18%]
+tests\test_crypto_smoke.py ....................................          [ 35%]
+tests\test_handshake.py .............................................    [ 55%]
+tests\test_keypackage.py .......................                         [ 66%]
+tests\test_naive_control_scaffold.py .....                               [ 68%]
+tests\test_p3.py .................                                       [ 76%]
+tests\test_trust.py .................                                    [ 84%]
+experiments\E11_key_substitution\test_p4.py ..............               [ 90%]
+experiments\E11_key_substitution\test_p5.py ....................         [100%]
+
+============================== warnings summary ===============================
+C:\Users\Ayush\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\Ayush\AppData\Local\Programs\Python\Python314\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 217 passed, 1 warning in 1.12s ========================
+

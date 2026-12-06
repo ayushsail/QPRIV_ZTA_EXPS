@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QPriv-ZTA E2 Validation and Technical Audit</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 14mm 26mm 14mm;
+}
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1b1b1b;
+  line-height: 1.45;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1 {
+  font-size: 21pt;
+  line-height: 1.15;
+  color: #12355b;
+  border-bottom: 3px solid #1f4e79;
+  padding-bottom: 6px;
+  margin: 0 0 12px 0;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 14pt;
+  color: #12355b;
+  border-bottom: 1px solid #c9d6e3;
+  padding-bottom: 3px;
+  margin: 18px 0 8px 0;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  color: #1f4e79;
+  margin: 14px 0 5px 0;
+  page-break-after: avoid;
+}
+
+p { margin: 5px 0 7px 0; }
+
+ul, ol {
+  margin: 4px 0 8px 0;
+  padding-left: 19px;
+}
+
+li { margin: 2px 0; }
+
+strong { color: #102a43; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 13px 0;
+  font-size: 8.15pt;
+  line-height: 1.28;
+  page-break-inside: auto;
+}
+
+thead { display: table-header-group; }
+
+tr { page-break-inside: avoid; }
+
+th {
+  background: #1f4e79;
+  color: #ffffff;
+  text-align: left;
+  padding: 5px 5px;
+  border: 1px solid #1f4e79;
+  font-weight: 600;
+}
+
+td {
+  border: 1px solid #c9d6e3;
+  padding: 4px 5px;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td { background: #f4f7fa; }
+
+code {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+blockquote {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-left: 4px solid #1f4e79;
+  background: #eef4fa;
+  color: #243b53;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #c9d6e3;
+  margin: 14px 0;
+}
+
+.page-break { page-break-after: always; }
+
+body > h1:first-of-type {
+  margin-top: 2mm;
+  padding-top: 6mm;
+  border-top: 8mm solid #1f4e79;
+}
+
+body > p:last-child { margin-bottom: 0; }
+
+@media print {
+  body { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<h1>QPriv-ZTA — Experiment E2 Validation and Technical Audit</h1>
+<p><strong>Independent technical review of the fuzzy-reconstruction experiment</strong></p>
+<table>
+<thead>
+<tr>
+<th>Document control</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<td>QPriv-ZTA: A Privacy-Preserving Behavioral Biometric Continuous Authentication Framework for Zero Trust Architectures Using Post-Quantum Key Establishment</td>
+</tr>
+<tr>
+<td>Experiment audited</td>
+<td>E2 — Fuzzy Reconstruction</td>
+</tr>
+<tr>
+<td>Run ID</td>
+<td><code>E2_20261203T101545Z_0ebb53</code></td>
+</tr>
+<tr>
+<td>Base code commit at run</td>
+<td><code>30d18f33e3b06e5f0e37b767ef79e19c7b6c89af</code></td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td>CMU Keystroke Dynamics Benchmark (<code>DSL-StrongPasswordData.csv</code>)</td>
+</tr>
+<tr>
+<td>Dataset MD5</td>
+<td><code>470235f96568f28f9ea0da62234ec857</code></td>
+</tr>
+<tr>
+<td>Dataset SHA-256</td>
+<td><code>b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33</code></td>
+</tr>
+<tr>
+<td>Split</td>
+<td>Enrolment 1–3, validation 4, test 5–8; 51 users; 7,650 / 2,550 / 10,200 rows</td>
+</tr>
+<tr>
+<td>BCH backend</td>
+<td><code>galois</code> 0.4.12; native <code>n = 31</code> support</td>
+</tr>
+<tr>
+<td>Test split</td>
+<td>10,200 genuine + 510,000 impostor attempts</td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td><strong>111 passed</strong></td>
+</tr>
+<tr>
+<td>Audit date</td>
+<td>3 December 2026</td>
+</tr>
+<tr>
+<td>Overall verdict</td>
+<td><strong>Valid as a negative-result experiment — no E2 rerun required; the frozen 31-bit representation is unsuitable for fuzzy reconstruction and must not proceed to E3</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Scope.</strong> E2 evaluates code-offset fuzzy reconstruction of the frozen E1 31-bit representation only. It does not validate the complete QPriv-ZTA framework, ZKP, ML-KEM, ML-DSA, continuous authentication or false-accepts-per-hour. The CMU dataset contains fixed-password attempts, not continuous free-text sessions.</p>
+</blockquote>
+<div class="page-break"></div>
+
+<h2>Contents</h2>
+<ol>
+<li>Audit basis</li>
+<li>Part 1 — Overall E2 validation</li>
+<li>Part 2 — Detailed verification table</li>
+<li>Part 3 — Measurement and security analysis</li>
+<li>Part 4 — Specific corrections required</li>
+<li>Part 5 — Decision: repeat or proceed?</li>
+<li>Part 6 — Additional data required</li>
+<li>Summary for the research team</li>
+</ol>
+<div class="page-break"></div>
+
+<h1>Audit basis</h1>
+<p>I audited the actual E2 repository and regenerated the reported values from the exported artifacts, not only from the final report. Evidence inspected:</p>
+<ul>
+<li>Run ID <code>E2_20261203T101545Z_0ebb53</code>, base commit <code>30d18f3</code></li>
+<li><code>configs/config_e2.yaml</code>, merged with the frozen <code>configs/config.yaml</code></li>
+<li><code>src/fuzzy/quantizer.py</code>, <code>bch_encoder.py</code>, <code>helper_data.py</code>, <code>reconstruction.py</code></li>
+<li><code>src/experiments/run_e2.py</code>, <code>e2_plots.py</code></li>
+<li><code>results/raw/E2_reconstruction_scores.csv</code> — 650,250 rows (selected configuration only; the six-code validation sweep is recorded as aggregates in the processed files)</li>
+<li><code>results/processed/E2_user_metrics.csv</code> — 663 rows (612 validation + 51 test)</li>
+<li><code>results/processed/E2_parameter_comparison.csv</code> — 12 rows</li>
+<li><code>results/processed/E2_aggregate_metrics.csv</code> — 117 rows including bootstrap CIs</li>
+<li><code>results/processed/E2_selection.json</code>, <code>results/E2_summary.json</code>, <code>results/E2_report.md</code></li>
+<li>All five E2 figures, execution log, environment report and timings</li>
+<li>Dataset hashes, split manifest and E1 output integrity</li>
+<li>Test suite: <code>python -m pytest tests -q</code> → <strong>111 passed</strong></li>
+</ul>
+<p>The audit recomputed pooled and macro rates, Hamming statistics, decoder outcomes, selection reproducibility, per-user reconciliation, bootstrap intervals, BCH parameters and matrix orthogonality. No predictions, thresholds or test labels were changed.</p>
+<hr>
+<h1>Part 1 — Overall E2 validation</h1>
+<p><strong>Verdict: Valid as a negative result. The measured E2 values are reproducible, the test split was scored once after a validation-only freeze, and the experiment correctly concludes that the frozen E1 representation is unsuitable. E2 should not be rerun with the same representation; E3 must wait for a redesigned representation.</strong></p>
+<p>The experimental discipline is sound:</p>
+<ul>
+<li>The official CMU dataset is intact: 51 users, 8 sessions, 50 repetitions, 31 timing features, 20,400 rows; MD5 and SHA-256 match.</li>
+<li>The split is the frozen temporal split: sessions 1–3 enrolment, session 4 validation, sessions 5–8 test.</li>
+<li>The quantizer thresholds and templates are fitted on enrolment only; fresh attempts use unchanged thresholds.</li>
+<li>The six BCH configurations are selected on validation only. No configuration met the pre-registered criterion, so the frozen fallback was recorded before test scoring.</li>
+<li>Test contains only one configuration and one quantizer. The diagnostic quantizer and the five unselected codes were never scored on test.</li>
+<li>Success requires an exact codeword match. Decoder status alone is not treated as success; miscorrections are counted separately.</li>
+<li>The exports contain no codeword, helper-data, template or raw-trace columns, and only pseudonymous identifiers.</li>
+</ul>
+<p>The experiment also confirms the E1 audit's warning in the strongest possible way:</p>
+<ol>
+<li><strong>The frozen 31-bit template is constant for every user.</strong> All 51 templates are 31/31 ones under the E1 <code>median</code> + <code>&gt;=</code> + tie→1 rule. The strict diagnostic gives 31/31 zeros for all 51 users. Mean bit agreement is 0.5024 (primary) and 0.5023 (diagnostic); all 31 bits are unstable at the 0.8 level.</li>
+<li><strong>The helper data therefore leaks the enrolled codeword.</strong> With constant <code>w</code>, <code>P = w XOR c</code> is a fixed public mask applied to <code>c</code>. The recorded “reconstruction” is not recovery of a user-specific secret.</li>
+<li><strong>The selected fallback is not defensible.</strong> <code>BCH_31_1_t15</code> has <code>k = 1</code> and <code>t = 15</code>; its key space is one bit and its measured genuine reconstruction rate is <em>lower</em> than its impostor rate. The report correctly labels it <strong>NO</strong> for defensibility.</li>
+</ol>
+<p>The correct conclusion is not “tune BCH further.” It is “the representation is unsuitable for code-offset fuzzy reconstruction as frozen in E1.”</p>
+<hr>
+<h1>Part 2 — Detailed verification table</h1>
+<table>
+<thead>
+<tr>
+<th>Validation criterion</th>
+<th>Status</th>
+<th>Evidence / issue identified</th>
+<th>Required action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset identity and hashes</td>
+<td><strong>PASS</strong></td>
+<td>MD5 <code>470235f96568f28f9ea0da62234ec857</code>; SHA-256 <code>b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33</code>; 20,400 rows</td>
+<td>Cite the official CMU dataset and hashes</td>
+</tr>
+<tr>
+<td>Temporal split 1–3 / 4 / 5–8</td>
+<td><strong>PASS</strong></td>
+<td>7,650 enrolment, 2,550 validation, 10,200 test; 150/50/200 per user</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Quantizer fitted on enrolment only</td>
+<td><strong>PASS</strong></td>
+<td><code>fit_quantizers()</code> receives enrolment rows only; <code>transform_bits()</code> never refits thresholds; tests cover this</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Validation-only configuration selection</td>
+<td><strong>PASS</strong></td>
+<td>Selection uses <code>validation</code> rows only; <code>test_used_for_selection = false</code>; selection rule is in <code>config_e2.yaml</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Validation sweep provenance</td>
+<td><strong>PASS with note</strong></td>
+<td>All 12 validation rows (6 codes × 2 quantizers) are recorded in <code>E2_parameter_comparison.csv</code> and <code>E2_user_metrics.csv</code>; the raw per-attempt export contains only the selected code</td>
+<td>Archive processed sweep tables; per-attempt reruns are not required</td>
+</tr>
+<tr>
+<td>Test scored once after freeze</td>
+<td><strong>PASS</strong></td>
+<td><code>E2_selection.json</code> written before test loop; test contains only <code>BCH_31_1_t15</code> and <code>median_ge_tie1</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>No test leakage into diagnostic quantizer</td>
+<td><strong>PASS</strong></td>
+<td>Diagnostic evaluated on validation only; no diagnostic test rows exist</td>
+<td>Preserve this restriction</td>
+</tr>
+<tr>
+<td>BCH <code>n = 31</code> support</td>
+<td><strong>PASS</strong></td>
+<td><code>galois</code> 0.4.12 constructs primitive binary BCH over GF(2^5); no padding, truncation or remapping</td>
+<td>Document native support in paper</td>
+</tr>
+<tr>
+<td>BCH parameters and matrices</td>
+<td><strong>PASS</strong></td>
+<td>Recomputed <code>d</code>, <code>t</code>, generator polynomial, generator matrix and parity-check matrix for all six codes; all match; <code>G H^T = 0</code> over GF(2)</td>
+<td>Archive <code>E2_summary.json</code> with matrices</td>
+</tr>
+<tr>
+<td>Supported <code>t</code> values</td>
+<td><strong>PASS</strong></td>
+<td><code>t = 1, 2, 3, 5, 7, 15</code>; no distinct <code>t = 4</code> code for <code>n = 31</code>; <code>k = 11</code> is the <code>t = 5</code> code</td>
+<td>State in paper; do not imply a <code>t = 4</code> code</td>
+</tr>
+<tr>
+<td>Code-offset construction</td>
+<td><strong>PASS</strong></td>
+<td>Implementation and tests confirm <code>P = w XOR c</code>; helper record contains only <code>P</code>, not <code>c</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Exact-codeword success criterion</td>
+<td><strong>PASS</strong></td>
+<td><code>reconstruct_batch()</code> compares decoded output to the enrolled codeword; tests include a deliberate miscorrection that returns a valid but wrong codeword</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Bounded-distance correction</td>
+<td><strong>PASS</strong></td>
+<td>Maximum <code>corrected_errors</code> is 15, exactly the selected <code>t</code>; no claim beyond <code>t</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Encode/decode and <code>H·c = 0</code> tests</td>
+<td><strong>PASS</strong></td>
+<td>All six codes; random and exact codewords; cross-checked against <code>galois</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Correction within <code>t</code></td>
+<td><strong>PASS</strong></td>
+<td>Weight-<code>t</code> errors recover the original codeword for all tested codes</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Behaviour beyond <code>t</code></td>
+<td><strong>PASS</strong></td>
+<td>Beyond-<code>t</code> test confirms the original is not always recovered and reported corrections stay within <code>t</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Helper-data corruption</td>
+<td><strong>PASS</strong></td>
+<td>One-bit corruption is corrected; corruption beyond <code>t</code> fails; helper records contain no codeword field</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Quantizer consistency with E1</td>
+<td><strong>PASS</strong></td>
+<td>Primary thresholds and template match <code>BitQuantizer</code> exactly on synthetic data</td>
+<td>None</td>
+</tr>
+<tr>
+<td>No test leakage in exports</td>
+<td><strong>PASS</strong></td>
+<td>Raw CSV has no forbidden codeword/helper/parity/secret columns; no 31-bit binary-valued columns</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Test attempt counts</td>
+<td><strong>PASS</strong></td>
+<td>10,200 genuine + 510,000 impostor = 520,200 test attempts; validation 2,550 + 127,500</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Per-user reconciliation</td>
+<td><strong>PASS</strong></td>
+<td>Every user has exactly 200 genuine and 10,000 impostor test attempts; per-user rates match raw counts</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Macro and pooled rates</td>
+<td><strong>PASS</strong></td>
+<td>Pooled and macro genuine rates both 22.2451%; impostor both 39.5729%</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Hamming mean/median/SD</td>
+<td><strong>PASS</strong></td>
+<td>Genuine 18.891 / 19 / 4.584; impostor 16.979 / 17 / 6.304</td>
+<td>Report distribution, not only means</td>
+</tr>
+<tr>
+<td>Decoder failures and miscorrections</td>
+<td><strong>PASS</strong></td>
+<td>0 uncorrectable failures; 7,931 genuine and 308,178 impostor miscorrections; status is not used as success</td>
+<td>Keep miscorrection column in paper</td>
+</tr>
+<tr>
+<td>User-level bootstrap CIs</td>
+<td><strong>PASS</strong></td>
+<td>2,000 resamples, 95% percentile, users resampled; independently reproduced from per-user metrics</td>
+<td>Add CIs to paper table</td>
+</tr>
+<tr>
+<td>Selection reproducibility</td>
+<td><strong>PASS</strong></td>
+<td>Recomputing the rule returns <code>BCH_31_1_t15</code>; no configuration meets genuine ≥ 0.80 and impostor ≤ 0.01; selected record matches</td>
+<td>Preserve selection JSON</td>
+</tr>
+<tr>
+<td>Defensible configuration exists</td>
+<td><strong>FAIL (expected negative finding)</strong></td>
+<td>Best validation genuine is 27.33%, with impostor 43.75%; no code meets the thresholds</td>
+<td>Report “no defensible configuration”</td>
+</tr>
+<tr>
+<td>Template is user-specific</td>
+<td><strong>FAIL (expected negative finding)</strong></td>
+<td>All 51 primary templates are all ones; all 51 diagnostic templates are all zeros; 31/31 bits unstable</td>
+<td>Do not call this a biometric template</td>
+</tr>
+<tr>
+<td>Helper data hides the codeword</td>
+<td><strong>FAIL (security consequence)</strong></td>
+<td>Constant <code>w</code> means <code>P = w XOR c</code> reveals <code>c</code> up to a public constant; <code>k = 1</code> gives a one-bit key</td>
+<td>Report as a failed fuzzy extractor, not a secure design</td>
+</tr>
+<tr>
+<td>Genuine rate exceeds impostor rate</td>
+<td><strong>FAIL (expected negative finding)</strong></td>
+<td>Test genuine 22.25% vs impostor 39.57%; Youden J = −0.1733</td>
+<td>Do not claim authentication utility</td>
+</tr>
+<tr>
+<td>E1 outputs unchanged</td>
+<td><strong>PASS</strong></td>
+<td>Integrity check reports 11 E1 files unchanged; git status shows no modified tracked E1 result files</td>
+<td>None</td>
+</tr>
+<tr>
+<td>E3 not started</td>
+<td><strong>PASS</strong></td>
+<td>No E3 source or result artifacts exist</td>
+<td>Do not start E3 with this representation</td>
+</tr>
+<tr>
+<td>Reproducibility metadata</td>
+<td><strong>PARTIAL</strong></td>
+<td>E2 code/config/tests were uncommitted at run time; selection JSON has <code>selected_at_utc</code> but no explicit run ID; <code>requirements.txt</code> now includes <code>galois==0.4.12</code> after this audit</td>
+<td>Commit/tag code; add run ID to selection record</td>
+</tr>
+<tr>
+<td>Latency measurement</td>
+<td><strong>PASS with note</strong></td>
+<td>2,040 deterministic samples, 100 warm-up decodes, median 0.0739 ms, P95 0.1044 ms; latency is not measured for every attempt</td>
+<td>Label as sampled decode latency</td>
+</tr>
+<tr>
+<td>Statistical independence</td>
+<td><strong>INSUFFICIENT EVIDENCE</strong></td>
+<td>200 genuine attempts per user are clustered within sessions 5–8; CIs resample users but not sessions</td>
+<td>Use session/user cluster bootstrap for inferential claims</td>
+</tr>
+<tr>
+<td>External validity</td>
+<td><strong>INSUFFICIENT EVIDENCE</strong></td>
+<td>One fixed-password dataset; no free-text or cross-dataset validation</td>
+<td>Limit claims to the CMU benchmark</td>
+</tr>
+<tr>
+<td>Test-suite meaning</td>
+<td><strong>PASS with caveat</strong></td>
+<td>111 tests validate implementation and invariants, not statistical or security adequacy</td>
+<td>State this distinction in paper</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 3 — Measurement and security analysis</h1>
+<h2>3.1 Corrected E2 result table</h2>
+<p>The selected configuration is <code>BCH_31_1_t15</code> <code>[n=31, k=1, d=31, t=15]</code>. Test is a single frozen evaluation; CIs are 95% user-level percentile bootstrap intervals with 2,000 resamples.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Measured</th>
+<th style="text-align: right;">95% CI</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genuine reconstruction</td>
+<td style="text-align: right;">22.25%</td>
+<td style="text-align: right;">18.31–26.76%</td>
+<td>2,269 / 10,200</td>
+</tr>
+<tr>
+<td>Impostor reconstruction</td>
+<td style="text-align: right;">39.57%</td>
+<td style="text-align: right;">32.92–46.05%</td>
+<td>201,822 / 510,000</td>
+</tr>
+<tr>
+<td>Youden J</td>
+<td style="text-align: right;">−0.1733</td>
+<td style="text-align: right;">−0.2493 to −0.0923</td>
+<td>Negative: genuine worse than impostor</td>
+</tr>
+<tr>
+<td>Genuine Hamming mean</td>
+<td style="text-align: right;">18.891</td>
+<td style="text-align: right;">18.251–19.576</td>
+<td>Distance to all-ones template</td>
+</tr>
+<tr>
+<td>Impostor Hamming mean</td>
+<td style="text-align: right;">16.979</td>
+<td style="text-align: right;">15.992–18.034</td>
+<td>Genuine is farther away</td>
+</tr>
+<tr>
+<td>Genuine miscorrection rate</td>
+<td style="text-align: right;">77.75%</td>
+<td style="text-align: right;">73.17–81.87%</td>
+<td>Wrong valid codeword returned</td>
+</tr>
+<tr>
+<td>Impostor miscorrection rate</td>
+<td style="text-align: right;">60.43%</td>
+<td style="text-align: right;">53.99–66.84%</td>
+<td>Wrong valid codeword returned</td>
+</tr>
+<tr>
+<td>Decoder failures</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">—</td>
+<td><code>k=1</code> majority decoder always returns a codeword</td>
+</tr>
+<tr>
+<td>Median decode latency</td>
+<td style="text-align: right;">0.0739 ms</td>
+<td style="text-align: right;">—</td>
+<td>2,040 sampled attempts</td>
+</tr>
+<tr>
+<td>P95 decode latency</td>
+<td style="text-align: right;">0.1044 ms</td>
+<td style="text-align: right;">—</td>
+<td>2,040 sampled attempts</td>
+</tr>
+</tbody>
+</table>
+<p>Per-user dispersion is large:</p>
+<ul>
+<li>Genuine test success: min 1.50%, median 22.50%, max 61.00%, SD 15.70 pp.</li>
+<li>Impostor test success: min 0.46%, median 41.37%, max 90.06%, SD 23.84 pp.</li>
+<li>12 of 51 users have a positive per-user Youden J, but the median per-user J is −14.6 pp and the macro J is −17.3 pp. The positive users are not evidence of a usable population-level system.</li>
+</ul>
+<h2>3.2 Validation sweep</h2>
+<p>Primary quantizer, validation session 4 only:</p>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th style="text-align: right;">Genuine %</th>
+<th style="text-align: right;">Impostor %</th>
+<th style="text-align: right;">Youden J</th>
+<th style="text-align: right;">Genuine Hamming</th>
+<th style="text-align: right;">Impostor Hamming</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[31,26]</code>, t=1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">−0.0033</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr>
+<td><code>[31,21]</code>, t=2</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">−0.0100</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr>
+<td><code>[31,16]</code>, t=3</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">2.17</td>
+<td style="text-align: right;">−0.0205</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr>
+<td><code>[31,11]</code>, t=5</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">5.41</td>
+<td style="text-align: right;">−0.0487</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr>
+<td><code>[31,6]</code>, t=7</td>
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">−0.0848</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+<tr>
+<td><code>[31,1]</code>, t=15</td>
+<td style="text-align: right;">27.33</td>
+<td style="text-align: right;">43.75</td>
+<td style="text-align: right;">−0.1642</td>
+<td style="text-align: right;">18.31</td>
+<td style="text-align: right;">16.47</td>
+</tr>
+</tbody>
+</table>
+<p>No configuration meets the pre-registered genuine ≥ 80% and impostor ≤ 1% requirement. The Hamming columns are identical across codes because Hamming distance is computed before BCH decoding and does not depend on the code.</p>
+<p>Diagnostic quantizer (<code>value &gt; threshold</code>, tie→0, all-zero template), validation only:</p>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th style="text-align: right;">Genuine %</th>
+<th style="text-align: right;">Impostor %</th>
+<th style="text-align: right;">Youden J</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[31,26]</code>, t=1</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">−0.0075</td>
+</tr>
+<tr>
+<td><code>[31,21]</code>, t=2</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">−0.0184</td>
+</tr>
+<tr>
+<td><code>[31,16]</code>, t=3</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">3.76</td>
+<td style="text-align: right;">−0.0282</td>
+</tr>
+<tr>
+<td><code>[31,11]</code>, t=5</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">8.89</td>
+<td style="text-align: right;">−0.0352</td>
+</tr>
+<tr>
+<td><code>[31,6]</code>, t=7</td>
+<td style="text-align: right;">15.29</td>
+<td style="text-align: right;">15.62</td>
+<td style="text-align: right;">−0.0033</td>
+</tr>
+<tr>
+<td><code>[31,1]</code>, t=15</td>
+<td style="text-align: right;">73.14</td>
+<td style="text-align: right;">56.33</td>
+<td style="text-align: right;">+0.1680</td>
+</tr>
+</tbody>
+</table>
+<p>The diagnostic is better than the primary on validation, but it still accepts 56% of impostors and is still a constant all-zero template. It was correctly not scored on test. It shows that the <code>&gt;=</code>/tie-to-1 choice is not the only problem: the representation itself is degenerate.</p>
+<h2>3.3 Why the representation fails</h2>
+<p>For each feature, the E1 threshold is the median of 150 enrolment values. With <code>value &gt;= threshold → 1</code>, at least 75 of the 150 bits are 1 for every feature. The majority bit is therefore 1 or an exact tie, and the tie rule maps ties to 1. The result is an <strong>all-ones template for every user</strong>, not because the users behave similarly but because the quantizer is mathematically forced to produce that outcome. The strict <code>&gt;</code> rule symmetrically forces an all-zero template; the tie rule only chooses which constant survives.</p>
+<p>This has three consequences:</p>
+<ol>
+<li><strong>No user-specific template entropy.</strong> The template is identical across users, so the “enrolment template” carries no identity information.</li>
+<li><strong>Helper data reveals the codeword.</strong> With constant <code>w</code>, <code>P = w XOR c</code> is a public fixed mask applied to <code>c</code>. Anyone holding <code>P</code> can recover <code>c</code> (up to the known constant). This is not a secure sketch.</li>
+<li><strong>The BCH code is doing distance thresholding, not secret recovery.</strong> For <code>k = 1</code>, the code has two codewords. The decoder is a majority vote. In the primary setting, success is exactly equivalent to <code>Hamming(w', w) ≤ 15</code>; the audit verified this identity for all 520,200 test rows. Genuine attempts have a mean distance of 18.89, impostors 16.98, so impostors fall inside the radius more often. That is why the measured genuine rate is <em>lower</em> than the impostor rate.</li>
+</ol>
+<p>The <code>k = 1</code>, <code>t = 15</code> code is the only configuration with a non-negligible success rate because the mean distance is near 15.5. It is also the least useful configuration: one-bit key, 39.57% impostor acceptance and a helper record that reveals the codeword.</p>
+<h2>3.4 What E2 proves and does not prove</h2>
+<p>E2 <strong>does</strong> prove:</p>
+<ul>
+<li>The exact frozen E1 representation is unsuitable for code-offset fuzzy reconstruction.</li>
+<li>The measured negative result is not a decoder bug or a sign error.</li>
+<li>The BCH implementation, exact-codeword check and helper-data construction behave as specified.</li>
+<li>A validation-only selection rule can reject all six configurations, and the experiment can report that outcome honestly.</li>
+</ul>
+<p>E2 <strong>does not</strong> prove:</p>
+<ul>
+<li>That fuzzy extraction is impossible for keystroke dynamics.</li>
+<li>That another quantizer, feature set or fusion method cannot work.</li>
+<li>That the full QPriv-ZTA framework, ZKP, ML-KEM or ML-DSA is secure or functional.</li>
+<li>That the selected <code>t = 15</code> fallback is a deployable authentication configuration.</li>
+</ul>
+<h2>3.5 Relationship to the E1 audit</h2>
+<p>The E1 audit recommended redesigning the quantizer before E2. E2 instead reused the frozen E1 representation, because that is what the E2 specification required: E2 must test the frozen representation, not silently replace it. The correct interpretation is therefore:</p>
+<ul>
+<li>E2 is a <strong>confirmatory negative result</strong>, not a failed attempt to make the old representation work.</li>
+<li>The E1 audit’s recommendation remains open: a new representation must be designed and validated before any E3 fuzzy-extractor claim.</li>
+<li>Reusing the old representation was necessary to establish that the E1 negative finding propagates to reconstruction; changing it inside E2 would have destroyed the comparison.</li>
+</ul>
+<hr>
+<h1>Part 4 — Specific corrections required</h1>
+<h2>Before submitting E2 to the paper</h2>
+<ol>
+<li><strong>Present E2 as a negative result.</strong> Do not describe 22.25% genuine / 39.57% impostor as a working fuzzy extractor, authentication result or key-recovery result.</li>
+<li><strong>State the helper-data leak explicitly.</strong> With a constant template, <code>P = w XOR c</code> reveals the codeword. <code>k = 1</code> means the effective key is one bit. This is a security failure, not only a low-accuracy result.</li>
+<li><strong>Keep the selected configuration labelled non-defensible.</strong> The report already says “Defensible: NO”; preserve that label in the paper and do not present <code>[31,1,31]</code> as a recommended code.</li>
+<li><strong>Report the exact numbers and CIs.</strong> Use the table in §3.1, not only point estimates. Include miscorrections and decoder failures.</li>
+<li><strong>State the test scope.</strong> Only <code>BCH_31_1_t15</code> and the primary quantizer were scored on test. The diagnostic and the other five codes are validation-only.</li>
+<li><strong>Describe latency correctly.</strong> The 0.0739 ms median is a sampled decode latency (2,040 attempts), not an end-to-end authentication latency.</li>
+<li><strong>Archive the run.</strong> Commit or tag the E2 source, configuration and tests; archive <code>results/raw/E2_reconstruction_scores.csv</code> (about 105 MB) separately; add the run ID to the selection record. <code>galois==0.4.12</code> has now been added to <code>requirements.txt</code>.</li>
+<li><strong>Preserve the E1 negative finding.</strong> Cite the E1 audit and the all-ones template result. Do not imply E2 repaired E1.</li>
+</ol>
+<h2>Before starting E3</h2>
+<ol>
+<li><strong>Do not proceed with the frozen 31-bit representation.</strong> It cannot support a secure fuzzy extractor.</li>
+<li><strong>Redesign the quantizer.</strong> Avoid median ties and constant templates. Possible directions: rank/quantile coding with deterministic tie-breaking, per-bit reliability weighting, feature selection, multiple attempts per bit, or a representation that preserves within-user and between-user variation.</li>
+<li><strong>Add a degeneracy gate.</strong> Reject any template that is constant, has low per-bit entropy, or has bit agreement below a pre-registered stability threshold. The gate must run on enrolment/validation before test.</li>
+<li><strong>Measure the bit error rate before choosing BCH.</strong> Select <code>n</code>, <code>k</code>, <code>t</code> from the measured genuine bit error distribution and a pre-registered FAR target, not from the largest available <code>t</code>.</li>
+<li><strong>Require a defensible operating point.</strong> Genuine reconstruction must be high and impostor reconstruction must be near zero; a negative Youden J is an automatic rejection.</li>
+<li><strong>Add statistical and security analysis.</strong> Use session/user cluster bootstrap, report per-user dispersion, and analyse helper-data leakage and key entropy.</li>
+<li><strong>Pre-register the new experiment.</strong> Freeze the representation, selection rule and thresholds on enrolment/validation before scoring test once.</li>
+</ol>
+<hr>
+<h1>Part 5 — Decision: repeat or proceed?</h1>
+<p><strong>Do not repeat E2 with the same inputs.</strong> The measured result is reproducible and the negative conclusion is the correct result. A rerun would produce the same failure and would not answer a new question.</p>
+<p><strong>E2 can be reported</strong> as a valid negative-result experiment after the reporting corrections above.</p>
+<p><strong>Do not start E3 with this representation.</strong> E3 depends on a usable fuzzy extractor; the current template is constant, the helper data reveals the codeword, and the best fallback is a one-bit key with 39.57% impostor acceptance. Proceeding would produce a security claim that the data do not support.</p>
+<p>The correct next step is a <strong>representation redesign and a new E2-style validation</strong>, not a larger BCH sweep and not an E3 run.</p>
+<hr>
+<h1>Part 6 — Additional data required</h1>
+<p>To move beyond the negative result, the following would be needed:</p>
+<ul>
+<li>A redesigned quantizer with measured per-bit stability, template entropy and non-constant templates for all users.</li>
+<li>A validation split used to choose the representation and BCH parameters before a single frozen test run.</li>
+<li>A bit-error-rate distribution for genuine attempts, with a target compatible with the chosen <code>t</code>.</li>
+<li>A security analysis of the helper data: what an attacker learns, key entropy, and resistance to linkage.</li>
+<li>Session-level or user-level cluster bootstrap for inferential claims; the current intervals are descriptive.</li>
+<li>At least one additional dataset or a free-text cohort before claiming external validity.</li>
+<li>An archived, committed source snapshot and a documented environment (<code>requirements.txt</code> now includes <code>galois==0.4.12</code>).</li>
+<li>If the paper needs a positive fuzzy-extractor result, a representation that is not derived from the failing E1 <code>median</code>/<code>&gt;=</code>/tie→1 construction.</li>
+</ul>
+<hr>
+<h1>Summary for the research team</h1>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Are the E2 measured values reproducible?</td>
+<td><strong>Yes.</strong> Pooled/macro rates, Hamming statistics, per-user rates, selection and bootstrap CIs reproduce from the exported artifacts.</td>
+</tr>
+<tr>
+<td>Was the split/threshold/test discipline sound?</td>
+<td><strong>Yes.</strong> Enrolment-only fitting, validation-only selection, one frozen test evaluation.</td>
+</tr>
+<tr>
+<td>Is <code>n = 31</code> BCH support correct?</td>
+<td><strong>Yes.</strong> <code>galois</code> 0.4.12; <code>[n,k,d]</code>, <code>t</code>, generator polynomial, generator/parity-check matrices and <code>G H^T = 0</code> all verified.</td>
+</tr>
+<tr>
+<td>Did any configuration meet the pre-registered criterion?</td>
+<td><strong>No.</strong> Best validation genuine is 27.33% with 43.75% impostor; the requirement was genuine ≥ 80% and impostor ≤ 1%.</td>
+</tr>
+<tr>
+<td>Is the selected <code>[31,1,31]</code> configuration defensible?</td>
+<td><strong>No.</strong> It is a one-bit key, its helper data reveals the codeword, and its test genuine rate (22.25%) is below its impostor rate (39.57%).</td>
+</tr>
+<tr>
+<td>Is the frozen 31-bit representation suitable for fuzzy extraction?</td>
+<td><strong>No.</strong> It produces a constant all-ones template for all 51 users; the strict rule produces all zeros.</td>
+</tr>
+<tr>
+<td>Is E2 a decoder bug or sign error?</td>
+<td><strong>No.</strong> The audit verified all corrections stay within <code>t</code> and success equals <code>distance ≤ 15</code> for all 520,200 test rows.</td>
+</tr>
+<tr>
+<td>Should E2 be rerun?</td>
+<td><strong>No.</strong> The negative result is valid and reproducible.</td>
+</tr>
+<tr>
+<td>Can E3 start?</td>
+<td><strong>No.</strong> A new representation must be designed, validated and frozen first.</td>
+</tr>
+<tr>
+<td>Can E2 be reported?</td>
+<td><strong>Yes, as a negative result</strong>, after the reporting corrections in Part 4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bottom line:</strong> E2 is a clean, reproducible negative result. The frozen E1 31-bit representation is degenerate: every user receives the same all-ones template (or the same all-zero template under the strict rule), the helper data reveals the codeword, and the best BCH fallback is a one-bit key with a 39.57% impostor reconstruction rate. This is exactly the outcome the E1 audit warned about. Preserve the negative finding, correct the reporting, do not start E3, and redesign the representation before the next fuzzy-reconstruction experiment.</p>
+</body>
+</html>

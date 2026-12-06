@@ -1,0 +1,228 @@
+{
+  "cleanup": {
+    "client_timeout": {
+      "client_expired_reported": true,
+      "client_pending": false
+    },
+    "expire_pending_sweep": {
+      "expired_sessions": 1,
+      "server_pending_after_sweep": 0
+    },
+    "server_timeout": {
+      "reason": "session_expired",
+      "server_pending_after_timeout": 0
+    },
+    "success_path": {
+      "client_pending": false,
+      "server_pending": 0
+    }
+  },
+  "clock": "FrozenClock(1800000000)",
+  "confirmation": {
+    "tampered_client_confirmation": {
+      "reason": "confirmation_failed",
+      "rejected": true,
+      "replay_reason": "session_consumed",
+      "server_pending_after_failure": 0
+    },
+    "tampered_kem_ciphertext": {
+      "reason": "confirmation_failed",
+      "rejected": true,
+      "server_pending_after_failure": 0
+    },
+    "tampered_server_confirmation": {
+      "client_pending_after_failure": false,
+      "reason": "confirmation_failed",
+      "rejected": true
+    }
+  },
+  "legitimate_handshake": {
+    "accepted": true,
+    "client_accepted_server_finished": true,
+    "client_finished_verified": true,
+    "client_pending_after_success": false,
+    "derived_key_equality": {
+      "client_confirmation": true,
+      "client_to_server": true,
+      "server_confirmation": true,
+      "server_to_client": true
+    },
+    "derived_key_lengths": {
+      "client_confirmation": 32,
+      "client_to_server": 32,
+      "server_confirmation": 32,
+      "server_to_client": 32
+    },
+    "distinct_derived_keys": true,
+    "encapsulation_calls": 1,
+    "server_pending_after_success": 0,
+    "transcript_hash_hex": "6ee13e729d61691226e98f28beb232233767ca23016fdc5b040691ea21dac8d9",
+    "transcript_hash_match": true,
+    "trust_store_server_ids": [
+      "server-a",
+      "server-b"
+    ]
+  },
+  "notes": [
+    "No private keys, seeds, shared secrets, session keys or confirmation tags are recorded.",
+    "The transcript hash is over public handshake bytes.",
+    "Attack simulations T1-T10 belong to P3 and are not run here."
+  ],
+  "phase": "P2",
+  "rejections": [
+    {
+      "case": "wrong_session_id",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "session_mismatch",
+      "matches_expected": true,
+      "reason": "session_mismatch",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "wrong_client_nonce",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "nonce_mismatch",
+      "matches_expected": true,
+      "reason": "nonce_mismatch",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "wrong_resource",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "resource_mismatch",
+      "matches_expected": true,
+      "reason": "resource_mismatch",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "identity_mismatch",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "identity_mismatch",
+      "matches_expected": true,
+      "reason": "identity_mismatch",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "signature_tampered",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "signature_invalid",
+      "matches_expected": true,
+      "reason": "signature_invalid",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "kem_key_replaced_original_signature",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "signature_invalid",
+      "matches_expected": true,
+      "reason": "signature_invalid",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "key_id_mismatch",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "key_id_mismatch",
+      "matches_expected": true,
+      "reason": "key_id_mismatch",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "expired_package",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "expired",
+      "matches_expected": true,
+      "reason": "expired",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "not_yet_valid_package",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "not_yet_valid",
+      "matches_expected": true,
+      "reason": "not_yet_valid",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "epoch_not_allowed",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "epoch_not_allowed",
+      "matches_expected": true,
+      "reason": "epoch_not_allowed",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "suite_not_allowed",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "suite_not_allowed",
+      "matches_expected": true,
+      "reason": "suite_not_allowed",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "malformed_encoding",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "malformed_encoding",
+      "matches_expected": true,
+      "reason": "malformed_encoding",
+      "rejected": true,
+      "server_pending_after_abort": 0,
+      "server_pending_before_abort": 1
+    },
+    {
+      "case": "unknown_server_identity",
+      "client_pending_after": false,
+      "encapsulation_calls": 0,
+      "encapsulation_delta": 0,
+      "expected_reason": "unknown_server",
+      "matches_expected": true,
+      "reason": "unknown_server",
+      "rejected": true
+    }
+  ]
+}

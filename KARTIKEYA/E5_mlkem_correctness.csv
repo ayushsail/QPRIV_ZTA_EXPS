@@ -1,0 +1,4 @@
+parameter_set,n_trials,successful_trials,failed_trials,shared_secret_agreement,error_messages
+ML-KEM-512,20,20,0,True,
+ML-KEM-768,20,20,0,True,
+ML-KEM-1024,20,20,0,True,
