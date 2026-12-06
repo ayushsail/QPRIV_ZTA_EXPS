@@ -1,0 +1,116 @@
+# QPriv-ZTA — Experiment E1 (Behavioral Accuracy)
+# Frozen configuration for the reported run. Values are recorded verbatim in
+# results/E1_summary.json and logs/E1_environment.json.
+
+project:
+  name: qpriv-zta-experiments
+  experiment_id: E1
+  seed: 20241202
+
+dataset:
+  path: data/raw/DSL-StrongPasswordData.csv
+  source_url: https://www.cs.cmu.edu/~keystroke/DSL-StrongPasswordData.csv
+  source_page: https://www.cs.cmu.edu/~keystroke/
+  expected_md5: "470235f96568f28f9ea0da62234ec857"
+  expected_sha256: "b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33"
+  n_subjects: 51
+  n_sessions: 8
+  reps_per_session: 50
+  n_features: 31
+  metadata_columns:
+    - subject
+    - sessionIndex
+    - rep
+  feature_columns:
+    - H.period
+    - DD.period.t
+    - UD.period.t
+    - H.t
+    - DD.t.i
+    - UD.t.i
+    - H.i
+    - DD.i.e
+    - UD.i.e
+    - H.e
+    - DD.e.five
+    - UD.e.five
+    - H.five
+    - DD.five.Shift.r
+    - UD.five.Shift.r
+    - H.Shift.r
+    - DD.Shift.r.o
+    - UD.Shift.r.o
+    - H.o
+    - DD.o.a
+    - UD.o.a
+    - H.a
+    - DD.a.n
+    - UD.a.n
+    - H.n
+    - DD.n.l
+    - UD.n.l
+    - H.l
+    - DD.l.Return
+    - UD.l.Return
+    - H.Return
+
+split:
+  enrolment_sessions: [1, 2, 3]
+  validation_sessions: [4]
+  test_sessions: [5, 6, 7, 8]
+
+preprocessing:
+  # Standardisation is fitted on enrolment attempts only. Mahalanobis distance
+  # is affine-invariant; standardisation is used by the Euclidean/Manhattan
+  # baselines so that features are on a common scale.
+  standardize: true
+  std_floor: 1.0e-12
+  ddof: 1
+
+models:
+  primary: mahalanobis
+  mahalanobis:
+    covariance: empirical
+    regularization: relative_trace
+    # Sigma_reg = Sigma + ridge_relative * (trace(Sigma) / n_features) * I
+    # The 31 features contain 10 exact linear dependencies (DD = H + UD),
+    # therefore an unregularised covariance is singular. This fixed value is a
+    # numerical-stability choice, not a value tuned on the test split.
+    ridge_relative: 1.0e-3
+    ddof: 1
+  euclidean:
+    enabled: true
+  manhattan:
+    enabled: true
+
+threshold:
+  # Frozen after scoring the validation split (session 4). The threshold is the
+  # interpolated point on the validation ROC where FAR == FRR.
+  method: validation_eer
+  accept_rule: distance_le_threshold
+  tie_rule: accept_if_distance_equal_to_threshold
+
+quantization:
+  threshold_statistic: median
+  bit_rule: "value >= user_feature_threshold -> 1, else 0"
+  equality_rule: "equal_to_threshold_maps_to_1"
+  template_method: bitwise_majority
+  majority_tie_break: "1 (mean bit >= 0.5)"
+  n_bits: 31
+
+evaluation:
+  bootstrap_resamples: 2000
+  confidence_level: 0.95
+  roc_grid_points: 501
+  det_min_rate: 0.001
+  det_max_rate: 0.999
+
+output:
+  split_manifest: configs/split_manifest.csv
+  subject_map: configs/subject_pseudonym_map.csv
+  raw_scores: results/raw/E1_scores.csv
+  user_metrics: results/processed/E1_user_metrics.csv
+  aggregate_metrics: results/processed/E1_aggregate_metrics.csv
+  summary_json: results/E1_summary.json
+  figures_dir: figures
+  logs_dir: logs

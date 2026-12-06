@@ -1,0 +1,55 @@
+2026-12-03 15:45:45 | INFO    | Starting E2 fuzzy reconstruction (run_id=E2_20261203T101545Z_0ebb53)
+2026-12-03 15:45:45 | INFO    | Project root: C:\Users\KARTIK\research paper\qpriv-zta-experiments
+2026-12-03 15:45:45 | INFO    | E2 config: C:\Users\KARTIK\research paper\qpriv-zta-experiments\configs\config_e2.yaml
+2026-12-03 15:45:45 | INFO    | Base E1 config: configs\config.yaml | shared seed: 20241202
+2026-12-03 15:45:45 | WARNING | E2 uses the frozen E1 quantizer. If its template is constant, the code-offset helper data reveals the codeword and reconstruction must not be interpreted as secret recovery.
+2026-12-03 15:45:45 | INFO    | Snapshotted 11 existing E1 output files
+2026-12-03 15:45:45 | INFO    | Dataset hashes verified (MD5=470235f96568f28f9ea0da62234ec857, SHA-256=b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33)
+2026-12-03 15:45:45 | INFO    | Verified existing subject pseudonym map (51 users)
+2026-12-03 15:45:46 | INFO    | Split verified: {'enrolment': 7650, 'validation': 2550, 'test': 10200} | users=51 | sessions={1: 'enrolment', 2: 'enrolment', 3: 'enrolment', 4: 'validation', 5: 'test', 6: 'test', 7: 'test', 8: 'test'}
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_26_t1    n=31 k=26 d= 3 t= 1 | lookup=32 patterns | 0.00 s
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_21_t2    n=31 k=21 d= 5 t= 2 | lookup=497 patterns | 0.00 s
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_16_t3    n=31 k=16 d= 7 t= 3 | lookup=4,992 patterns | 0.00 s
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_11_t5    n=31 k=11 d=11 t= 5 | lookup=206,368 patterns | 0.17 s
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_6_t7     n=31 k= 6 d=15 t= 7 | lookup=3,572,224 patterns | 5.38 s
+2026-12-03 15:45:58 | INFO    | BCH BCH_31_1_t15    n=31 k= 1 d=31 t=15 | lookup=0 patterns | 0.00 s
+2026-12-03 15:45:58 | INFO    | n = 31 is supported natively by galois; no padding or remapping
+2026-12-03 15:45:58 | INFO    | Quantizer median_ge_tie1  template ones min/max=31/31 | constant=True | mean bit agreement=0.5024
+2026-12-03 15:45:58 | INFO    | Quantizer median_gt_tie0  template ones min/max=0/0 | constant=True | mean bit agreement=0.5023
+2026-12-03 15:45:58 | INFO    | Enrolment complete: 51 users x 6 codes x 2 quantizers; all codewords passed H*c=0
+2026-12-03 15:45:58 | INFO    | Validation sweep median_ge_tie1    BCH_31_26_t1    done in 0.30 s
+2026-12-03 15:45:59 | INFO    | Validation sweep median_ge_tie1    BCH_31_21_t2    done in 0.29 s
+2026-12-03 15:45:59 | INFO    | Validation sweep median_ge_tie1    BCH_31_16_t3    done in 0.26 s
+2026-12-03 15:45:59 | INFO    | Validation sweep median_ge_tie1    BCH_31_11_t5    done in 0.33 s
+2026-12-03 15:46:00 | INFO    | Validation sweep median_ge_tie1    BCH_31_6_t7     done in 0.46 s
+2026-12-03 15:46:00 | INFO    | Validation sweep median_ge_tie1    BCH_31_1_t15    done in 0.27 s
+2026-12-03 15:46:00 | INFO    | Validation sweep median_gt_tie0    BCH_31_26_t1    done in 0.27 s
+2026-12-03 15:46:00 | INFO    | Validation sweep median_gt_tie0    BCH_31_21_t2    done in 0.28 s
+2026-12-03 15:46:01 | INFO    | Validation sweep median_gt_tie0    BCH_31_16_t3    done in 0.28 s
+2026-12-03 15:46:01 | INFO    | Validation sweep median_gt_tie0    BCH_31_11_t5    done in 0.33 s
+2026-12-03 15:46:01 | INFO    | Validation sweep median_gt_tie0    BCH_31_6_t7     done in 0.45 s
+2026-12-03 15:46:02 | INFO    | Validation sweep median_gt_tie0    BCH_31_1_t15    done in 0.28 s
+2026-12-03 15:46:02 | INFO    | Frozen configuration (validation only): BCH_31_1_t15 (k=1, t=15), defensible=False
+2026-12-03 15:46:02 | INFO    | Selection rationale: NO defensible configuration: none met validation genuine >= 0.80 with impostor <= 0.01. The most informative fallback (highest validation genuine success, then highest Youden J, then lowest impostor rate, then largest k) is frozen only for a descriptive test run and is not claimed to be defensible.
+2026-12-03 15:46:04 | INFO    | Test evaluated once for frozen BCH_31_1_t15: 650250 attempts
+2026-12-03 15:46:06 | INFO    | Latency sample: n=2040, median=0.0739 ms, P95=0.1044 ms
+2026-12-03 15:46:10 | INFO    | Raw per-attempt results written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E2_reconstruction_scores.csv (650250 rows)
+2026-12-03 15:46:10 | INFO    | Per-user metrics written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E2_user_metrics.csv (663 rows)
+2026-12-03 15:46:10 | INFO    | Parameter comparison written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E2_parameter_comparison.csv
+2026-12-03 15:46:10 | INFO    | Aggregate metrics written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E2_aggregate_metrics.csv (117 rows)
+2026-12-03 15:46:13 | INFO    | Figure hamming_distance         -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E2_hamming_distance.png
+2026-12-03 15:46:13 | INFO    | Figure reconstruction_success   -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E2_reconstruction_success.png
+2026-12-03 15:46:13 | INFO    | Figure impostor_reconstruction  -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E2_impostor_reconstruction.png
+2026-12-03 15:46:13 | INFO    | Figure parameter_comparison     -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E2_parameter_comparison.png
+2026-12-03 15:46:13 | INFO    | Figure latency                  -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E2_latency.png
+2026-12-03 15:46:13 | INFO    | E1 outputs unchanged: True
+2026-12-03 15:46:13 | INFO    | Dataset SHA-256 unchanged: True
+2026-12-03 15:46:13 | INFO    | Raw column secret check: True
+2026-12-03 15:46:13 | INFO    | Raw count check: True
+2026-12-03 15:46:13 | INFO    | Pseudonym check: True
+2026-12-03 15:46:13 | INFO    | Summary written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\E2_summary.json
+2026-12-03 15:46:13 | INFO    | Report written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\E2_report.md
+2026-12-03 15:46:13 | INFO    | ------------------------------------------------------------------------------
+2026-12-03 15:46:13 | INFO    | RESULT | BCH_31_1_t15 | validation genuine=0.2733 impostor=0.4375 | test genuine=0.2225 impostor=0.3957
+2026-12-03 15:46:13 | INFO    | Defensible configuration: False | latency median=0.0739 ms P95=0.1044 ms
+2026-12-03 15:46:13 | INFO    | ------------------------------------------------------------------------------

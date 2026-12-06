@@ -1,0 +1,59 @@
+2026-12-04 20:04:38 | INFO    | ==============================================================================
+2026-12-04 20:04:38 | INFO    | QPriv-ZTA Experiment E4 (helper-data leakage)
+2026-12-04 20:04:38 | INFO    | Run id      : E4_20261204T143438Z_d0341a
+2026-12-04 20:04:38 | INFO    | Config      : C:\Users\KARTIK\research paper\qpriv-zta-experiments\configs\config_e4.yaml
+2026-12-04 20:04:38 | INFO    | Config hash : 64b197b3322cbf7eec1b134158cdde7cae6cdfcab6a88f0483a44e623f2eb18b
+2026-12-04 20:04:38 | INFO    | Log         : C:\Users\KARTIK\research paper\qpriv-zta-experiments\logs\E4_execution.log
+2026-12-04 20:04:38 | INFO    | ==============================================================================
+2026-12-04 20:04:38 | INFO    | Dependency audit: 13ExperimentsGuide.md present=False
+2026-12-04 20:04:38 | INFO    | Dependency audit: commitment implementation present=True; using sha256_reference_e4
+2026-12-04 20:04:38 | INFO    | Snapshot: 61 frozen E1/E2/E3 files; dataset SHA-256=b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33
+2026-12-04 20:04:38 | INFO    | Dataset hashes verified (MD5=470235f96568f28f9ea0da62234ec857, SHA-256=b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33)
+2026-12-04 20:04:38 | INFO    | Verified existing subject pseudonym map (51 users)
+2026-12-04 20:04:38 | INFO    | Split verified: {'enrolment': 7650, 'validation': 2550, 'test': 10200} | users=51 | sessions={1: 'enrolment', 2: 'enrolment', 3: 'enrolment', 4: 'validation', 5: 'test', 6: 'test', 7: 'test', 8: 'test'}
+2026-12-04 20:04:38 | INFO    | Representation: 51 users, 31 bits, 1 unique templates, all-ones=True
+2026-12-04 20:04:38 | WARNING | All enrolled templates are identical.  Template recovery and linkability cannot separate users under this quantizer; E4 reports the ceiling rather than hiding it.
+2026-12-04 20:04:44 | INFO    | BCH: BCH_31_1_t15 [n=31,k=1,d=31,t=15] defensible=False
+2026-12-04 20:04:44 | INFO    | Stage 1/7: independent enrolments and helper records
+2026-12-04 20:04:44 | INFO    | Generated 102 primary records (collisions=22) and 102 distinct-condition records (collisions=0)
+2026-12-04 20:04:44 | INFO    | Stage 2/7: attacker scenarios A-E per user
+2026-12-04 20:04:59 | INFO    |   evaluated 10/51 users
+2026-12-04 20:05:12 | INFO    |   evaluated 20/51 users
+2026-12-04 20:06:57 | INFO    |   evaluated 30/51 users
+2026-12-04 20:07:15 | INFO    |   evaluated 40/51 users
+2026-12-04 20:07:31 | INFO    |   evaluated 50/51 users
+2026-12-04 20:07:32 | INFO    |   evaluated 51/51 users
+2026-12-04 20:07:32 | INFO    | Stage 3/7: scenario aggregation
+2026-12-04 20:07:34 | INFO    | Stage 4/7: linkability across independent enrolments
+2026-12-04 20:07:36 | INFO    | Stage 5/7: entropy comparison with E3
+2026-12-04 20:07:36 | INFO    | Stage 6/7: export tables
+2026-12-04 20:07:36 | INFO    | Wrote raw_attacker_views             rows=6       C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E4_attacker_views.csv
+2026-12-04 20:07:36 | INFO    | Wrote raw_guessing_scores            rows=51000   C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E4_guessing_scores.csv
+2026-12-04 20:07:36 | INFO    | Wrote raw_linkability_scores         rows=5151    C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E4_linkability_scores.csv
+2026-12-04 20:07:36 | INFO    | Wrote raw_helper_record_comparison   rows=102     C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E4_helper_record_comparison.csv
+2026-12-04 20:07:36 | INFO    | Wrote scenario_comparison            rows=182     C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E4_scenario_comparison.csv
+2026-12-04 20:07:36 | INFO    | Wrote user_leakage_metrics           rows=51      C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E4_user_leakage_metrics.csv
+2026-12-04 20:07:36 | INFO    | Wrote linkability_metrics            rows=55      C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E4_linkability_metrics.csv
+2026-12-04 20:07:36 | INFO    | Wrote entropy_comparison             rows=5       C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E4_entropy_comparison.csv
+2026-12-04 20:07:36 | INFO    | Stage 7/7: figures
+2026-12-04 20:07:37 | INFO    | Wrote figure attacker_view_comparison       C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_attacker_view_comparison.png
+2026-12-04 20:07:37 | INFO    | Wrote figure guessing_success_comparison    C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_guessing_success_comparison.png
+2026-12-04 20:07:37 | INFO    | Wrote figure linkability_roc                C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_linkability_roc.png
+2026-12-04 20:07:37 | INFO    | Wrote figure linkability_confusion_matrix   C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_linkability_confusion_matrix.png
+2026-12-04 20:07:37 | INFO    | Wrote figure entropy_comparison             C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_entropy_comparison.png
+2026-12-04 20:07:37 | INFO    | Wrote figure multiple_record_leakage        C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E4_multiple_record_leakage.png
+2026-12-04 20:07:38 | INFO    | Frozen E1/E2/E3 outputs unchanged=True; dataset unchanged=True
+2026-12-04 20:07:38 | INFO    | Executing the test suite
+2026-12-04 20:08:14 | INFO    | Tests: passed=177 failed=0 errors=0 skipped=0 (36.3 s) log=logs/E4_tests.log
+2026-12-04 20:08:14 | INFO    | Wrote summary C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\E4_summary.json
+2026-12-04 20:08:14 | INFO    | Wrote report C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\E4_report.md
+2026-12-04 20:08:14 | INFO    | ------------------------------------------------------------------------------
+2026-12-04 20:08:14 | INFO    | HEADLINE
+2026-12-04 20:08:14 | INFO    | Attempt success@1000 A              0.0114
+2026-12-04 20:08:14 | INFO    | Attempt success@1000 B              0.0068
+2026-12-04 20:08:14 | INFO    | Attempt success@1000 C              0.0008
+2026-12-04 20:08:14 | INFO    | Attempt success@1000 D              0.0008
+2026-12-04 20:08:14 | INFO    | Attempt success@1000 D_compromised  0.0008
+2026-12-04 20:08:14 | INFO    | Linkability AUC=0.5000 balanced accuracy=0.5000
+2026-12-04 20:08:14 | INFO    | Total wall time: 216.41 s
+2026-12-04 20:08:14 | INFO    | ==============================================================================
