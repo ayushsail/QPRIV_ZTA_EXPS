@@ -31,6 +31,9 @@ artifacts/e7/tmp/
 # E9 temporary witness/proof workspace
 artifacts/e9/tmp/
 
+# E10 temporary workspace
+artifacts/e10/tmp/
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db

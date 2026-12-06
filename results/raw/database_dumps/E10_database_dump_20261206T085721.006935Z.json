@@ -1,0 +1,132 @@
+{
+  "database_format": "qpriv-zta-e10-server-record-v1",
+  "record_count": 3,
+  "records": [
+    {
+      "account_pseudonym": "synthetic-account-01",
+      "commitment": "1421618290191289876435450096484236032517788241015824278075290209613917233961",
+      "helper_hash": "7239959059635951359265283589877639957818382489578785092919045842882194355030",
+      "public_keys": {
+        "kem_metadata": "<public KEM metadata - not a secret>",
+        "ml_dsa_public_key_sha256": "<public verification key - not a secret>"
+      },
+      "public_parameters": {
+        "bch_code": "BCH(63,18,21)",
+        "commitment_construction": "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)",
+        "d": 21,
+        "domain_commit": "30423133770790494928554469552614565238670273290792564",
+        "domain_helper": "7788322245322366701709944205475326088301134746442888289",
+        "field": "GF(2^6)",
+        "helper_hash_construction": "Hp = Poseidon(DOMAIN_HELPER, pack(P))",
+        "k": 18,
+        "m": 6,
+        "n": 63,
+        "primitive_polynomial": "x^6 + x + 1 (0x43)",
+        "protocol_tag": "5859282433126253879",
+        "secret_bits": 128,
+        "t": 8
+      },
+      "quantizer_metadata": {
+        "feature_bounds_ms": {
+          "dwell_max_ms": null,
+          "dwell_min_ms": null,
+          "flight_max_ms": null,
+          "flight_min_ms": null
+        },
+        "feature_count": 63,
+        "population_mean_sha256": "df50b544c7713d15c8c66de320056b791c3fde1fd61c65fa9ba16ab89cb8a4e1",
+        "quantizer": "population_mean_threshold"
+      },
+      "zkp_artifacts": {
+        "protocol_tag": "5859282433126253879",
+        "public_circuit": "<public circuit - not a secret>",
+        "public_signal_count": 9,
+        "verification_key_sha256": "<public verification key - not a secret>"
+      }
+    },
+    {
+      "account_pseudonym": "synthetic-account-02",
+      "commitment": "3040476904010354433413225047973086147307662856399315934129166919523991002870",
+      "helper_hash": "6829120201421425599488863544622845890353142329544219151939945101496728516497",
+      "public_keys": {
+        "kem_metadata": "<public KEM metadata - not a secret>",
+        "ml_dsa_public_key_sha256": "<public verification key - not a secret>"
+      },
+      "public_parameters": {
+        "bch_code": "BCH(63,18,21)",
+        "commitment_construction": "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)",
+        "d": 21,
+        "domain_commit": "30423133770790494928554469552614565238670273290792564",
+        "domain_helper": "7788322245322366701709944205475326088301134746442888289",
+        "field": "GF(2^6)",
+        "helper_hash_construction": "Hp = Poseidon(DOMAIN_HELPER, pack(P))",
+        "k": 18,
+        "m": 6,
+        "n": 63,
+        "primitive_polynomial": "x^6 + x + 1 (0x43)",
+        "protocol_tag": "5859282433126253879",
+        "secret_bits": 128,
+        "t": 8
+      },
+      "quantizer_metadata": {
+        "feature_bounds_ms": {
+          "dwell_max_ms": null,
+          "dwell_min_ms": null,
+          "flight_max_ms": null,
+          "flight_min_ms": null
+        },
+        "feature_count": 63,
+        "population_mean_sha256": "df50b544c7713d15c8c66de320056b791c3fde1fd61c65fa9ba16ab89cb8a4e1",
+        "quantizer": "population_mean_threshold"
+      },
+      "zkp_artifacts": {
+        "protocol_tag": "5859282433126253879",
+        "public_circuit": "<public circuit - not a secret>",
+        "public_signal_count": 9,
+        "verification_key_sha256": "<public verification key - not a secret>"
+      }
+    },
+    {
+      "account_pseudonym": "synthetic-account-03",
+      "commitment": "19560337885957279852374356799994621416348085195844647674019428796855513666106",
+      "helper_hash": "16461431240571218144889961336919540704597698088165524838690675541729832160394",
+      "public_keys": {
+        "kem_metadata": "<public KEM metadata - not a secret>",
+        "ml_dsa_public_key_sha256": "<public verification key - not a secret>"
+      },
+      "public_parameters": {
+        "bch_code": "BCH(63,18,21)",
+        "commitment_construction": "C = Poseidon(DOMAIN_COMMIT, pack(c), s_hi, s_lo)",
+        "d": 21,
+        "domain_commit": "30423133770790494928554469552614565238670273290792564",
+        "domain_helper": "7788322245322366701709944205475326088301134746442888289",
+        "field": "GF(2^6)",
+        "helper_hash_construction": "Hp = Poseidon(DOMAIN_HELPER, pack(P))",
+        "k": 18,
+        "m": 6,
+        "n": 63,
+        "primitive_polynomial": "x^6 + x + 1 (0x43)",
+        "protocol_tag": "5859282433126253879",
+        "secret_bits": 128,
+        "t": 8
+      },
+      "quantizer_metadata": {
+        "feature_bounds_ms": {
+          "dwell_max_ms": null,
+          "dwell_min_ms": null,
+          "flight_max_ms": null,
+          "flight_min_ms": null
+        },
+        "feature_count": 63,
+        "population_mean_sha256": "df50b544c7713d15c8c66de320056b791c3fde1fd61c65fa9ba16ab89cb8a4e1",
+        "quantizer": "population_mean_threshold"
+      },
+      "zkp_artifacts": {
+        "protocol_tag": "5859282433126253879",
+        "public_circuit": "<public circuit - not a secret>",
+        "public_signal_count": 9,
+        "verification_key_sha256": "<public verification key - not a secret>"
+      }
+    }
+  ]
+}

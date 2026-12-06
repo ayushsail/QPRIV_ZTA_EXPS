@@ -2,7 +2,7 @@
 
 Experiment harness for **QPriv-ZTA — Privacy-Preserving Behavioral Biometric Continuous Authentication for Zero Trust Architectures**.
 
-This repository implements **Experiment E6: ML-DSA benchmark**, **Experiment E7: Groth16 verify-not-decode ZKP benchmark**, **Experiment E8: replay attack evaluation**, and **Experiment E9: input-injection evaluation**. E10 is not implemented.
+This repository implements **Experiment E6: ML-DSA benchmark**, **Experiment E7: Groth16 verify-not-decode ZKP benchmark**, **Experiment E8: replay attack evaluation**, **Experiment E9: input-injection evaluation**, and **Experiment E10: database compromise evaluation**.
 
 ## E6 scope
 
@@ -200,6 +200,54 @@ capture device. See `docs/capture_boundary.md` and `E9_REPORT.md`.
 - `figures/E9_attack_classes.png` — E9 stage-wise pass rates and terminal stages by injection class.
 - `docs/capture_boundary.md` — E9 event boundary, data separation and assurance scope.
 - `E9_REPORT.md` — E9 input-injection report with limitations and liveness findings.
+
+## E10 scope
+
+E10 evaluates database compromise of the QPriv-ZTA authentication server using
+synthetic test accounts and test secrets only. The server-side storage model,
+frozen by E7/E9, stores public values only: commitment `C`, helper hash `Hp`,
+quantizer metadata, public parameters and the account pseudonym. The device
+secret `s`, helper data `P`, codeword `c` and raw behavioural samples are never
+stored on the server.
+
+Three attacker scenarios are measured:
+
+1. **Database only** — server record, no device secret. `C = Poseidon(c || s)`
+   has no verification oracle without `s`, so no guess can be confirmed.
+2. **Database + device secret** — server record plus the device-held test
+   secret `s`. An offline brute-force over the 2^18 BCH(63,18,21) codewords
+   recovers the enrolled codeword (breaking the commitment), but impersonation
+   still requires the client-side helper data `P`, protected one-way by
+   `helper_hash = Poseidon(P)`.
+3. **Database + public protocol artifacts** — database plus ML-DSA public key,
+   KEM metadata, ZKP verification key and public circuit. Public verification
+   data is not secret and adds no recovery or forgery capability.
+
+Central finding: losing the database alone (even with public artifacts) does
+not compromise accounts. Losing the device secret breaks the commitment but
+still does not enable impersonation without the helper data. Losing both (a
+client-device compromise) is required for full impersonation. Attack success is
+never fabricated; where a required secret is unavailable, the limitation is
+recorded explicitly.
+
+```powershell
+# Full database-compromise evaluation (runs one 2^18 offline brute-force;
+# requires E7 Poseidon bridge)
+.venv\Scripts\python.exe scripts\run_e10.py --config configs\e10_config.yaml
+
+# Regenerate the summary, scenario-comparison figure and report
+.venv\Scripts\python.exe scripts\summarize_e10.py --config configs\e10_config.yaml
+
+# Automated E10 tests
+.venv\Scripts\python.exe -m pytest tests\E10_database_compromise.py -q
+```
+
+- `results/raw/E10_database_compromise.csv` — E10 per-account per-scenario compromise measurements; limitations recorded explicitly.
+- `results/raw/database_dumps/E10_database_dump_<run>.json` — serialized server-side database dump (public fields only); no device secrets or private material.
+- `results/raw/manifests/E10_run_<run_id>.json` — E10 environment, config, database dump hash, code hashes and manifest.
+- `results/processed/E10_database_compromise_summary.csv` — E10 per-scenario compromise summary.
+- `figures/E10_scenario_comparison.png` — E10 attack success by scenario.
+- `E10_REPORT.md` — E10 database compromise report with limitations and conclusions.
 
 ## Integrity rules
 

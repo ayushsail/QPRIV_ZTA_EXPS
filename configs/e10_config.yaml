@@ -1,0 +1,61 @@
+experiment:
+  id: E10
+  name: Database compromise evaluation
+  master_seed: 20261206
+  target_accounts: 3
+  codeword_space_size: 262144   # 2^18 BCH(63,18,21) codewords
+  bch_code: "BCH(63,18,21)"
+  t: 8
+  feature_count: 63
+  secret_bits: 128
+
+database:
+  # Server-side stored fields (visible to a database compromise attacker).
+  store_commitment: true
+  store_helper_hash: true
+  store_quantizer_metadata: true
+  store_public_parameters: true
+  # Never stored on the server / never exposed.
+  exclude_device_secret: true
+  exclude_helper_data: true
+  exclude_codeword: true
+  exclude_raw_behavioural_samples: true
+
+scenarios:
+  database_only:
+    name: "Database only"
+    has_device_secret: false
+    has_public_artifacts: false
+    description: >
+      Server record only: commitment C, helper hash Hp, quantizer metadata,
+      public parameters and account pseudonym. No device secret, no helper
+      data, no codeword, no raw behavioural samples.
+  database_plus_device_secret:
+    name: "Database + device secret"
+    has_device_secret: true
+    has_public_artifacts: false
+    description: >
+      Complete server record plus the device-held test secret s (two 128-bit
+      limbs). Enables offline verification of codeword guesses against C.
+  database_plus_public_artifacts:
+    name: "Database + public protocol artifacts"
+    has_device_secret: false
+    has_public_artifacts: true
+    description: >
+      Server record plus ML-DSA public key, KEM metadata, ZKP verification
+      key and public circuit. Public verification data is not secret and does
+      not reveal the device secret.
+
+proof:
+  wasm: artifacts/e7/build/qpriv_auth_js/qpriv_auth.wasm
+  zkey: artifacts/e7/setup/qpriv_auth_final.zkey
+  vk: artifacts/e7/setup/verification_key.json
+  service: scripts/e9_prover.js
+  timeout_seconds: 300
+
+paths:
+  results_raw: results/raw
+  results_processed: results/processed
+  figures: figures
+  database_dumps: results/raw/database_dumps
+  artifacts: artifacts/e10/tmp

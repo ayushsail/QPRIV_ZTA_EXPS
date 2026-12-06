@@ -1,0 +1,92 @@
+{
+  "bch_code": "BCH(63,18,21)",
+  "code_hashes": {
+    "C:\\Users\\SOHAM\\qpriv-zta-experiments\\configs\\e10_config.yaml": "f731255e4fffc7ba9d04a398b959802336dfd43c77869367ddd7588cda077a9c",
+    "C:\\Users\\SOHAM\\qpriv-zta-experiments\\src\\qpriv_zta\\crypto\\bch.py": "b7e3722e581a472a5c28c1434c7fcb0fa10aa071397374243dfd494f04075c43",
+    "C:\\Users\\SOHAM\\qpriv-zta-experiments\\src\\qpriv_zta\\crypto\\commitment.py": "f2503210558663b1efe066ecf6d3d583a01183a9bb37de57096f4a4c5724aa68",
+    "C:\\Users\\SOHAM\\qpriv-zta-experiments\\src\\qpriv_zta\\experiments\\e10.py": "9adda043f086152ad7a12adfbd9daa50abf7930a04bcd837bf93d643f8b8383e",
+    "C:\\Users\\SOHAM\\qpriv-zta-experiments\\src\\qpriv_zta\\experiments\\e10_schema.py": "45148ccb8dc680207342cbcf256e858ed13ab13a708246419f37ef15a41cf26c"
+  },
+  "codeword_space_size": 262144,
+  "config": "configs\\e10_config.yaml",
+  "config_sha256": "f731255e4fffc7ba9d04a398b959802336dfd43c77869367ddd7588cda077a9c",
+  "database_dump": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\results\\raw\\database_dumps\\E10_database_dump_20261206T085721.006935Z.json",
+  "database_dump_sha256": "8969ce13fb9dae964c135ac990f194ae7c09efd59d9f83bff055b5a681c5504a",
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_frequency_mhz_current": 1792.0,
+    "cpu_frequency_mhz_max": 1992.0,
+    "cpu_logical_cores": 8,
+    "cpu_physical_cores": 4,
+    "disk_free_gb": 19.37,
+    "disk_total_gb": 202.87,
+    "environment_variables": {
+      "OQS_INSTALL_PATH": null,
+      "PATH_contains_liboqs": false,
+      "PYTHONPATH": "src"
+    },
+    "git_commit": "28e92dd3927749cabb01de51fcc11eaf2c259d1b",
+    "git_dirty": true,
+    "git_status_porcelain": [
+      " M .gitignore",
+      " M README.md",
+      " M pyproject.toml",
+      "?? configs/e10_config.yaml",
+      "?? results/raw/E10_database_compromise.csv",
+      "?? results/raw/database_dumps/",
+      "?? scripts/run_e10.py",
+      "?? scripts/summarize_e10.py",
+      "?? src/qpriv_zta/experiments/e10.py",
+      "?? src/qpriv_zta/experiments/e10_analysis.py",
+      "?? src/qpriv_zta/experiments/e10_schema.py",
+      "?? tests/E10_database_compromise.py"
+    ],
+    "hostname": "DESKTOP-SN4BNKP",
+    "kernel_version": "10.0.19045",
+    "liboqs_build": {
+      "build_type": "Release",
+      "commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+      "compiler": {
+        "path": "C:/Program Files (x86)/Microsoft Visual Studio/2019/BuildTools/VC/Tools/MSVC/14.29.30133/bin/Hostx64/x64/cl.exe",
+        "version": "19.29.30159.0"
+      },
+      "describe": "0.16.0",
+      "minimal_build": "KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87",
+      "openssl": "OFF",
+      "shared_library": "ON",
+      "source_directory": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\vendor\\liboqs"
+    },
+    "operator": "SOHAM",
+    "os": "Windows 10 Pro 22H2 build 19045",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "python_packages": {
+      "PyYAML": "6.0.4",
+      "liboqs-python": "0.16.0.2",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0"
+    },
+    "python_version": "3.13.7",
+    "ram_total_gb": 7.9,
+    "repository": "C:\\Users\\SOHAM\\qpriv-zta-experiments",
+    "timestamp_utc": "2026-12-06T09:04:52.440473Z",
+    "tools": {
+      "cmake": "cmake version 4.5.1",
+      "git": "git version 2.50.1.windows.1",
+      "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+      "python_executable": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "experiment_id": "E10",
+  "record_count": 3,
+  "results_csv": "C:\\Users\\SOHAM\\qpriv-zta-experiments\\results\\raw\\E10_database_compromise.csv",
+  "results_rows": 9,
+  "run_id": "E10-20261206T085721.006935Z",
+  "t": 8,
+  "timestamp_utc": "2026-12-06T09:05:01.075956Z"
+}
