@@ -1,0 +1,36 @@
+2026-12-03 00:14:28 | INFO    | Starting E1 (run_id=E1_20261202T184428Z_e96c2c)
+2026-12-03 00:14:28 | INFO    | Project root: C:\Users\KARTIK\research paper\qpriv-zta-experiments
+2026-12-03 00:14:28 | INFO    | Config: C:\Users\KARTIK\research paper\qpriv-zta-experiments\configs\config.yaml
+2026-12-03 00:14:28 | INFO    | Dataset hashes verified (MD5=470235f96568f28f9ea0da62234ec857, SHA-256=b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33)
+2026-12-03 00:14:28 | INFO    | Dataset validated: 20400 rows, 51 subjects, 8 sessions, 31 features, missing=0, duplicate_keys=0
+2026-12-03 00:14:28 | WARNING | Negative UD timings are present and have been retained (22118 values).
+2026-12-03 00:14:28 | INFO    | Subject pseudonym map written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\configs\subject_pseudonym_map.csv
+2026-12-03 00:14:28 | INFO    | Split manifest written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\configs\split_manifest.csv | rows per split: {'enrolment': 7650, 'validation': 2550, 'test': 10200}
+2026-12-03 00:14:28 | INFO    | Frozen session mapping: {1: 'enrolment', 2: 'enrolment', 3: 'enrolment', 4: 'validation', 5: 'test', 6: 'test', 7: 'test', 8: 'test'}
+2026-12-03 00:14:28 | INFO    | Users to evaluate: 51
+2026-12-03 00:14:28 | INFO    | Scored user   1/51 (U001): primary EER=0.3000, AUC=0.7783, threshold=6.1028
+2026-12-03 00:14:28 | INFO    | Scored user  10/51 (U010): primary EER=0.1399, AUC=0.9298, threshold=5.9806
+2026-12-03 00:14:29 | INFO    | Scored user  20/51 (U020): primary EER=0.1300, AUC=0.9505, threshold=7.5606
+2026-12-03 00:14:29 | INFO    | Scored user  30/51 (U030): primary EER=0.2242, AUC=0.8746, threshold=7.4426
+2026-12-03 00:14:30 | INFO    | Scored user  40/51 (U040): primary EER=0.2100, AUC=0.8722, threshold=5.2004
+2026-12-03 00:14:30 | INFO    | Scored user  50/51 (U050): primary EER=0.1689, AUC=0.9093, threshold=6.3972
+2026-12-03 00:14:30 | INFO    | Scored user  51/51 (U051): primary EER=0.2100, AUC=0.8751, threshold=5.9817
+2026-12-03 00:14:36 | INFO    | Raw test scores written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\raw\E1_scores.csv (520200 rows)
+2026-12-03 00:14:36 | INFO    | Per-user metrics written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E1_user_metrics.csv (204 rows)
+2026-12-03 00:14:36 | INFO    | Aggregate metrics written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\processed\E1_aggregate_metrics.csv
+2026-12-03 00:14:39 | INFO    | Figure roc                -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_roc_curve.png
+2026-12-03 00:14:39 | INFO    | Figure det                -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_det_curve.png
+2026-12-03 00:14:39 | INFO    | Figure score_distribution -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_score_distribution.png
+2026-12-03 00:14:39 | INFO    | Figure far_frr            -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_far_frr_comparison.png
+2026-12-03 00:14:39 | INFO    | Figure per_user_eer       -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_per_user_eer.png
+2026-12-03 00:14:39 | INFO    | Figure hamming            -> C:\Users\KARTIK\research paper\qpriv-zta-experiments\figures\E1_hamming_distribution.png
+2026-12-03 00:14:39 | INFO    | Summary written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\results\E1_summary.json
+2026-12-03 00:14:39 | INFO    | Environment report written to C:\Users\KARTIK\research paper\qpriv-zta-experiments\logs\E1_environment.json
+2026-12-03 00:14:39 | INFO    | Total wall time: 10.99 s
+2026-12-03 00:14:39 | INFO    | ------------------------------------------------------------------------------
+2026-12-03 00:14:39 | INFO    | model                       FAR      FRR      EER      AUC      acc
+2026-12-03 00:14:39 | INFO    | Mahalanobis              0.1387   0.2029   0.1677   0.8919   0.8601
+2026-12-03 00:14:39 | INFO    | Euclidean                0.1334   0.2055   0.1640   0.8898   0.8652
+2026-12-03 00:14:39 | INFO    | Manhattan                0.1055   0.2311   0.1527   0.8999   0.8921
+2026-12-03 00:14:39 | INFO    | 31-bit Hamming           0.4906   0.6522   0.5710   0.4026   0.5062
+2026-12-03 00:14:39 | INFO    | ------------------------------------------------------------------------------

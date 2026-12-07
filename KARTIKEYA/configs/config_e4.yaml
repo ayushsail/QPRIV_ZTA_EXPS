@@ -1,0 +1,90 @@
+# QPriv-ZTA — Experiment E4 (Helper-Data Leakage)
+#
+# Merged over configs/config.yaml so that the dataset, frozen split and the
+# exact E1 quantizer definition cannot drift.  E4 reuses the E2 BCH
+# configuration and the E3 entropy/guessing methodology.  No threshold,
+# template, code or parameter is selected or tuned on validation/test data.
+#
+# Dependency note: the repository did not contain `13ExperimentsGuide.md`
+# and did not contain a commitment implementation.  E4 follows the written E4
+# specification supplied with the task and uses a clearly labelled reference
+# SHA-256 commitment (see src/security/commitment.py).  These gaps are
+# reported; nothing is silently substituted.
+
+project:
+  experiment_id: E4
+  base_config: configs/config.yaml
+
+quantizer:
+  primary: median_ge_tie1
+  bit_rule: ge
+  majority_tie: 1
+
+bch:
+  # Frozen E2 selection.  E2 marked this configuration "not defensible"
+  # (genuine 0.2225, impostor 0.3957, Youden J -0.1733).  E4 reuses it
+  # unchanged and reports the consequence; it is not re-selected here.
+  name: BCH_31_1_t15
+  n: 31
+  k: 1
+  selected_by: E2
+  defensible: false
+
+helper:
+  # Two independent enrolments per user, each with a fresh random message and
+  # a fresh 32-byte device secret.  `independent` is the primary condition.
+  # `distinct` is a separate sensitivity that resamples until the two records
+  # of one user have different codewords (the k=1 code collides 50% of the
+  # time under independent draws).
+  n_records: 2
+  primary_condition: independent
+  sensitivity_condition: distinct
+  secret_bytes: 32
+  max_coset_bits: 16
+  commitment_construction: sha256_reference_e4
+
+attacker:
+  # E4 candidate budgets.  The E3-comparable subset is 10/100/1000/10000.
+  budgets: [1, 2, 10, 100, 1000, 10000]
+  max_budget: 10000
+  smoothing: 1.0
+  scenarios: [A, B, C, D, D_compromised, E]
+  # Explicit separation: the target user's test attempts are used only for
+  # scoring, never for fitting.
+  target_test_attempts_used_in_fit: 0
+
+linkability:
+  n_negative_pairs: all_different_user
+  balanced_evaluation: true
+  bootstrap_resamples: 1000
+  confidence_level: 0.95
+  seed: 20241202
+
+entropy:
+  confidence_level: 0.95
+  bootstrap_resamples: 2000
+  bootstrap_seed: 20241202
+  min_entropy_base: 2
+  e3_summary: results/E3_summary.json
+
+evaluation:
+  bootstrap_resamples: 2000
+  confidence_level: 0.95
+  run_test_suite: true
+  test_paths: [tests]
+  test_log: logs/E4_tests.log
+
+output:
+  raw_attacker_views: results/raw/E4_attacker_views.csv
+  raw_guessing_scores: results/raw/E4_guessing_scores.csv
+  raw_linkability_scores: results/raw/E4_linkability_scores.csv
+  raw_helper_record_comparison: results/raw/E4_helper_record_comparison.csv
+  scenario_comparison: results/processed/E4_scenario_comparison.csv
+  user_leakage_metrics: results/processed/E4_user_leakage_metrics.csv
+  linkability_metrics: results/processed/E4_linkability_metrics.csv
+  entropy_comparison: results/processed/E4_entropy_comparison.csv
+  summary_json: results/E4_summary.json
+  report: results/E4_report.md
+  figures_dir: figures
+  logs_dir: logs
+  log_file: logs/E4_execution.log

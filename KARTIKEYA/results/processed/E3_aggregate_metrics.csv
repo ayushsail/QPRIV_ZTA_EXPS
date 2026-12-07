@@ -1,0 +1,154 @@
+metric,population,value,ci_low,ci_high,n_users,bootstrap_resamples,confidence,note
+n_users,dataset,51,,,1,0,,
+n_attempts_total,dataset,20400,,,1,0,,
+n_features,dataset,31,,,1,0,,
+mean_marginal_min_entropy_bits_test,per_user_mean,0.4675261089,0.4440189521,0.4915350747,51,2000,0.95,"Mean over the 31 bits of the binary marginal min-entropy, then over users."
+sum_marginal_min_entropy_bits_test_descriptive,per_user_mean,14.49330938,13.76458752,15.23758732,51,2000,0.95,Descriptive per-bit total only; NOT joint min-entropy.
+sum_marginal_shannon_bits_test_upper_bound,per_user_mean,23.65400249,22.97615117,24.28863975,51,2000,0.95,Valid upper bound on joint Shannon entropy (and joint min-entropy).
+joint_plugin_shannon_bits_test_user_mean,per_user_mean,7.609106903,7.595140016,7.621033962,51,2000,0.95,Per-user estimate; finite-sample plug-in values are limited by the 200 test attempts per user.
+joint_miller_madow_bits_test_user_mean,per_user_mean,7.64385619,7.64385619,7.64385619,51,2000,0.95,Per-user estimate; finite-sample plug-in values are limited by the 200 test attempts per user.
+joint_chao_shen_bits_test_user_mean,per_user_mean,7.64385619,7.64385619,7.64385619,51,2000,0.95,Per-user estimate; finite-sample plug-in values are limited by the 200 test attempts per user.
+joint_plugin_min_entropy_bits_test_user_mean,per_user_mean,6.632354413,6.44174422,6.820332509,51,2000,0.95,Per-user estimate; finite-sample plug-in values are limited by the 200 test attempts per user.
+pooled_distinct_words_test,pooled_attempts,9822,,,1,0,,
+pooled_plugin_shannon_bits_test,pooled_attempts,13.23055906,,,1,0,,Plug-in value; cannot exceed log2(n) and is not a source entropy bound.
+template_distinct_words,templates,1,,,1,0,,
+template_plugin_shannon_bits,templates,0,,,1,0,,All 51 enrolled templates are identical under the frozen quantizer.
+template_plugin_min_entropy_bits,templates,0,,,1,0,,
+within_user_bit_mean_abs_correlation,bits,0.07556550918,,,1,0,,
+within_user_bit_max_abs_correlation,bits,0.9908349252,,,1,0,,
+pooled_bit_mean_abs_correlation,bits,0.08893596911,,,1,0,,
+mean_pairwise_mutual_information_bits,bits,0.02156857832,,,1,0,,
+max_pairwise_mutual_information_bits,bits,0.4869790734,,,1,0,,
+sum_pairwise_mutual_information_bits,bits,10.02938892,,,1,0,,
+feature_mean_abs_correlation,features,0.1255290611,,,1,0,,
+feature_max_abs_correlation,features,0.9638234091,,,1,0,,
+feature_linear_identity_count,features,10,,,1,0,,
+raw_feature_matrix_rank,features,21,,,1,0,,
+user_centred_feature_matrix_rank,features,21,,,1,0,,
+temporal_consecutive_exact_match_rate_test,per_user_mean,0.001083850626,0.0003941275002,0.001872105626,51,2000,0.95,Chronological test attempts.
+temporal_previous_attempt_bit_accuracy_test,per_user_mean,0.7144037709,0.7029951306,0.7261108674,51,2000,0.95,Chronological test attempts.
+temporal_consecutive_hamming_mean_test,per_user_mean,8.853483102,8.49056311,9.207150951,51,2000,0.95,Chronological test attempts.
+conditional_auxiliary_users_chow_liu_joint_word_cross_entropy_bits,per_user_mean,24.55605207,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_auxiliary_users_chow_liu_mean_per_bit_cross_entropy_bits,per_user_mean,0.7921307118,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_exposed_template_marginal_joint_word_cross_entropy_bits,per_user_mean,31.0040395,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_exposed_template_marginal_mean_per_bit_cross_entropy_bits,per_user_mean,1.000130307,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_own_enrolment_chow_liu_joint_word_cross_entropy_bits,per_user_mean,24.31405573,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_own_enrolment_chow_liu_mean_per_bit_cross_entropy_bits,per_user_mean,0.7843243784,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_own_enrolment_marginal_joint_word_cross_entropy_bits,per_user_mean,30.99568273,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_own_enrolment_marginal_mean_per_bit_cross_entropy_bits,per_user_mean,0.9998607331,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_enrolment_model_joint_word_cross_entropy_bits,per_user_mean,27.66004074,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_enrolment_model_mean_per_bit_cross_entropy_bits,per_user_mean,0.8922593787,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_joint_word_cross_entropy_bits,per_user_mean,0.03339569938,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_mean_per_bit_cross_entropy_bits,per_user_mean,0.001077280625,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_conditional_shannon_bits,per_user_mean,0.03339569938,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_conditional_min_entropy_worst_case_bits,per_user_mean,0,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_max_conditional_probability,per_user_mean,1,,,1,0,,Percentile bootstrap resamples users (not attempts).
+conditional_previous_attempt_insample_coverage,per_user_mean,1,,,1,0,,Percentile bootstrap resamples users (not attempts).
+test_session_mean_template_agreement_spread,sessions,0.01433270082,,,1,0,,Range across sessions 5-8 of the user-averaged value.
+test_session_mean_hamming_to_template_spread,sessions,0.4443137255,,,1,0,,Range across sessions 5-8 of the user-averaged value.
+guess_S0_aux_only_template_success_rate_at_10,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S0_aux_only_template_pooled_success_rate_at_10,pooled_attempts,1,,,1,0,,
+guess_S0_aux_only_template_min_entropy_upper_bound_at_10,upper_bound,3.321928095,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_template_success_rate_at_100,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S0_aux_only_template_pooled_success_rate_at_100,pooled_attempts,1,,,1,0,,
+guess_S0_aux_only_template_min_entropy_upper_bound_at_100,upper_bound,6.64385619,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_template_success_rate_at_1000,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S0_aux_only_template_pooled_success_rate_at_1000,pooled_attempts,1,,,1,0,,
+guess_S0_aux_only_template_min_entropy_upper_bound_at_1000,upper_bound,9.965784285,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_template_success_rate_at_10000,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S0_aux_only_template_pooled_success_rate_at_10000,pooled_attempts,1,,,1,0,,
+guess_S0_aux_only_template_min_entropy_upper_bound_at_10000,upper_bound,13.28771238,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_attempt_success_rate_at_10,per_user_mean,0.0002941176471,,,1,0,,"Pooled success=3/10200; user-bootstrap 95% CI [0.0000, 0.0007]."
+guess_S0_aux_only_attempt_pooled_success_rate_at_10,pooled_attempts,0.0002941176471,,,1,0,,
+guess_S0_aux_only_attempt_min_entropy_upper_bound_at_10,upper_bound,15.05324713,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_attempt_success_rate_at_100,per_user_mean,0.002647058824,,,1,0,,"Pooled success=27/10200; user-bootstrap 95% CI [0.0011, 0.0053]."
+guess_S0_aux_only_attempt_pooled_success_rate_at_100,pooled_attempts,0.002647058824,,,1,0,,
+guess_S0_aux_only_attempt_min_entropy_upper_bound_at_100,upper_bound,15.20525022,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_attempt_success_rate_at_1000,per_user_mean,0.01137254902,,,1,0,,"Pooled success=116/10200; user-bootstrap 95% CI [0.0068, 0.0175]."
+guess_S0_aux_only_attempt_pooled_success_rate_at_1000,pooled_attempts,0.01137254902,,,1,0,,
+guess_S0_aux_only_attempt_min_entropy_upper_bound_at_1000,upper_bound,16.42408482,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S0_aux_only_attempt_success_rate_at_10000,per_user_mean,0.04284313725,,,1,0,,"Pooled success=437/10200; user-bootstrap 95% CI [0.0310, 0.0568]."
+guess_S0_aux_only_attempt_pooled_success_rate_at_10000,pooled_attempts,0.04284313725,,,1,0,,
+guess_S0_aux_only_attempt_min_entropy_upper_bound_at_10000,upper_bound,17.83250444,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_template_success_rate_at_10,per_user_mean,0,,,1,0,,"Pooled success=0/51; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_S1_public_quantizer_template_pooled_success_rate_at_10,pooled_attempts,0,,,1,0,,
+guess_S1_public_quantizer_template_success_rate_at_100,per_user_mean,0.03921568627,,,1,0,,"Pooled success=2/51; user-bootstrap 95% CI [0.0000, 0.0980]."
+guess_S1_public_quantizer_template_pooled_success_rate_at_100,pooled_attempts,0.03921568627,,,1,0,,
+guess_S1_public_quantizer_template_min_entropy_upper_bound_at_100,upper_bound,11.31628153,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_template_success_rate_at_1000,per_user_mean,0.05882352941,,,1,0,,"Pooled success=3/51; user-bootstrap 95% CI [0.0000, 0.1373]."
+guess_S1_public_quantizer_template_pooled_success_rate_at_1000,pooled_attempts,0.05882352941,,,1,0,,
+guess_S1_public_quantizer_template_min_entropy_upper_bound_at_1000,upper_bound,14.05324713,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_template_success_rate_at_10000,per_user_mean,0.05882352941,,,1,0,,"Pooled success=3/51; user-bootstrap 95% CI [0.0000, 0.1373]."
+guess_S1_public_quantizer_template_pooled_success_rate_at_10000,pooled_attempts,0.05882352941,,,1,0,,
+guess_S1_public_quantizer_template_min_entropy_upper_bound_at_10000,upper_bound,17.37517522,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_attempt_success_rate_at_10,per_user_mean,0.0004901960784,,,1,0,,"Pooled success=5/10200; user-bootstrap 95% CI [0.0000, 0.0014]."
+guess_S1_public_quantizer_attempt_pooled_success_rate_at_10,pooled_attempts,0.0004901960784,,,1,0,,
+guess_S1_public_quantizer_attempt_min_entropy_upper_bound_at_10,upper_bound,14.31628153,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_attempt_success_rate_at_100,per_user_mean,0.002058823529,,,1,0,,"Pooled success=21/10200; user-bootstrap 95% CI [0.0003, 0.0050]."
+guess_S1_public_quantizer_attempt_pooled_success_rate_at_100,pooled_attempts,0.002058823529,,,1,0,,
+guess_S1_public_quantizer_attempt_min_entropy_upper_bound_at_100,upper_bound,15.5678203,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_attempt_success_rate_at_1000,per_user_mean,0.006764705882,,,1,0,,"Pooled success=69/10200; user-bootstrap 95% CI [0.0013, 0.0154]."
+guess_S1_public_quantizer_attempt_pooled_success_rate_at_1000,pooled_attempts,0.006764705882,,,1,0,,
+guess_S1_public_quantizer_attempt_min_entropy_upper_bound_at_1000,upper_bound,17.17354136,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S1_public_quantizer_attempt_success_rate_at_10000,per_user_mean,0.01656862745,,,1,0,,"Pooled success=169/10200; user-bootstrap 95% CI [0.0043, 0.0339]."
+guess_S1_public_quantizer_attempt_pooled_success_rate_at_10000,pooled_attempts,0.01656862745,,,1,0,,
+guess_S1_public_quantizer_attempt_min_entropy_upper_bound_at_10000,upper_bound,19.20311448,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_template_success_rate_at_10,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S2_task_metadata_template_pooled_success_rate_at_10,pooled_attempts,1,,,1,0,,
+guess_S2_task_metadata_template_min_entropy_upper_bound_at_10,upper_bound,3.321928095,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_template_success_rate_at_100,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S2_task_metadata_template_pooled_success_rate_at_100,pooled_attempts,1,,,1,0,,
+guess_S2_task_metadata_template_min_entropy_upper_bound_at_100,upper_bound,6.64385619,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_template_success_rate_at_1000,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S2_task_metadata_template_pooled_success_rate_at_1000,pooled_attempts,1,,,1,0,,
+guess_S2_task_metadata_template_min_entropy_upper_bound_at_1000,upper_bound,9.965784285,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_template_success_rate_at_10000,per_user_mean,1,,,1,0,,"Pooled success=51/51; user-bootstrap 95% CI [1.0000, 1.0000]."
+guess_S2_task_metadata_template_pooled_success_rate_at_10000,pooled_attempts,1,,,1,0,,
+guess_S2_task_metadata_template_min_entropy_upper_bound_at_10000,upper_bound,13.28771238,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_attempt_success_rate_at_10,per_user_mean,0.0001960784314,,,1,0,,"Pooled success=2/10200; user-bootstrap 95% CI [0.0000, 0.0005]."
+guess_S2_task_metadata_attempt_pooled_success_rate_at_10,pooled_attempts,0.0001960784314,,,1,0,,
+guess_S2_task_metadata_attempt_min_entropy_upper_bound_at_10,upper_bound,15.63820963,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_attempt_success_rate_at_100,per_user_mean,0.0001960784314,,,1,0,,"Pooled success=2/10200; user-bootstrap 95% CI [0.0000, 0.0005]."
+guess_S2_task_metadata_attempt_pooled_success_rate_at_100,pooled_attempts,0.0001960784314,,,1,0,,
+guess_S2_task_metadata_attempt_min_entropy_upper_bound_at_100,upper_bound,18.96013772,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_attempt_success_rate_at_1000,per_user_mean,0.0005882352941,,,1,0,,"Pooled success=6/10200; user-bootstrap 95% CI [0.0001, 0.0013]."
+guess_S2_task_metadata_attempt_pooled_success_rate_at_1000,pooled_attempts,0.0005882352941,,,1,0,,
+guess_S2_task_metadata_attempt_min_entropy_upper_bound_at_1000,upper_bound,20.69710332,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S2_task_metadata_attempt_success_rate_at_10000,per_user_mean,0.001176470588,,,1,0,,"Pooled success=12/10200; user-bootstrap 95% CI [0.0003, 0.0024]."
+guess_S2_task_metadata_attempt_pooled_success_rate_at_10000,pooled_attempts,0.001176470588,,,1,0,,
+guess_S2_task_metadata_attempt_min_entropy_upper_bound_at_10000,upper_bound,23.01903141,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S3_target_template_attempt_success_rate_at_10,per_user_mean,0.0001960784314,,,1,0,,"Pooled success=2/10200; user-bootstrap 95% CI [0.0000, 0.0005]."
+guess_S3_target_template_attempt_pooled_success_rate_at_10,pooled_attempts,0.0001960784314,,,1,0,,
+guess_S3_target_template_attempt_min_entropy_upper_bound_at_10,upper_bound,15.63820963,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S3_target_template_attempt_success_rate_at_100,per_user_mean,0.0003921568627,,,1,0,,"Pooled success=4/10200; user-bootstrap 95% CI [0.0000, 0.0011]."
+guess_S3_target_template_attempt_pooled_success_rate_at_100,pooled_attempts,0.0003921568627,,,1,0,,
+guess_S3_target_template_attempt_min_entropy_upper_bound_at_100,upper_bound,17.96013772,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S3_target_template_attempt_success_rate_at_1000,per_user_mean,0.0007843137255,,,1,0,,"Pooled success=8/10200; user-bootstrap 95% CI [0.0001, 0.0017]."
+guess_S3_target_template_attempt_pooled_success_rate_at_1000,pooled_attempts,0.0007843137255,,,1,0,,
+guess_S3_target_template_attempt_min_entropy_upper_bound_at_1000,upper_bound,20.28206582,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_S3_target_template_attempt_success_rate_at_10000,per_user_mean,0.0009803921569,,,1,0,,"Pooled success=10/10200; user-bootstrap 95% CI [0.0001, 0.0021]."
+guess_S3_target_template_attempt_pooled_success_rate_at_10000,pooled_attempts,0.0009803921569,,,1,0,,
+guess_S3_target_template_attempt_min_entropy_upper_bound_at_10000,upper_bound,23.28206582,,,1,0,,Valid min-entropy upper bound from budgeted guessing success.
+guess_R_random_template_success_rate_at_10,per_user_mean,0,,,1,0,,"Pooled success=0/51; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_template_pooled_success_rate_at_10,pooled_attempts,0,,,1,0,,
+guess_R_random_template_success_rate_at_100,per_user_mean,0,,,1,0,,"Pooled success=0/51; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_template_pooled_success_rate_at_100,pooled_attempts,0,,,1,0,,
+guess_R_random_template_success_rate_at_1000,per_user_mean,0,,,1,0,,"Pooled success=0/51; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_template_pooled_success_rate_at_1000,pooled_attempts,0,,,1,0,,
+guess_R_random_template_success_rate_at_10000,per_user_mean,0,,,1,0,,"Pooled success=0/51; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_template_pooled_success_rate_at_10000,pooled_attempts,0,,,1,0,,
+guess_R_random_attempt_success_rate_at_10,per_user_mean,0,,,1,0,,"Pooled success=0/10200; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_attempt_pooled_success_rate_at_10,pooled_attempts,0,,,1,0,,
+guess_R_random_attempt_success_rate_at_100,per_user_mean,0,,,1,0,,"Pooled success=0/10200; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_attempt_pooled_success_rate_at_100,pooled_attempts,0,,,1,0,,
+guess_R_random_attempt_success_rate_at_1000,per_user_mean,0,,,1,0,,"Pooled success=0/10200; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_attempt_pooled_success_rate_at_1000,pooled_attempts,0,,,1,0,,
+guess_R_random_attempt_success_rate_at_10000,per_user_mean,0,,,1,0,,"Pooled success=0/10200; user-bootstrap 95% CI [0.0000, 0.0000]."
+guess_R_random_attempt_pooled_success_rate_at_10000,pooled_attempts,0,,,1,0,,
+side_info_delta_S1_public_quantizer_at_1000,per_user_mean,-0.004607843137,,,1,0,,Change in mean user success rate relative to S0 baseline.
+side_info_delta_S2_task_metadata_at_1000,per_user_mean,-0.01078431373,,,1,0,,Change in mean user success rate relative to S0 baseline.
+side_info_delta_S3_target_template_at_1000,per_user_mean,-0.01058823529,,,1,0,,Change in mean user success rate relative to S0 baseline.
+side_info_delta_S1_public_quantizer_at_10000,per_user_mean,-0.0262745098,,,1,0,,Change in mean user success rate relative to S0 baseline.
+side_info_delta_S2_task_metadata_at_10000,per_user_mean,-0.04166666667,,,1,0,,Change in mean user success rate relative to S0 baseline.
+side_info_delta_S3_target_template_at_10000,per_user_mean,-0.0418627451,,,1,0,,Change in mean user success rate relative to S0 baseline.
+bootstrap_method,metadata,2000,,,1,0,,Percentile bootstrap over users; confidence=0.95; seed=20241202.

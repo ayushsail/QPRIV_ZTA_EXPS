@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QPriv-ZTA E3 Validation and Technical Audit</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 14mm 26mm 14mm;
+}
+
+html { font-size: 10pt; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1b1b1b;
+  line-height: 1.45;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1 {
+  font-size: 21pt;
+  line-height: 1.15;
+  color: #12355b;
+  border-bottom: 3px solid #1f4e79;
+  padding-bottom: 6px;
+  margin: 0 0 12px 0;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 14pt;
+  color: #12355b;
+  border-bottom: 1px solid #c9d6e3;
+  padding-bottom: 3px;
+  margin: 18px 0 8px 0;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11.5pt;
+  color: #1f4e79;
+  margin: 14px 0 5px 0;
+  page-break-after: avoid;
+}
+
+p { margin: 5px 0 7px 0; }
+
+ul, ol {
+  margin: 4px 0 8px 0;
+  padding-left: 19px;
+}
+
+li { margin: 2px 0; }
+
+strong { color: #102a43; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 13px 0;
+  font-size: 8.15pt;
+  line-height: 1.28;
+  page-break-inside: auto;
+}
+
+thead { display: table-header-group; }
+
+tr { page-break-inside: avoid; }
+
+th {
+  background: #1f4e79;
+  color: #ffffff;
+  text-align: left;
+  padding: 5px 5px;
+  border: 1px solid #1f4e79;
+  font-weight: 600;
+}
+
+td {
+  border: 1px solid #c9d6e3;
+  padding: 4px 5px;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td { background: #f4f7fa; }
+
+code {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 8.6pt;
+  background: #eef2f6;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+blockquote {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-left: 4px solid #1f4e79;
+  background: #eef4fa;
+  color: #243b53;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #c9d6e3;
+  margin: 14px 0;
+}
+
+.page-break { page-break-after: always; }
+
+body > h1:first-of-type {
+  margin-top: 2mm;
+  padding-top: 6mm;
+  border-top: 8mm solid #1f4e79;
+}
+
+body > p:last-child { margin-bottom: 0; }
+
+@media print {
+  body { orphans: 2; widows: 2; }
+}
+</style>
+</head>
+<body>
+<h1>QPriv-ZTA — Experiment E3 Validation and Technical Audit</h1>
+<p><strong>Independent technical review of the entropy-estimation experiment</strong></p>
+<table>
+<thead>
+<tr>
+<th>Document control</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<td>QPriv-ZTA: A Privacy-Preserving Behavioral Biometric Continuous Authentication Framework for Zero Trust Architectures Using Post-Quantum Key Establishment</td>
+</tr>
+<tr>
+<td>Experiment audited</td>
+<td>E3 — Entropy Estimation</td>
+</tr>
+<tr>
+<td>Run ID</td>
+<td><code>E3_20261204T134218Z_6158b7</code></td>
+</tr>
+<tr>
+<td>Base code commit at run</td>
+<td><code>30d18f33e3b06e5f0e37b767ef79e19c7b6c89af</code></td>
+</tr>
+<tr>
+<td>Config SHA-256</td>
+<td><code>796280684392afe0d88bba40dd9cd0697ccbd227619f165b81e1ce8351e1ffbc</code></td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td>CMU Keystroke Dynamics Benchmark (<code>DSL-StrongPasswordData.csv</code>)</td>
+</tr>
+<tr>
+<td>Dataset MD5</td>
+<td><code>470235f96568f28f9ea0da62234ec857</code></td>
+</tr>
+<tr>
+<td>Dataset SHA-256</td>
+<td><code>b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33</code></td>
+</tr>
+<tr>
+<td>Split</td>
+<td>Enrolment 1–3, validation 4, test 5–8; 51 users; 7,650 / 2,550 / 10,200 rows</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td>Frozen E1 31-bit quantizer: enrolment median, <code>&gt;=</code>, majority tie to 1</td>
+</tr>
+<tr>
+<td>Test sample</td>
+<td>10,200 fresh attempts (51 users × 200); 51 enrolled templates</td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td><strong>165 passed</strong> in the run; <strong>54 E3 tests</strong> across the four required files</td>
+</tr>
+<tr>
+<td>Audit date</td>
+<td>4 December 2026</td>
+</tr>
+<tr>
+<td>Overall verdict</td>
+<td><strong>Valid and reproducible measurement; the negative entropy finding is supported. No E3 rerun is required. E4 must not start with this frozen representation.</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Scope.</strong> E3 measures the entropy of the frozen E1 31-bit representation only. It does not validate the complete QPriv-ZTA framework, ZKP, ML-KEM, ML-DSA, continuous free-text authentication or false-accepts-per-hour. The CMU dataset contains fixed-password attempts, not continuous free-text sessions. All entropy values below are empirical estimates for this dataset and representation, not universal properties of keystroke biometrics.</p>
+</blockquote>
+<div class="page-break"></div>
+
+<h2>Contents</h2>
+<ol>
+<li>Audit basis</li>
+<li>Part 1 — Overall E3 validation</li>
+<li>Part 2 — Detailed verification table</li>
+<li>Part 3 — Measurement and security analysis</li>
+<li>Part 4 — Specific corrections required</li>
+<li>Part 5 — Decision: repeat or proceed?</li>
+<li>Part 6 — Additional data required</li>
+<li>Summary for the research team</li>
+</ol>
+<div class="page-break"></div>
+
+<h1>Audit basis</h1>
+<p>This audit inspected the actual E3 repository and regenerated the reported values from the exported artifacts, not only from the final narrative. Evidence inspected:</p>
+<ul>
+<li>Run ID <code>E3_20261204T134218Z_6158b7</code>, config SHA-256 <code>796280684392afe0d88bba40dd9cd0697ccbd227619f165b81e1ce8351e1ffbc</code>, base commit <code>30d18f3</code></li>
+<li><code>configs/config_e3.yaml</code>, merged with the frozen <code>configs/config.yaml</code></li>
+<li><code>src/entropy/marginal_entropy.py</code>, <code>joint_entropy.py</code>, <code>dependence.py</code>, <code>guessing_model.py</code>, <code>side_information.py</code>, <code>pipeline.py</code></li>
+<li><code>src/experiments/run_e3.py</code>, <code>e3_plots.py</code>, <code>e3_report.py</code></li>
+<li><code>results/raw/E3_bit_distributions.csv</code> — 4,743 rows</li>
+<li><code>results/raw/E3_guessing_scores.csv</code> — 51,204 row-level records (51,000 attempt-level and 204 template-level rows)</li>
+<li><code>results/raw/E3_bit_correlation_matrix.csv</code> and <code>E3_feature_correlation_matrix.csv</code> — 992 rows each</li>
+<li><code>results/processed/E3_per_bit_entropy.csv</code> — 124 rows</li>
+<li><code>results/processed/E3_user_entropy.csv</code> — 153 rows</li>
+<li><code>results/processed/E3_joint_entropy.csv</code> — 28 rows</li>
+<li><code>results/processed/E3_conditional_entropy.csv</code> — 832 rows</li>
+<li><code>results/processed/E3_guessing_summary.csv</code> — 495 rows</li>
+<li><code>results/processed/E3_aggregate_metrics.csv</code> — 153 rows</li>
+<li><code>results/processed/E3_session_stability.csv</code> — 408 rows; <code>E3_session_summary.csv</code> — 40 rows</li>
+<li><code>results/E3_summary.json</code>, <code>results/E3_report.md</code></li>
+<li>All six E3 figures, <code>logs/E3_execution.log</code>, <code>logs/E3_tests.log</code>, environment and timing records</li>
+<li>Dataset hashes, split manifest, subject pseudonym map and the 36 frozen E1/E2 output files</li>
+</ul>
+<p>The audit recomputed pooled and per-user rates, marginal entropies, joint plug-in counts, template degeneracy, correlation summaries, session agreement, guessing success counts, bootstrap intervals, leakage flags and export schemas. No predictions, thresholds, labels or measured values were changed. Repeated executions of the frozen configuration produced byte-identical headline processed tables; their reported CSV SHA-256 values match across reruns.</p>
+<hr>
+<h1>Part 1 — Overall E3 validation</h1>
+<p><strong>Verdict: valid, reproducible and correctly negative. E3 does what it claims: it measures the frozen representation and shows that it does not carry a cryptographic amount of behavioural entropy. The implementation, leakage controls, bootstrap unit and exports are sound. The report's conclusion that the representation is unsuitable as a standalone secret is supported by the measured values.</strong></p>
+<p>The experimental discipline is sound:</p>
+<ul>
+<li>The official CMU dataset is intact: 51 users, 8 sessions, 50 repetitions, 31 timing features, 20,400 rows; MD5 and SHA-256 match.</li>
+<li>The split is the frozen temporal split: sessions 1–3 enrolment, session 4 validation, sessions 5–8 test.</li>
+<li>The E1 quantizer is reused exactly: per-feature enrolment median, <code>value &gt;= threshold</code> → 1, bitwise-majority template with an exact tie → 1.</li>
+<li>Thresholds and templates are fitted on enrolment only. No threshold is refitted on validation or test.</li>
+<li>Estimators, budgets, smoothing, scenarios and bootstrap settings are frozen in <code>config_e3.yaml</code> before execution. There is no validation or test sweep and no model selection on test.</li>
+<li>The baseline S0 attacker is fitted on the other 50 users' enrolment data only. S1 and S3 add target-derived non-test inputs (public thresholds and the enrolled template, respectively), and every model uses the target's test attempts only for scoring. The run records <code>target_test_attempts_used_in_fit = 0</code> for all 459 per-user records.</li>
+<li>Candidate generation is exact for the independent-bit and Chow-Liu models: subset enumeration for independent bits and A* with an admissible upper bound for trees. The 10,000-candidate budget completes in the full run.</li>
+<li>The export contains no raw timing traces and no 31-bit bit-strings. It contains derived probabilities, ranks, success flags and confidence values.</li>
+<li>Confidence intervals are percentile bootstrap intervals over users, not attempts; the joint-word interval is explicitly conditional on observed support.</li>
+<li>E1 and E2 outputs are unchanged: 36 frozen files checked, zero changed files; dataset hash unchanged before and after.</li>
+</ul>
+<p>The experiment also confirms the E1/E2 warning in the clearest possible way:</p>
+<ol>
+<li><strong>The frozen template is constant for every user.</strong> All 51 enrolled templates are 31/31 ones. There is exactly one distinct template word, so the template plug-in joint Shannon entropy and joint min-entropy are both 0.000 bits on the observed support. This is template degeneracy, not a user-specific secret.</li>
+<li><strong>The held-out bits are mostly zeros, not ones.</strong> Pooled test P(1) ranges from 0.146 to 0.660. The all-ones template is therefore anti-correlated with fresh attempts. Agreement with the template is about 0.38–0.40, which is simply the mean P(1) of the held-out bits; the all-ones template adds no information beyond the marginal.</li>
+<li><strong>The per-bit marginal min-entropies are small.</strong> The mean user-level marginal min-entropy is 0.4675 bits/bit; the descriptive sum is 14.493 bits. The sum is not joint entropy.</li>
+<li><strong>The joint estimates are sample-limited.</strong> A user has only 200 test attempts, so the per-user plug-in joint Shannon value cannot exceed log2(200) = 7.644 bits; it measures 7.609 bits. The pooled 10,200 attempts give 13.231 bits against a log2(10,200) = 13.316-bit ceiling. These are sample ceilings, not source entropy.</li>
+<li><strong>Dependence is substantial.</strong> The 31 raw timing features contain ten exact linear identities <code>DD = H + UD</code>, the raw feature matrix has numerical rank 21, and several bit pairs have within-user correlations above 0.95. Joint entropy must be below the sum of marginals.</li>
+<li><strong>Exact-word guessing is non-zero.</strong> The baseline S0 attacker, using only other users' enrolment data, recovers 437 of 10,200 fresh test words (4.28%) within 10,000 candidates, and 116 (1.14%) within 1,000.</li>
+<li><strong>Per-user heterogeneity exists but does not rescue the population claim.</strong> At budget 1,000 the S0 attacker recovers zero words for 21 of 51 users, yet at least 10% of attempts for one user. A secret must hold for every user, not only the easiest ones.</li>
+<li><strong>Side information does not improve this particular attacker at the larger budgets.</strong> At 1,000 and 10,000 candidates, S1, S2 and S3 produce equal or lower mean success than S0 in the fitted models; the budget-10 S1 count is 5 versus 3 successes and is not a meaningful improvement. Those are measured sensitivities, not proof that the side information is harmless in every deployment.</li>
+</ol>
+<p><strong>What E3 does not establish.</strong> E3 does not prove a formal entropy lower bound, does not show that the representation has 31 bits of entropy, does not show that a 256-bit hash creates 256 bits of behavioural entropy, does not validate E1's authentication accuracy, and does not generalise to free-text or other keystroke datasets. The plug-in joint estimates are not lower bounds. The guessing bounds are point-estimate upper bounds, not confidence bounds.</p>
+<hr>
+<h1>Part 2 — Detailed verification table</h1>
+<table>
+<thead>
+<tr>
+<th>Validation criterion</th>
+<th>Status</th>
+<th>Evidence / issue identified</th>
+<th>Required action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dataset identity and hashes</td>
+<td><strong>PASS</strong></td>
+<td>MD5 <code>470235f96568f28f9ea0da62234ec857</code>; SHA-256 <code>b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33</code>; 20,400 rows; 51 users; 8 sessions; 31 features</td>
+<td>Cite the official CMU dataset and hashes</td>
+</tr>
+<tr>
+<td>Temporal split 1–3 / 4 / 5–8</td>
+<td><strong>PASS</strong></td>
+<td>7,650 enrolment, 2,550 validation, 10,200 test; 150/50/200 per user; observed sessions match the frozen mapping</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Quantizer fitted on enrolment only</td>
+<td><strong>PASS</strong></td>
+<td><code>build_representation()</code> fits thresholds and templates from enrolment rows; <code>transform</code> never refits</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Frozen E1 quantizer reused</td>
+<td><strong>PASS</strong></td>
+<td><code>median_ge_tie1</code>: median, <code>&gt;=</code>, majority tie → 1; all 51 templates are 31/31 ones</td>
+<td>Report the degeneracy as a finding, not as a design success</td>
+</tr>
+<tr>
+<td>No validation/test threshold tuning</td>
+<td><strong>PASS</strong></td>
+<td>Config frozen before execution; no quantizer or estimator sweep; validation is measured but not used for selection</td>
+<td>Preserve the frozen config</td>
+</tr>
+<tr>
+<td>No target-test leakage into fitting</td>
+<td><strong>PASS</strong></td>
+<td>459 per-user records; maximum <code>target_test_attempts_used_in_fit = 0</code>; code path uses other users' enrolment only</td>
+<td>Keep the leakage assertion in the runner and tests</td>
+</tr>
+<tr>
+<td>Auxiliary corpus excludes target</td>
+<td><strong>PASS</strong></td>
+<td><code>auxiliary_corpus()</code> selects <code>user != target_user</code>, stacks enrolment bits/raw/templates, and asserts the target is absent</td>
+<td>None</td>
+</tr>
+<tr>
+<td>S1 threat-model separation</td>
+<td><strong>PASS with note</strong></td>
+<td>S1 uses the target's public thresholds (derived from target enrolment, not test) to re-quantize auxiliary raw timings; it is explicitly a sensitivity, not baseline</td>
+<td>Do not present S1 as a baseline capability</td>
+</tr>
+<tr>
+<td>S2 threat-model separation</td>
+<td><strong>PASS with note</strong></td>
+<td>S2 uses the declared H/DD/UD feature schema and shrinks per-bit probabilities; this is public metadata and an estimator variant, not a new secret</td>
+<td>Describe S2 as a modelling sensitivity, not proof that schema knowledge is harmless</td>
+</tr>
+<tr>
+<td>S3 threat-model separation</td>
+<td><strong>PASS with note</strong></td>
+<td>S3 exposes the server-stored enrolled template; it is a sensitivity outside the baseline and is skipped for template targets because it would be circular</td>
+<td>Keep S3 out of baseline claims; reserve helper-data questions for E4</td>
+</tr>
+<tr>
+<td>Candidate generation exactness</td>
+<td><strong>PASS</strong></td>
+<td>Independent-bit subset enumeration and tree A* with an admissible remaining-score bound; tests compare top candidates to brute force; 10,000 candidates complete</td>
+<td>Retain the brute-force tests</td>
+</tr>
+<tr>
+<td>Marginal entropy estimator</td>
+<td><strong>PASS</strong></td>
+<td><code>H_min = -log2(max(p, 1-p))</code>; Wilson intervals for P(1); per-bit values recomputed from raw counts</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Joint entropy estimator</td>
+<td><strong>PASS with note</strong></td>
+<td>Plug-in Shannon, Miller-Madow, Chao-Shen, plug-in min-entropy, distinct words and coverage are reported; values are sample-limited</td>
+<td>Do not describe plug-in values as lower bounds</td>
+</tr>
+<tr>
+<td>Bootstrap unit</td>
+<td><strong>PASS</strong></td>
+<td>Percentile bootstrap over users; 2,000 resamples; 95% confidence; seed 20241202</td>
+<td>State the unit explicitly in the paper</td>
+</tr>
+<tr>
+<td>Joint bootstrap support</td>
+<td><strong>PASS with note</strong></td>
+<td>Joint interval is conditional on observed word support and excludes unseen words</td>
+<td>Carry the caveat into the paper</td>
+</tr>
+<tr>
+<td>Correlation and mutual information</td>
+<td><strong>PASS</strong></td>
+<td>Pearson bit correlation, Fisher averaging across users, pairwise mutual information, Chow-Liu tree and Spearman feature correlation</td>
+<td>Report dependence, not only means</td>
+</tr>
+<tr>
+<td>Linear identities and rank</td>
+<td><strong>PASS</strong></td>
+<td>Ten exact <code>DD = H + UD</code> identities; maximum residual 0.000000; raw and user-centred feature rank 21; condition number 1.74e16</td>
+<td>State that the feature space is rank-deficient</td>
+</tr>
+<tr>
+<td>Session stability</td>
+<td><strong>PASS with note</strong></td>
+<td>Test agreement 0.384–0.398, Hamming 18.66–19.11; spread across sessions is small but the level only tracks the marginal P(1)</td>
+<td>Report the level, not only the spread</td>
+</tr>
+<tr>
+<td>Guessing budgets and attempts</td>
+<td><strong>PASS</strong></td>
+<td>Budgets 10, 100, 1,000, 10,000; 51,204 raw rows; exact-match success, rank, confidence and per-user results recorded</td>
+<td>Keep the raw score export</td>
+</tr>
+<tr>
+<td>Guessing-bound interpretation</td>
+<td><strong>PARTIAL</strong></td>
+<td><code>log2(budget / pooled success)</code> is a plug-in upper bound, not a confidence bound; the observed success rate has sampling error</td>
+<td>Label it a point-estimate upper bound</td>
+</tr>
+<tr>
+<td>Per-user reconciliation</td>
+<td><strong>PASS</strong></td>
+<td>51 users × 200 test attempts = 10,200; 51 templates; per-user counts and pooled counts reconcile exactly</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Template degeneracy</td>
+<td><strong>FAIL (expected negative finding)</strong></td>
+<td>One distinct template word; all 51 are 31/31 ones; template plug-in Shannon and min-entropy are 0.000 bits on observed support</td>
+<td>Report as a failed representation, not a biometric template</td>
+</tr>
+<tr>
+<td>Entropy sufficient for a secret</td>
+<td><strong>FAIL (expected negative finding)</strong></td>
+<td>Mean marginal 0.4675 bits/bit; per-user joint 7.609 bits at a 7.644-bit sample ceiling; no formal lower bound; dependence and rank reduce the effective space</td>
+<td>Do not claim a cryptographic secret</td>
+</tr>
+<tr>
+<td>Side-information separation</td>
+<td><strong>PASS with note</strong></td>
+<td>S0 baseline; S1/S2/S3 marked non-baseline; deltas at 1,000 and 10,000 are negative in these models</td>
+<td>Do not generalise negative deltas to all deployments</td>
+</tr>
+<tr>
+<td>Export privacy</td>
+<td><strong>PASS</strong></td>
+<td>No raw timing traces, no full bit-strings, no template words; only pseudonymous IDs, derived probabilities, ranks and flags</td>
+<td>Maintain the export schema</td>
+</tr>
+<tr>
+<td>E1/E2 output integrity</td>
+<td><strong>PASS</strong></td>
+<td>36 frozen files checked, zero changed; E3 did not overwrite E1/E2 results</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td><strong>PASS with caveat</strong></td>
+<td>165 passed, 0 failed; 54 E3 tests; tests validate implementation and invariants, not statistical adequacy</td>
+<td>State the distinction in the paper</td>
+</tr>
+<tr>
+<td>Runtime and performance</td>
+<td><strong>PASS</strong></td>
+<td>Full run 119.79 s; Stage 6 (guessing) about 86 s; exact 10,000-candidate generation completes</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Reproducibility metadata</td>
+<td><strong>PARTIAL</strong></td>
+<td>The six headline processed tables were byte-identical across reruns, but E3 code/config/tests were uncommitted at run time</td>
+<td>Commit and tag the E3 implementation</td>
+</tr>
+<tr>
+<td>Statistical independence</td>
+<td><strong>PARTIAL</strong></td>
+<td>Attempts are clustered within sessions; the bootstrap resamples users but not sessions</td>
+<td>Use a session-clustered bootstrap for inferential claims</td>
+</tr>
+<tr>
+<td>External validity</td>
+<td><strong>INSUFFICIENT EVIDENCE</strong></td>
+<td>One fixed-password dataset; no free-text or cross-dataset validation</td>
+<td>Limit claims to the CMU benchmark</td>
+</tr>
+<tr>
+<td>Cryptographic interpretation</td>
+<td><strong>PASS with caveat</strong></td>
+<td>Report correctly states that a 256-bit hash cannot create behavioural entropy</td>
+<td>Keep the caveat in the paper</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 3 — Measurement and security analysis</h1>
+<h2>3.1 Corrected E3 result table</h2>
+<p>All intervals are 95% percentile bootstrap intervals over users (2,000 resamples, seed 20241202), unless a row is explicitly a pooled or support-conditional quantity. Pooled counts are not intervals.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Measured</th>
+<th style="text-align: right;">95% interval</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">—</td>
+<td>Fixed-password CMU benchmark</td>
+</tr>
+<tr>
+<td>Features / bits</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">—</td>
+<td>Frozen E1 representation</td>
+</tr>
+<tr>
+<td>Test attempts</td>
+<td style="text-align: right;">10,200</td>
+<td style="text-align: right;">—</td>
+<td>200 per user</td>
+</tr>
+<tr>
+<td>Mean per-bit marginal min-entropy</td>
+<td style="text-align: right;">0.4675 bits/bit</td>
+<td style="text-align: right;">0.4440–0.4915</td>
+<td>Mean over bits, then users</td>
+</tr>
+<tr>
+<td>Descriptive sum of marginal min-entropies</td>
+<td style="text-align: right;">14.493 bits</td>
+<td style="text-align: right;">13.765–15.238</td>
+<td><strong>Not</strong> joint min-entropy</td>
+</tr>
+<tr>
+<td>Sum of marginal Shannon entropies</td>
+<td style="text-align: right;">23.654 bits</td>
+<td style="text-align: right;">22.976–24.289</td>
+<td>Valid <strong>upper</strong> bound on joint Shannon entropy</td>
+</tr>
+<tr>
+<td>Per-user plug-in joint Shannon</td>
+<td style="text-align: right;">7.609 bits</td>
+<td style="text-align: right;">7.595–7.621</td>
+<td>Sample ceiling log2(200) = 7.644</td>
+</tr>
+<tr>
+<td>Per-user plug-in joint min-entropy</td>
+<td style="text-align: right;">6.632 bits</td>
+<td style="text-align: right;">6.442–6.820</td>
+<td>Observed-word estimate, not a lower bound</td>
+</tr>
+<tr>
+<td>Pooled plug-in joint Shannon (test)</td>
+<td style="text-align: right;">13.231 bits</td>
+<td style="text-align: right;">—</td>
+<td>9,822 distinct words in 10,200 attempts</td>
+</tr>
+<tr>
+<td>Pooled plug-in joint min-entropy (test)</td>
+<td style="text-align: right;">9.509 bits</td>
+<td style="text-align: right;">—</td>
+<td>Sample-limited</td>
+</tr>
+<tr>
+<td>Template distinct words</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">—</td>
+<td>All 51 templates are all-ones</td>
+</tr>
+<tr>
+<td>Template plug-in joint Shannon</td>
+<td style="text-align: right;">0.000 bits</td>
+<td style="text-align: right;">—</td>
+<td>Observed-support degeneracy</td>
+</tr>
+<tr>
+<td>S0 attempt success at 1,000</td>
+<td style="text-align: right;">1.137%</td>
+<td style="text-align: right;">0.677–1.745%</td>
+<td>116 / 10,200</td>
+</tr>
+<tr>
+<td>S0 attempt success at 10,000</td>
+<td style="text-align: right;">4.284%</td>
+<td style="text-align: right;">3.098–5.677%</td>
+<td>437 / 10,200</td>
+</tr>
+<tr>
+<td>S0 template success at 10</td>
+<td style="text-align: right;">100.000%</td>
+<td style="text-align: right;">100–100%</td>
+<td>Rank 1 because of degeneracy</td>
+</tr>
+</tbody>
+</table>
+<h2>3.2 Per-bit marginal entropy</h2>
+<p>For a binary bit with empirical P(bit=1)=p, marginal min-entropy is <code>-log2(max(p, 1-p))</code>. The pooled value weights every test attempt equally; the mean user value weights every user equally. They are different populations and must not be mixed.</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bits measured</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>Mean user marginal min-entropy</td>
+<td style="text-align: right;">0.4675 bits/bit</td>
+</tr>
+<tr>
+<td>95% user-bootstrap CI</td>
+<td style="text-align: right;">0.4440–0.4915</td>
+</tr>
+<tr>
+<td>Minimum bit mean</td>
+<td style="text-align: right;">0.2360 (<code>UD.e.five</code>, bit 11)</td>
+</tr>
+<tr>
+<td>Maximum bit mean</td>
+<td style="text-align: right;">0.5996 (<code>DD.o.a</code>, bit 19)</td>
+</tr>
+<tr>
+<td>Bits with mean &lt; 0.5 bits</td>
+<td style="text-align: right;">16 / 31</td>
+</tr>
+<tr>
+<td>Bit-user cases with H_min &lt; 0.1 bits</td>
+<td style="text-align: right;">104 / 1,581</td>
+</tr>
+<tr>
+<td>Pooled test H_min range</td>
+<td style="text-align: right;">0.2280–0.9494</td>
+</tr>
+<tr>
+<td>Descriptive sum of 31 marginal H_min</td>
+<td style="text-align: right;">14.493 bits</td>
+</tr>
+<tr>
+<td>Sum of 31 marginal Shannon entropies</td>
+<td style="text-align: right;">23.654 bits (upper bound)</td>
+</tr>
+</tbody>
+</table>
+<p>Weakest and strongest bits by mean user marginal min-entropy:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Bit</th>
+<th>Feature</th>
+<th style="text-align: right;">Mean user H_min</th>
+<th style="text-align: right;">Pooled P(1)</th>
+<th style="text-align: right;">Pooled H_min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>UD.e.five</code></td>
+<td style="text-align: right;">0.2360</td>
+<td style="text-align: right;">0.1462</td>
+<td style="text-align: right;">0.2280</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>DD.e.five</code></td>
+<td style="text-align: right;">0.2387</td>
+<td style="text-align: right;">0.1494</td>
+<td style="text-align: right;">0.2335</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>UD.five.Shift.r</code></td>
+<td style="text-align: right;">0.3534</td>
+<td style="text-align: right;">0.2114</td>
+<td style="text-align: right;">0.3426</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>DD.period.t</code></td>
+<td style="text-align: right;">0.3595</td>
+<td style="text-align: right;">0.2209</td>
+<td style="text-align: right;">0.3601</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><code>UD.n.l</code></td>
+<td style="text-align: right;">0.3621</td>
+<td style="text-align: right;">0.2104</td>
+<td style="text-align: right;">0.3408</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>DD.five.Shift.r</code></td>
+<td style="text-align: right;">0.3628</td>
+<td style="text-align: right;">0.2172</td>
+<td style="text-align: right;">0.3532</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>DD.o.a</code></td>
+<td style="text-align: right;">0.5996</td>
+<td style="text-align: right;">0.4237</td>
+<td style="text-align: right;">0.7952</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>H.Shift.r</code></td>
+<td style="text-align: right;">0.5757</td>
+<td style="text-align: right;">0.6003</td>
+<td style="text-align: right;">0.7363</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>H.five</code></td>
+<td style="text-align: right;">0.5745</td>
+<td style="text-align: right;">0.5428</td>
+<td style="text-align: right;">0.8814</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><code>H.a</code></td>
+<td style="text-align: right;">0.5569</td>
+<td style="text-align: right;">0.5800</td>
+<td style="text-align: right;">0.7859</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><code>H.o</code></td>
+<td style="text-align: right;">0.5533</td>
+<td style="text-align: right;">0.6059</td>
+<td style="text-align: right;">0.7229</td>
+</tr>
+</tbody>
+</table>
+<p>The table is descriptive. The 14.493-bit sum is <strong>not</strong> a joint entropy, and the 23.654-bit sum is an upper bound, not an estimate of the joint value.</p>
+<h2>3.3 Joint entropy and estimator limits</h2>
+<p>The 31-bit word space contains <code>2^31</code> values. A user contributes only 200 test attempts, so a per-user plug-in joint entropy cannot exceed log2(200) = 7.644 bits. The pooled 10,200 attempts cannot exceed log2(10,200) = 13.316 bits. These ceilings are properties of the sample, not of the source.</p>
+<table>
+<thead>
+<tr>
+<th>Pooled split</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Distinct</th>
+<th style="text-align: right;">Coverage</th>
+<th style="text-align: right;">Plug-in H</th>
+<th style="text-align: right;">Miller-Madow</th>
+<th style="text-align: right;">Chao-Shen</th>
+<th style="text-align: right;">Plug-in H_min</th>
+<th style="text-align: right;">ΣH marginal (upper bound)</th>
+<th style="text-align: right;">ΣH_min marginal (descriptive)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enrolment</td>
+<td style="text-align: right;">7,650</td>
+<td style="text-align: right;">7,633</td>
+<td style="text-align: right;">0.0043</td>
+<td style="text-align: right;">12.897</td>
+<td style="text-align: right;">12.901</td>
+<td style="text-align: right;">12.901</td>
+<td style="text-align: right;">11.316</td>
+<td style="text-align: right;">30.999</td>
+<td style="text-align: right;">30.790</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td style="text-align: right;">2,550</td>
+<td style="text-align: right;">2,542</td>
+<td style="text-align: right;">0.0063</td>
+<td style="text-align: right;">11.310</td>
+<td style="text-align: right;">11.316</td>
+<td style="text-align: right;">11.316</td>
+<td style="text-align: right;">10.316</td>
+<td style="text-align: right;">29.211</td>
+<td style="text-align: right;">21.968</td>
+</tr>
+<tr>
+<td>Test</td>
+<td style="text-align: right;">10,200</td>
+<td style="text-align: right;">9,822</td>
+<td style="text-align: right;">0.0646</td>
+<td style="text-align: right;">13.231</td>
+<td style="text-align: right;">13.316</td>
+<td style="text-align: right;">13.316</td>
+<td style="text-align: right;">9.509</td>
+<td style="text-align: right;">27.468</td>
+<td style="text-align: right;">18.524</td>
+</tr>
+<tr>
+<td>Enrolled templates</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+<p>Per-user test metrics:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">95% user-bootstrap CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct words per user</td>
+<td style="text-align: right;">196.882</td>
+<td style="text-align: right;">195.784–197.863</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td style="text-align: right;">0.02794</td>
+<td style="text-align: right;">0.01971–0.03686</td>
+</tr>
+<tr>
+<td>Plug-in joint Shannon</td>
+<td style="text-align: right;">7.609</td>
+<td style="text-align: right;">7.595–7.621</td>
+</tr>
+<tr>
+<td>Miller-Madow joint Shannon</td>
+<td style="text-align: right;">7.644</td>
+<td style="text-align: right;">7.644–7.644</td>
+</tr>
+<tr>
+<td>Chao-Shen joint Shannon</td>
+<td style="text-align: right;">7.644</td>
+<td style="text-align: right;">7.644–7.644</td>
+</tr>
+<tr>
+<td>Plug-in joint min-entropy</td>
+<td style="text-align: right;">6.632</td>
+<td style="text-align: right;">6.442–6.820</td>
+</tr>
+<tr>
+<td>Σ marginal Shannon (upper bound)</td>
+<td style="text-align: right;">23.654</td>
+<td style="text-align: right;">22.976–24.289</td>
+</tr>
+<tr>
+<td>Σ marginal min-entropy (descriptive)</td>
+<td style="text-align: right;">14.493</td>
+<td style="text-align: right;">13.765–15.238</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimator limits.</strong> The plug-in joint value is dominated by the number of distinct observed words. The per-user Miller-Madow and Chao-Shen estimates saturate at the log2(200) ceiling; their agreement at 7.644 is not independent evidence of 7.644 bits of source entropy. The pooled plug-in value is similarly close to its log2(10,200) ceiling. The sum of marginal Shannon entropies is a valid upper bound on joint Shannon entropy. The sum of marginal min-entropies is a descriptive per-bit total and is <strong>not</strong> a joint min-entropy. No estimator in E3 establishes a lower bound for a 2^31-valued source.</p>
+<h2>3.4 Correlation and dependence</h2>
+<table>
+<thead>
+<tr>
+<th>Diagnostic</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean absolute within-user bit correlation (Pearson)</td>
+<td style="text-align: right;">0.0756</td>
+</tr>
+<tr>
+<td>Maximum absolute within-user bit correlation</td>
+<td style="text-align: right;">0.9908</td>
+</tr>
+<tr>
+<td>Within-user bit pairs, absolute r ≥ 0.95</td>
+<td style="text-align: right;">3 / 465</td>
+</tr>
+<tr>
+<td>Mean absolute pooled bit correlation</td>
+<td style="text-align: right;">0.0889</td>
+</tr>
+<tr>
+<td>Maximum absolute pooled bit correlation</td>
+<td style="text-align: right;">0.8829</td>
+</tr>
+<tr>
+<td>Mean pairwise mutual information</td>
+<td style="text-align: right;">0.0216 bits</td>
+</tr>
+<tr>
+<td>Maximum pairwise mutual information</td>
+<td style="text-align: right;">0.4870 bits</td>
+</tr>
+<tr>
+<td>Sum of pairwise mutual information</td>
+<td style="text-align: right;">10.029 bits</td>
+</tr>
+<tr>
+<td>Sum of pooled marginal Shannon entropies</td>
+<td style="text-align: right;">27.468 bits</td>
+</tr>
+<tr>
+<td>Mean absolute within-user feature correlation (Spearman)</td>
+<td style="text-align: right;">0.1255</td>
+</tr>
+<tr>
+<td>Maximum absolute within-user feature correlation</td>
+<td style="text-align: right;">0.9638</td>
+</tr>
+<tr>
+<td>Within-user feature pairs, absolute r ≥ 0.95</td>
+<td style="text-align: right;">1 / 465</td>
+</tr>
+<tr>
+<td>Exact linear identities <code>DD = H + UD</code></td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Maximum absolute DD − H − UD residual</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr>
+<td>Numerical rank, raw 31-feature matrix</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Numerical rank, user-centred feature matrix</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>Condition number, user-centred feature matrix</td>
+<td style="text-align: right;">1.7377e16</td>
+</tr>
+</tbody>
+</table>
+<p>Strongest mean within-user bit pairs:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Bit i</th>
+<th style="text-align: right;">Bit j</th>
+<th>Feature i</th>
+<th>Feature j</th>
+<th style="text-align: right;">Pearson r</th>
+<th style="text-align: right;">Mutual information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
+<td><code>DD.five.Shift.r</code></td>
+<td><code>UD.five.Shift.r</code></td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.487</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+<td><code>DD.Shift.r.o</code></td>
+<td><code>UD.Shift.r.o</code></td>
+<td style="text-align: right;">0.921</td>
+<td style="text-align: right;">0.436</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td><code>DD.period.t</code></td>
+<td><code>UD.period.t</code></td>
+<td style="text-align: right;">0.843</td>
+<td style="text-align: right;">0.429</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td><code>DD.e.five</code></td>
+<td><code>UD.e.five</code></td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: right;">0.407</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
+<td><code>DD.l.Return</code></td>
+<td><code>UD.l.Return</code></td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">0.387</td>
+</tr>
+</tbody>
+</table>
+<p>The ten exact linear identities are a property of the DSL timing definitions (<code>DD = H + UD</code>), not behavioural dependence discovered by E3. They force the raw 31-dimensional feature vector to have numerical rank 21. The pairwise mutual-information sum is also not a joint entropy: dependencies can overlap, and the sum counts only pairs.</p>
+<h2>3.5 Session stability</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Test session</th>
+<th style="text-align: right;">Mean bit agreement with template</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">Mean Hamming to template</th>
+<th style="text-align: right;">95% CI</th>
+<th style="text-align: right;">Mean P(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.3956</td>
+<td style="text-align: right;">0.3712–0.4187</td>
+<td style="text-align: right;">18.735</td>
+<td style="text-align: right;">18.020–19.493</td>
+<td style="text-align: right;">0.3956</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.3980</td>
+<td style="text-align: right;">0.3726–0.4219</td>
+<td style="text-align: right;">18.662</td>
+<td style="text-align: right;">17.921–19.450</td>
+<td style="text-align: right;">0.3980</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.3837</td>
+<td style="text-align: right;">0.3573–0.4102</td>
+<td style="text-align: right;">19.106</td>
+<td style="text-align: right;">18.285–19.924</td>
+<td style="text-align: right;">0.3837</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.3851</td>
+<td style="text-align: right;">0.3535–0.4159</td>
+<td style="text-align: right;">19.062</td>
+<td style="text-align: right;">18.107–20.042</td>
+<td style="text-align: right;">0.3851</td>
+</tr>
+</tbody>
+</table>
+<p>Across sessions the user-averaged agreement changes by 0.0143 and the Hamming distance by 0.444. The spread is small; the level is the problem. Agreement is 0.384–0.398, which is simply the mean P(1) of the held-out bits, so the all-ones template adds no information beyond the marginal. The distance is far from zero because the enrolled template is all ones while held-out attempts are mostly zeros. The template is stable but not discriminative.</p>
+<p>Temporal repeat diagnostics on test:</p>
+<table>
+<thead>
+<tr>
+<th>Diagnostic</th>
+<th style="text-align: right;">Measured</th>
+<th style="text-align: right;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consecutive exact-word match rate</td>
+<td style="text-align: right;">0.108%</td>
+<td style="text-align: right;">0.039–0.187%</td>
+</tr>
+<tr>
+<td>Copy-previous-attempt bit accuracy</td>
+<td style="text-align: right;">71.44%</td>
+<td style="text-align: right;">70.30–72.61%</td>
+</tr>
+<tr>
+<td>Mean consecutive Hamming distance</td>
+<td style="text-align: right;">8.853 bits</td>
+<td style="text-align: right;">8.491–9.207</td>
+</tr>
+</tbody>
+</table>
+<p>Bit-level persistence is non-trivial, but exact-word persistence is about one attempt in a thousand. Temporal dependence does not turn the representation into a stable exact secret.</p>
+<h2>3.6 Practical guessing results</h2>
+<p>The attacker fits a candidate-ranking model on the other 50 users' enrolment data and never on the target user's test attempts. Budgets are experimental settings, not claimed security levels. <code>success</code> means exact recovery of the full 31-bit word. The guessing bound is <code>log2(budget / pooled success)</code> and is a point-estimate <strong>upper bound</strong>, not an entropy estimate and not a confidence bound.</p>
+<p>Fresh test attempts:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Budget</th>
+<th style="text-align: right;">Successes / attempts</th>
+<th style="text-align: right;">Pooled success</th>
+<th style="text-align: right;">Mean user success [95% CI]</th>
+<th style="text-align: right;">Word found rate</th>
+<th style="text-align: right;">Top-1 rate</th>
+<th style="text-align: right;">Mean rank if found</th>
+<th style="text-align: right;">Point upper bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0 / 10,200</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0 / 10,200</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0 / 10,200</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">0 / 10,200</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3 / 10,200</td>
+<td style="text-align: right;">0.029%</td>
+<td style="text-align: right;">0.029% [0.000, 0.069]</td>
+<td style="text-align: right;">4.28%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">4,015.0</td>
+<td style="text-align: right;">15.05 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">27 / 10,200</td>
+<td style="text-align: right;">0.265%</td>
+<td style="text-align: right;">0.265% [0.108, 0.529]</td>
+<td style="text-align: right;">4.28%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">4,015.0</td>
+<td style="text-align: right;">15.21 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">116 / 10,200</td>
+<td style="text-align: right;">1.137%</td>
+<td style="text-align: right;">1.137% [0.677, 1.745]</td>
+<td style="text-align: right;">4.28%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">4,015.0</td>
+<td style="text-align: right;">16.42 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">437 / 10,200</td>
+<td style="text-align: right;">4.284%</td>
+<td style="text-align: right;">4.284% [3.098, 5.677]</td>
+<td style="text-align: right;">4.28%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">4,015.0</td>
+<td style="text-align: right;">17.83 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5 / 10,200</td>
+<td style="text-align: right;">0.049%</td>
+<td style="text-align: right;">0.049% [0.000, 0.137]</td>
+<td style="text-align: right;">1.66%</td>
+<td style="text-align: right;">0.03%</td>
+<td style="text-align: right;">4,402.1</td>
+<td style="text-align: right;">14.32 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">21 / 10,200</td>
+<td style="text-align: right;">0.206%</td>
+<td style="text-align: right;">0.206% [0.029, 0.500]</td>
+<td style="text-align: right;">1.66%</td>
+<td style="text-align: right;">0.03%</td>
+<td style="text-align: right;">4,402.1</td>
+<td style="text-align: right;">15.57 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">69 / 10,200</td>
+<td style="text-align: right;">0.676%</td>
+<td style="text-align: right;">0.676% [0.128, 1.540]</td>
+<td style="text-align: right;">1.66%</td>
+<td style="text-align: right;">0.03%</td>
+<td style="text-align: right;">4,402.1</td>
+<td style="text-align: right;">17.17 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">169 / 10,200</td>
+<td style="text-align: right;">1.657%</td>
+<td style="text-align: right;">1.657% [0.431, 3.392]</td>
+<td style="text-align: right;">1.66%</td>
+<td style="text-align: right;">0.03%</td>
+<td style="text-align: right;">4,402.1</td>
+<td style="text-align: right;">19.20 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2 / 10,200</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.020% [0.000, 0.049]</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,124.4</td>
+<td style="text-align: right;">15.64 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">2 / 10,200</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.020% [0.000, 0.049]</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,124.4</td>
+<td style="text-align: right;">18.96 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">6 / 10,200</td>
+<td style="text-align: right;">0.059%</td>
+<td style="text-align: right;">0.059% [0.010, 0.128]</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,124.4</td>
+<td style="text-align: right;">20.70 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">12 / 10,200</td>
+<td style="text-align: right;">0.118%</td>
+<td style="text-align: right;">0.118% [0.029, 0.235]</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,124.4</td>
+<td style="text-align: right;">23.02 bits</td>
+</tr>
+<tr>
+<td>S3 exposed template</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2 / 10,200</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.020% [0.000, 0.049]</td>
+<td style="text-align: right;">0.10%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,010.8</td>
+<td style="text-align: right;">15.64 bits</td>
+</tr>
+<tr>
+<td>S3 exposed template</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4 / 10,200</td>
+<td style="text-align: right;">0.039%</td>
+<td style="text-align: right;">0.039% [0.000, 0.108]</td>
+<td style="text-align: right;">0.10%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,010.8</td>
+<td style="text-align: right;">17.96 bits</td>
+</tr>
+<tr>
+<td>S3 exposed template</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">8 / 10,200</td>
+<td style="text-align: right;">0.078%</td>
+<td style="text-align: right;">0.078% [0.010, 0.167]</td>
+<td style="text-align: right;">0.10%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,010.8</td>
+<td style="text-align: right;">20.28 bits</td>
+</tr>
+<tr>
+<td>S3 exposed template</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">10 / 10,200</td>
+<td style="text-align: right;">0.098%</td>
+<td style="text-align: right;">0.098% [0.010, 0.206]</td>
+<td style="text-align: right;">0.10%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">2,010.8</td>
+<td style="text-align: right;">23.28 bits</td>
+</tr>
+</tbody>
+</table>
+<p>Enrolled templates:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Budget</th>
+<th style="text-align: right;">Successes / attempts</th>
+<th style="text-align: right;">Pooled success</th>
+<th style="text-align: right;">Mean user success [95% CI]</th>
+<th style="text-align: right;">Word found rate</th>
+<th style="text-align: right;">Top-1 rate</th>
+<th style="text-align: right;">Mean rank if found</th>
+<th style="text-align: right;">Point upper bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0 / 51</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0 / 51</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0 / 51</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>Uniform random</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">0 / 51</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">3.32 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">6.64 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">9.97 bits</td>
+</tr>
+<tr>
+<td>S0 baseline</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">13.29 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0 / 51</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00% [0.00, 0.00]</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">176.3</td>
+<td style="text-align: right;">n/a</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">2 / 51</td>
+<td style="text-align: right;">3.92%</td>
+<td style="text-align: right;">3.92% [0.00, 9.80]</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">176.3</td>
+<td style="text-align: right;">11.32 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">3 / 51</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">5.88% [0.00, 13.73]</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">176.3</td>
+<td style="text-align: right;">14.05 bits</td>
+</tr>
+<tr>
+<td>S1 public thresholds</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">3 / 51</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">5.88% [0.00, 13.73]</td>
+<td style="text-align: right;">5.88%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">176.3</td>
+<td style="text-align: right;">17.38 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">3.32 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">6.64 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">9.97 bits</td>
+</tr>
+<tr>
+<td>S2 feature schema</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">51 / 51</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00% [100.00, 100.00]</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">100.00%</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">13.29 bits</td>
+</tr>
+</tbody>
+</table>
+<p>The template result is the clearest failure mode. Baseline S0 recovers the enrolled template at rank 1 for 100% of users because every user's template is the same all-ones word. That is template degeneracy, not a successful impersonation of a distinctive biometric secret. The fresh-attempt result is the relevant one for authentication.</p>
+<p>The point upper bounds in the last column are not evidence that the representation has 15–23 bits of entropy. They are weak upper bounds implied by a finite-budget attack; the true entropy can be, and the other measurements suggest it is, much lower.</p>
+<h2>3.7 Side-information comparison</h2>
+<p>S0 is the baseline threat model: auxiliary users' enrolment data plus the public algorithm and feature schema, with no target-specific value. S1 adds the target's public quantizer thresholds and re-quantizes auxiliary raw timings. S2 adds the declared H/DD/UD feature schema and shrinks per-bit probabilities toward their feature-family mean. S3 is a sensitivity analysis in which the server-stored enrolled template is exposed; it is outside the baseline and overlaps the helper-data questions reserved for E4.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Budget</th>
+<th style="text-align: right;">S0 baseline</th>
+<th style="text-align: right;">S1 public thresholds</th>
+<th style="text-align: right;">S2 feature schema</th>
+<th style="text-align: right;">S3 exposed template</th>
+<th style="text-align: right;">Random</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.029%</td>
+<td style="text-align: right;">0.049%</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.265%</td>
+<td style="text-align: right;">0.206%</td>
+<td style="text-align: right;">0.020%</td>
+<td style="text-align: right;">0.039%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1.137%</td>
+<td style="text-align: right;">0.676%</td>
+<td style="text-align: right;">0.059%</td>
+<td style="text-align: right;">0.078%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">4.284%</td>
+<td style="text-align: right;">1.657%</td>
+<td style="text-align: right;">0.118%</td>
+<td style="text-align: right;">0.098%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Budget</th>
+<th style="text-align: right;">Δ S1 vs S0</th>
+<th style="text-align: right;">Δ S2 vs S0</th>
+<th style="text-align: right;">Δ S3 vs S0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">−0.0046</td>
+<td style="text-align: right;">−0.0108</td>
+<td style="text-align: right;">−0.0106</td>
+</tr>
+<tr>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">−0.0263</td>
+<td style="text-align: right;">−0.0417</td>
+<td style="text-align: right;">−0.0419</td>
+</tr>
+</tbody>
+</table>
+<p>The deltas are changes in mean user exact-match rate. A small or negative delta is a measured result for this dataset and these models; it is not an argument that the side information is harmless in every deployment. S1 and S3 are explicit sensitivities and must not be presented as baseline attacker capabilities. S2 is a public-metadata estimator variant, not a new secret.</p>
+<h2>3.8 Per-user variation</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Min / median / max across users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean marginal min-entropy (test)</td>
+<td style="text-align: right;">0.301 / 0.464 / 0.689</td>
+</tr>
+<tr>
+<td>Σ marginal min-entropy, descriptive (test)</td>
+<td style="text-align: right;">9.338 / 14.386 / 21.374</td>
+</tr>
+<tr>
+<td>Plug-in joint Shannon (test)</td>
+<td style="text-align: right;">7.397 / 7.634 / 7.644</td>
+</tr>
+<tr>
+<td>Distinct words per 200 test attempts</td>
+<td style="text-align: right;">183.0 / 199.0 / 200.0</td>
+</tr>
+<tr>
+<td>Exact template match rate (test)</td>
+<td style="text-align: right;">0.000 / 0.000 / 0.005</td>
+</tr>
+<tr>
+<td>Mean Hamming to template (test)</td>
+<td style="text-align: right;">13.840 / 18.340 / 24.435</td>
+</tr>
+<tr>
+<td>S0 attempt success rate at budget 1,000</td>
+<td style="text-align: right;">0.000 / 0.005 / 0.120</td>
+</tr>
+</tbody>
+</table>
+<p>At budget 1,000 the S0 attacker recovers zero words for 21 of 51 users, and at least 10% of attempts for 1 user. Per-user heterogeneity is real, but it does not rescue the population claim: a secret must hold for every user, not only for the easiest ones.</p>
+<h2>3.9 Conditional and temporal diagnostics</h2>
+<table>
+<thead>
+<tr>
+<th>Conditioning</th>
+<th style="text-align: right;">Joint-word cross-entropy</th>
+<th style="text-align: right;">Mean per-bit cross-entropy</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Own enrolment, marginal</td>
+<td style="text-align: right;">30.996 bits</td>
+<td style="text-align: right;">0.9999</td>
+<td>Template-style per-bit model; target test is scored only</td>
+</tr>
+<tr>
+<td>Own enrolment, Chow-Liu</td>
+<td style="text-align: right;">24.314 bits</td>
+<td style="text-align: right;">0.7843</td>
+<td>Tree fitted on the target's enrolment; test scored only</td>
+</tr>
+<tr>
+<td>Auxiliary users, Chow-Liu</td>
+<td style="text-align: right;">24.556 bits</td>
+<td style="text-align: right;">0.7921</td>
+<td>Attacker predictor from other users</td>
+</tr>
+<tr>
+<td>Exposed template, marginal</td>
+<td style="text-align: right;">31.004 bits</td>
+<td style="text-align: right;">1.0001</td>
+<td>Sensitivity; all-ones template cannot predict mostly-zero attempts</td>
+</tr>
+<tr>
+<td>Previous attempt, enrolment model</td>
+<td style="text-align: right;">27.660 bits</td>
+<td style="text-align: right;">0.8923</td>
+<td>Model fitted on enrolment; previous attempt used as input</td>
+</tr>
+<tr>
+<td>Previous attempt, in-sample</td>
+<td style="text-align: right;">0.033 bits</td>
+<td style="text-align: right;">0.0011</td>
+<td>Descriptive only; target test sequence used to measure repeatability</td>
+</tr>
+<tr>
+<td>Previous attempt, in-sample worst-case H_min</td>
+<td style="text-align: right;">0.000 bits</td>
+<td style="text-align: right;">—</td>
+<td>The next word is often an observed word; not a deployment model</td>
+</tr>
+</tbody>
+</table>
+<p>The in-sample previous-attempt result is descriptive temporal predictability, not a model fitted on test for deployment. It shows that consecutive attempts are far more predictable than the marginal distribution suggests at the word level, while exact recovery from a single previous attempt remains rare (0.108% exact-match rate).</p>
+<h2>3.10 Suitability as a cryptographic secret</h2>
+<p><strong>Not suitable as a standalone cryptographic secret.</strong> The measured per-bit mean marginal min-entropy is 0.4675 bits; the 31-bit word has at most 31 bits of entropy by construction; the per-user joint estimates are sample-limited; dependence and rank reduce the effective space; and all enrolled templates are identical. The 256-bit hash used downstream cannot create behavioural entropy. Hashing a low-entropy or degenerate word produces a longer string with the same underlying uncertainty; it does not turn a 31-bit representation into a 256-bit secret.</p>
+<p>The practical guessing results reinforce the point. Even a baseline attacker with only auxiliary users' enrolment data recovers a non-zero fraction of exact test words within the frozen budgets, and the template-exposure sensitivity recovers the template itself at rank 1 for every user because of degeneracy. These are empirical results from this dataset and representation, not a universal bound for all keystroke biometrics.</p>
+<p>Claims that are <strong>not</strong> supported by E3 and must not be made:</p>
+<ul>
+<li>that the sum of the 31 marginal min-entropies is the joint min-entropy;</li>
+<li>that a 31-bit representation contains 31 bits of entropy;</li>
+<li>that a 256-bit hash creates 256 bits of behavioural entropy;</li>
+<li>that the plug-in joint estimate is a formal lower bound;</li>
+<li>that the all-ones enrolled template is evidence of strong biometric stability;</li>
+<li>that side-information sensitivities S1–S3 are baseline attacker capabilities;</li>
+<li>that E3's entropy estimates validate or invalidate E1's authentication accuracy;</li>
+<li>that the guessing bound at 10,000 candidates is an entropy estimate.</li>
+</ul>
+<hr>
+<h1>Part 4 — Specific corrections required</h1>
+<p>No correction changes the measured values or the negative conclusion. The following reporting and archival corrections are required before the paper is submitted.</p>
+<ol>
+<li><strong>Label the guessing bounds as point-estimate upper bounds.</strong> The values <code>log2(B/p)</code> use the observed success rate and are not confidence bounds. The final report does this; the paper must repeat the caveat.</li>
+<li><strong>Define “coverage” explicitly.</strong> The exported coverage is the Good–Turing sample coverage <code>1 − f1/n</code> (one minus the singleton fraction), not the fraction of the 2^31 word space that was observed. The paper should use the precise term.</li>
+<li><strong>Describe S2 as a public-metadata estimator variant.</strong> S2 does not add a new secret beyond the public schema. Its lower success rate is a property of the shrinkage model, not evidence that schema knowledge is harmless.</li>
+<li><strong>Keep S1 and S3 out of the baseline.</strong> S1 assumes the target's quantizer thresholds are public; S3 assumes the server-stored template is exposed. Both are sensitivities. The baseline is S0.</li>
+<li><strong>Do not present the Miller-Madow or Chao-Shen per-user values as independent estimates.</strong> They saturate at log2(200) = 7.644 bits because the sample is sparse. Report them as ceiling-limited diagnostics.</li>
+<li><strong>Do not present template entropy 0.000 as a source lower bound.</strong> It is the observed-support entropy of 51 identical words. It shows degeneracy, not a proof about all possible templates.</li>
+<li><strong>Mark the previous-attempt in-sample conditional entropy as descriptive.</strong> It is not a deployment model and it uses the target test sequence; it must not be confused with the leakage-free attacker models.</li>
+<li><strong>Add a session-clustered bootstrap as a robustness check.</strong> The current intervals resample users and treat each user's 200 attempts as exchangeable. Attempts are clustered within sessions 5–8. A session-within-user bootstrap would give more honest uncertainty for population claims.</li>
+<li><strong>Commit and tag the E3 code, config and tests.</strong> The run used base commit <code>30d18f3</code>, but the E3 implementation and results were uncommitted at run time. For archival reproducibility, commit them and record the new commit in the paper.</li>
+<li><strong>Use the exact run ID and config hash</strong> from this audit (<code>E3_20261204T134218Z_6158b7</code>, <code>796280...</code>) in the paper's reproducibility statement.</li>
+</ol>
+<p>The audit already applied the cosmetic fixes that do not affect measurements: negative-zero formatting, the duplicated bootstrap point estimate, singular/plural wording, the stale <code>template_flip_probability</code> config comment, the within-user feature-correlation labels, and the guessing/joint-entropy figure legends.</p>
+<hr>
+<h1>Part 5 — Decision: repeat or proceed?</h1>
+<p><strong>Decision: accept E3 as a valid negative entropy finding. Do not rerun E3 with the same representation. Do not start E4 with this representation.</strong></p>
+<p>Reasons:</p>
+<ul>
+<li>The dataset, split, quantizer and attacker fitting are disciplined and reproducible.</li>
+<li>The measured values are stable across reruns; the headline processed tables are byte-identical.</li>
+<li>The negative conclusion follows from multiple independent measurements: template degeneracy, low marginal entropy, sample-limited joint estimates, exact linear identities, rank 21, session agreement that only tracks the marginal P(1), and non-zero exact-word guessing.</li>
+<li>No implementation defect was found that would change the conclusion.</li>
+<li>The remaining issues are reporting caveats and a stronger uncertainty analysis, not a reason to repeat the experiment.</li>
+</ul>
+<p>The correct next step is representation redesign, not more tuning of the same quantizer. A redesigned representation should avoid the all-ones template degeneracy, reduce exact linear redundancy or account for it explicitly, and be frozen and re-evaluated through E1/E2/E3 before any E4 helper-data or device-secret claim.</p>
+<p>E3's entropy estimates do not validate or invalidate E1's authentication accuracy. E1 remains the behavioural baseline; E2 remains the fuzzy-reconstruction negative result; E3 explains why the frozen representation cannot supply a cryptographic secret.</p>
+<hr>
+<h1>Part 6 — Additional data required</h1>
+<p>To turn E3 from a dataset-specific negative finding into a stronger scientific claim, the following additional evidence is needed:</p>
+<ol>
+<li><strong>More attempts per user.</strong> Two hundred test attempts cannot estimate the entropy of a 2^31-valued source. A larger per-user sample would reduce the sample-ceiling problem, although it would still not cover the full word space.</li>
+<li><strong>Session-clustered uncertainty.</strong> Resample sessions within users, or use a hierarchical bootstrap, to reflect the dependence among attempts from the same session.</li>
+<li><strong>A redesigned quantizer.</strong> The current median/<code>&gt;=</code>/tie→1 rule produces a constant all-ones template. A representation with user-specific, non-degenerate templates is a prerequisite for any secret claim.</li>
+<li><strong>Free-text and cross-dataset validation.</strong> The CMU benchmark is fixed-password. Results may differ for free-text typing and other populations.</li>
+<li><strong>An independent attacker cohort.</strong> The current attacker uses the other 50 users from the same dataset. A separate cohort would test generalisation.</li>
+<li><strong>A formal entropy assessment.</strong> If a cryptographic claim is required, use a validated entropy-source methodology on the redesigned representation, not only plug-in estimators on 200 attempts per user.</li>
+<li><strong>Device-secret and helper-data experiments.</strong> E4 should test whether a device-held secret plus a redesigned behavioural representation can provide the missing entropy and bind authentication to a device. E3 alone cannot answer that question.</li>
+</ol>
+<hr>
+<div class="page-break"></div>
+
+<h1>Summary for the research team</h1>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is E3 valid and reproducible?</td>
+<td><strong>Yes.</strong> Frozen data, split and config; exact candidate generation; user-level bootstrap; stable processed tables.</td>
+</tr>
+<tr>
+<td>Does the frozen 31-bit representation contain 31 bits of entropy?</td>
+<td><strong>No.</strong> It is a 31-bit encoding, not a 31-bit secret.</td>
+</tr>
+<tr>
+<td>Is the descriptive 14.493-bit sum a joint entropy?</td>
+<td><strong>No.</strong> It is the sum of marginal min-entropies and must not be reported as joint.</td>
+</tr>
+<tr>
+<td>What is the per-user joint entropy?</td>
+<td>The plug-in estimate is 7.609 bits against a 7.644-bit sample ceiling; it is not a formal lower bound.</td>
+</tr>
+<tr>
+<td>What is the pooled joint estimate?</td>
+<td>13.231 bits over 10,200 attempts, close to the log2(10,200) = 13.316-bit ceiling.</td>
+</tr>
+<tr>
+<td>Are the bits independent?</td>
+<td><strong>No.</strong> Ten exact <code>DD = H + UD</code> identities, rank 21, and bit correlations up to 0.991.</td>
+</tr>
+<tr>
+<td>Is the template stable?</td>
+<td>Stable but degenerate: all 51 templates are the same all-ones word.</td>
+</tr>
+<tr>
+<td>Can an auxiliary-data attacker guess fresh words?</td>
+<td><strong>Yes, at non-zero rates:</strong> 1.14% at 1,000 candidates and 4.28% at 10,000 for S0.</td>
+</tr>
+<tr>
+<td>Does exposing the template help?</td>
+<td>It recovers the template at rank 1 for 100% of users because of degeneracy; the fresh-attempt sensitivity is only 0.08% at 1,000.</td>
+</tr>
+<tr>
+<td>Do S1–S3 improve the attack?</td>
+<td><strong>Not at the larger budgets.</strong> At 1,000 and 10,000 candidates they are equal or worse than S0; the budget-10 difference is 5 versus 3 successes. They are sensitivities, not baseline capabilities.</td>
+</tr>
+<tr>
+<td>Is the representation suitable as a cryptographic secret?</td>
+<td><strong>No.</strong> Low marginal entropy, sample-limited joint estimates, dependence and degeneracy all preclude it.</td>
+</tr>
+<tr>
+<td>Is a device secret still necessary?</td>
+<td><strong>Yes.</strong> The behavioural word cannot supply the sole secret; a device-held secret or equivalent helper data is required.</td>
+</tr>
+<tr>
+<td>Should E4 start with this representation?</td>
+<td><strong>No.</strong> Redesign and refreeze the representation first.</td>
+</tr>
+<tr>
+<td>Can E3 be reported?</td>
+<td><strong>Yes, as a valid negative entropy finding</strong>, with the caveats in Part 4.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bottom line:</strong> E3 is a clean, reproducible measurement of a weak representation. The frozen E1 31-bit word does not carry a cryptographic amount of behavioural entropy: the templates are identical, the marginal min-entropies are small, the joint estimates are capped by sample size, the features are rank-deficient, session agreement only tracks the marginal P(1), and an auxiliary-data attacker recovers exact words at non-zero rates. Preserve the negative finding, add the reporting caveats, commit the code, and redesign the representation before E4.</p>
+</body>
+</html>
