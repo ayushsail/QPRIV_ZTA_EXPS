@@ -14,7 +14,6 @@ vendor/liboqs-install/
 
 # Secrets and raw data must never be committed
 secrets/
-data/raw/
 
 # E7 circuit toolchain and build artefacts
 circuits/node_modules/
