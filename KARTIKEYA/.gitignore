@@ -1,8 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-data/raw/
-results/raw/
-configs/subject_pseudonym_map.csv
-logs/*.log

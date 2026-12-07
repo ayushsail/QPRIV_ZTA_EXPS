@@ -1,4 +1,0 @@
-parameter_set,public_key_size_bytes,secret_key_size_bytes,ciphertext_size_bytes,shared_secret_size_bytes
-ML-KEM-512,800,1632,768,32
-ML-KEM-768,1184,2400,1088,32
-ML-KEM-1024,1568,3168,1568,32
